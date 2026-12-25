@@ -496,7 +496,7 @@ final class Content {
 				static fn( int $id ): array => array_diff_key( Documents::about( $id ), array_flip( array( 'excerpt', 'thumbnail' ) ) ) + array(
 					'author'   => get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $id ) ),
 					'modified' => get_post_field( 'post_modified', $id ),
-				),
+				) + ( $own ? array( 'place' => (object) array_intersect_key( (array) get_post_meta( $id, '_wob_settings', true ), array_flip( array( 'template', 'popup' ) ) ) ) : array() ),
 				wp_parse_id_list( (array) $query->posts )
 			),
 			'total'   => $query->found_posts,

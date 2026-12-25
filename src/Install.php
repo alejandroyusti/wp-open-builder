@@ -28,7 +28,7 @@ final class Install {
 	 * Creates the tables when they are missing or old.
 	 */
 	public static function run(): void {
-		if ( (int) get_option( 'wob_db' ) === self::VERSION ) {
+		if ( (int) get_option( 'wob_db' ) === self::VERSION || get_transient( 'wob_db_failed' ) ) {
 			return;
 		}
 		global $wpdb;
@@ -51,7 +51,30 @@ final class Install {
 			$lines = str_replace( ', ', ",\n", $columns );
 			dbDelta( 'CREATE TABLE ' . self::table( $name ) . " (\n$lines\n) $charset;" );
 		}
+		if ( self::missing( array_keys( $tables ) ) ) {
+			// Some hostings do not let WordPress create tables. It is tried again later, not on every visit.
+			set_transient( 'wob_db_failed', 1, 10 * MINUTE_IN_SECONDS );
+			return;
+		}
 		update_option( 'wob_db', self::VERSION, true );
+	}
+
+	/**
+	 * Tables that could not be created.
+	 *
+	 * @param string[] $names Short names.
+	 * @return string[]
+	 */
+	private static function missing( array $names ): array {
+		global $wpdb;
+		return array_filter( $names, static fn( string $name ): bool => ! $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( self::table( $name ) ) ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
+
+	/**
+	 * Whether everything was created.
+	 */
+	public static function is_ready(): bool {
+		return (int) get_option( 'wob_db' ) === self::VERSION;
 	}
 
 	/**

@@ -178,6 +178,15 @@ final class Runner {
 	}
 
 	/**
+	 * Operations that WordPress answers to a GET request, for our own screens.
+	 *
+	 * @return string[]
+	 */
+	public static function reads(): array {
+		return array_keys( array_filter( self::all(), static fn( array $definition ): bool => ! $definition['writes'] && empty( $definition['post'] ) ) );
+	}
+
+	/**
 	 * Step 1: identity and permission.
 	 *
 	 * @param string $name  Operation.

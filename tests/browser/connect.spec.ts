@@ -1,13 +1,9 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { type APIRequestContext, expect, type Page, test } from '@playwright/test';
-import { run } from './helpers';
+import { MCP, outside, run, session } from './helpers';
 
 // The same steps as Claude and ChatGPT: find the server, register, ask a person, and work.
 const CALLBACK = 'https://ai.example/callback';
-const MCP = '/wp-json/wob/v1/mcp';
-
-/** A program with no session: what it does never carries the cookies of the person. */
-const outside = ( playwright: any, baseURL: string ): Promise< APIRequestContext > => playwright.request.newContext( { baseURL, storageState: { cookies: [], origins: [] } } );
 
 function pkce() {
 	const verifier = randomBytes( 32 ).toString( 'base64url' );
@@ -34,24 +30,6 @@ async function approve( page: Page, client: string, challenge: string, level: st
 
 const exchange = ( ai: APIRequestContext, client: string, code: string, verifier: string, more = {} ) =>
 	ai.post( '/wob-connect/token', { form: { grant_type: 'authorization_code', client_id: client, code, redirect_uri: CALLBACK, code_verifier: verifier, ...more } } );
-
-/** Speaks MCP with a credential. */
-async function session( ai: APIRequestContext, token: string ) {
-	const headers: Record< string, string > = { Authorization: `Bearer ${ token }`, Accept: 'application/json, text/event-stream' };
-	let id = 0;
-	const send = async ( method: string, params: object = {} ) => {
-		const answer = await ai.post( MCP, { headers, data: { jsonrpc: '2.0', id: ++id, method, params } } );
-		return { answer, body: await answer.json().catch( () => null ) };
-	};
-	const start = await send( 'initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } } );
-	headers[ 'Mcp-Session-Id' ] = start.answer.headers()[ 'mcp-session-id' ] ?? '';
-	headers[ 'MCP-Protocol-Version' ] = start.body?.result?.protocolVersion ?? '2025-11-25';
-	const call = async ( name: string, input: object = {} ) => {
-		const { body } = await send( 'tools/call', { name: 'wob-' + name, arguments: input } );
-		return { error: !! body.result?.isError || !! body.error, text: body.result?.content?.[ 0 ]?.text ?? body.error?.message, data: body.result?.structuredContent };
-	};
-	return { start, send, call };
-}
 
 test.beforeAll( async ( { browser } ) => {
 	const page = await browser.newPage( { storageState: 'tests/browser/.session.json' } );
@@ -91,7 +69,7 @@ test( 'an AI connects, works within its level and is stopped', async ( { page, p
 	const tokens = await ( await exchange( ai, client.client_id, back.get( 'code' )!, verifier ) ).json();
 	expect( tokens.token_type ).toBe( 'Bearer' );
 
-	const { start, send, call } = await session( ai, tokens.access_token );
+	const { start, send, call } = await session( ai, `Bearer ${ tokens.access_token }` );
 	expect( start.body.result.instructions ).toContain( 'WP Open Builder' );
 	const tools = ( await send( 'tools/list' ) ).body.result.tools.map( ( tool: any ) => tool.name );
 	expect( tools ).toEqual( expect.arrayContaining( [ 'wob-document-create', 'wob-document-edit', 'wob-operation-find', 'wob-operation-run' ] ) );
@@ -175,7 +153,7 @@ test( 'attacks on the connection do not work', async ( { page, playwright, baseU
 	for ( const path of [ '/wp-json/wp/v2/users/me', '/wp-json/wp/v2/settings', '/wp-json/wp-abilities/v1/abilities', '/wp-json/batch/v1' ] ) {
 		expect( ( await ai.get( path, { headers: bearer } ) ).ok(), path ).toBe( false );
 	}
-	const { call } = await session( ai, token );
+	const { call } = await session( ai, `Bearer ${ token }` );
 	for ( const name of [ 'approval-decide', 'connection-update', 'ai-pause', 'password-create', 'ai-setup' ] ) {
 		const tried = await call( 'operation-run', { name, input: { id: 1, approve: true, status: 'active', paused: false, name: 'x', level: 'admin', on: true } } );
 		expect( tried.text, name ).toContain( 'person_only' );

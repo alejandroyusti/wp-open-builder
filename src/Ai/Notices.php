@@ -44,7 +44,7 @@ final class Notices {
 						'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
 						/* translators: %d: number of actions. */
 						esc_html( sprintf( _n( 'An AI is waiting for you to approve %d action.', 'An AI is waiting for you to approve %d actions.', $waiting, 'wp-open-builder' ), $waiting ) ),
-						esc_url( admin_url( 'admin.php?page=wob-approvals' ) ),
+						esc_url( admin_url( 'admin.php?page=wob-ai&tab=approvals' ) ),
 						esc_html__( 'Review', 'wp-open-builder' )
 					);
 				}

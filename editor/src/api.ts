@@ -52,13 +52,11 @@ export async function request( path: string, options: RequestInit = {}, again = 
 	return body;
 }
 
-/** Operations that only read. The rest are sent as POST. */
-const READ = /^(document-(get|history)|elements-list|design-(get|usage|fonts)|activity-list|approval-(list|status)|connection-list|capability-list|library-(list|get)|menu-get|settings-get|submission-list|test-list|system-status|content-(list|get)|media-list|term-list|snippet-list|package-list)$/;
-
 /** Runs one of our operations. */
 export const run = ( name: string, input: object = {} ): Promise< any > => { // eslint-disable-line @typescript-eslint/no-explicit-any
 	const path = `wp-abilities/v1/abilities/wob/${ name }/run`;
-	if ( READ.test( name ) ) {
+	// WordPress wants a GET request for the ones that only read.
+	if ( window.wobData.reads.includes( name ) ) {
 		const search = query( input, 'input' ).join( '&' );
 		return request( search ? `${ path }?${ search }` : path );
 	}

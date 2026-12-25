@@ -86,6 +86,7 @@ export type Data = {
 	nonce: string;
 	icons: string;
 	texts: Record< string, string >;
+	reads: string[];
 };
 
 declare global {

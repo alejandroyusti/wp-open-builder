@@ -57,7 +57,7 @@ final class Approvals {
 			'approval_id' => $id,
 			'reason'      => $reason,
 			'message'     => 'Nothing was changed. A person has to approve this exact action in WordPress. Give them the link and check the result later with approval-status.',
-			'review_url'  => admin_url( 'admin.php?page=wob-approvals' ),
+			'review_url'  => admin_url( 'admin.php?page=wob-ai&tab=approvals' ),
 		);
 	}
 

@@ -11,6 +11,7 @@ use WPOpenBuilder\Document\Store;
 use WPOpenBuilder\Document\Revision;
 use WPOpenBuilder\Import\Import;
 use WPOpenBuilder\Import\Package;
+use WPOpenBuilder\Install;
 use WPOpenBuilder\Plugin;
 use WPOpenBuilder\Settings;
 use WPOpenBuilder\Styles\Sheet;
@@ -288,7 +289,7 @@ final class Tools {
 			'checks'  => array(
 				$check( 'WordPress', get_bloginfo( 'version' ), true ),
 				$check( 'PHP', PHP_VERSION, true ),
-				$check( __( 'Database', 'wp-open-builder' ), $wpdb->db_version(), true ),
+				$check( __( 'Database', 'wp-open-builder' ), $wpdb->db_version(), Install::is_ready(), __( 'Your hosting did not let the plugin create its tables. Forms, activity and connections will not work. Ask your hosting to allow the user of the database to create tables.', 'wp-open-builder' ) ),
 				$check( __( 'Memory', 'wp-open-builder' ), $memory > 0 ? (string) size_format( $memory ) : '∞', $memory <= 0 || $memory >= 128 * MB_IN_BYTES, __( 'Large pages can fail with less than 128 MB. Your hosting can raise it.', 'wp-open-builder' ) ),
 				$check( __( 'Largest file you can upload', 'wp-open-builder' ), (string) size_format( wp_max_upload_size() ), wp_max_upload_size() >= 8 * MB_IN_BYTES, __( 'Large packages and videos will not fit. Your hosting can raise it.', 'wp-open-builder' ) ),
 				$check( __( 'Uploads folder', 'wp-open-builder' ), $writes ? __( 'Can be written', 'wp-open-builder' ) : __( 'Cannot be written', 'wp-open-builder' ), $writes, __( 'Without it the styles go inside each page, which loads slower.', 'wp-open-builder' ) ),

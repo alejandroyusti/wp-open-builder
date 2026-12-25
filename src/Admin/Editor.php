@@ -16,6 +16,7 @@ use WPOpenBuilder\Elements\Registry;
 use WPOpenBuilder\Elements\Renderer;
 use WPOpenBuilder\Operations\Documents;
 use WPOpenBuilder\Operations\Design;
+use WPOpenBuilder\Operations\Runner;
 use WPOpenBuilder\Site\Marketing;
 use WPOpenBuilder\Styles\Motion;
 
@@ -221,12 +222,13 @@ final class Editor {
 			'safe'         => $safe,
 			'frame'        => add_query_arg( array_filter( array( 'wob-frame' => $id, 'wob-safe' => $safe ) ), home_url( '/' ) ), // phpcs:ignore WordPress.Arrays
 			'safeUrl'      => add_query_arg( 'wob-safe', $safe ? false : 1, self::url( $id ) ),
-			'exit'         => in_array( (string) get_post_type( $id ), Store::OWN_TYPES, true ) ? admin_url( 'admin.php?page=wob' ) : admin_url( 'edit.php?post_type=' . get_post_type( $id ) ),
+			'exit'         => in_array( (string) get_post_type( $id ), Store::OWN_TYPES, true ) ? admin_url( 'admin.php?page=' . ( 'wob_design' === get_post_type( $id ) ? 'wob-library' : 'wob-templates' ) ) : admin_url( 'edit.php?post_type=' . get_post_type( $id ) ),
 			'admin'        => admin_url(),
 			'rest'         => rest_url(),
 			'nonce'        => wp_create_nonce( 'wp_rest' ),
 			'icons'        => plugins_url( 'dist/icons.json', \WPOpenBuilder\FILE ),
 			'texts'        => Texts::all(),
+			'reads'        => Runner::reads(),
 			'lock'         => implode( ':', array( time(), get_current_user_id() ) ),
 			'codeEditor'   => false,
 		);
