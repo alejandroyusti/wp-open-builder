@@ -1,11 +1,13 @@
 {
 	"compilerOptions": {
 		"target": "ES2023",
-		"module": "NodeNext",
 		"strict": true,
 		"noEmit": true,
 		"skipLibCheck": true,
+		"jsx": "react-jsx",
+		"lib": [ "ES2023", "DOM", "DOM.Iterable" ],
+		"module": "preserve",
 		"types": [ "node" ]
 	},
-	"include": [ "tests/browser", "playwright.config.ts" ]
+	"include": [ "editor/src", "tests/browser", "playwright.config.ts" ]
 }

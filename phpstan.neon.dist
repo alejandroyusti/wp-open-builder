@@ -4,3 +4,17 @@ parameters:
 	level: 8
 	paths:
 		- wp-open-builder.php
+		- src
+	scanDirectories:
+		- vendor-prefixed
+	excludePaths:
+		analyse:
+			- vendor-prefixed
+	ignoreErrors:
+		# The trees of elements have free depth. Their shape is checked when they are cleaned.
+		- identifier: missingType.iterableValue
+		# WordPress accepts any id, and answers that it does not exist.
+		- message: '#expects int<1, max>, int given#'
+		- message: '#expects lowercase-string&non-falsy-string, non-falsy-string given#'
+	bootstrapFiles:
+		- tests/wp-cli.stub

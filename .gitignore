@@ -9,3 +9,4 @@
 *.pem
 *.zip
 .wp-env.override.json
+/dist/

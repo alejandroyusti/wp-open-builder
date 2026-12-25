@@ -1,0 +1,188 @@
+<?php
+/**
+ * The way back of each kind of change.
+ *
+ * @package WPOpenBuilder
+ */
+
+namespace WPOpenBuilder\Operations;
+
+use WPOpenBuilder\Design\Classes;
+use WPOpenBuilder\Document\Revision;
+use WPOpenBuilder\Document\Store;
+use WPOpenBuilder\Document\Tree;
+use WPOpenBuilder\Document\Usage;
+use WPOpenBuilder\Settings;
+use WPOpenBuilder\Styles\Sheet;
+
+/**
+ * An operation keeps here how things were before it touched them.
+ */
+final class Undo {
+
+	private const FIELDS = array( 'post_title', 'post_content', 'post_excerpt', 'post_status', 'post_name', 'post_parent', 'menu_order', 'post_date', 'post_date_gmt', 'comment_status' );
+
+	/** Options that an operation can change and restore. */
+	public const OPTIONS = array( 'blogname', 'blogdescription', 'show_on_front', 'page_on_front', 'page_for_posts', 'posts_per_page', 'timezone_string', 'date_format', 'time_format', 'start_of_week', 'default_comment_status', 'blog_public', 'site_icon', Settings::OPTION );
+
+	/**
+	 * Photo of an entry before changing it.
+	 *
+	 * @param int $id Entry.
+	 */
+	public static function post( int $id ): array {
+		$post = get_post( $id, ARRAY_A );
+		if ( ! $post ) {
+			return array();
+		}
+		$terms = array();
+		foreach ( get_object_taxonomies( $post['post_type'] ) as $taxonomy ) {
+			$ids = wp_get_object_terms( $id, $taxonomy, array( 'fields' => 'ids' ) );
+			if ( is_array( $ids ) && $ids ) {
+				$terms[ $taxonomy ] = $ids;
+			}
+		}
+		return array(
+			'kind'   => 'post',
+			'id'     => $id,
+			'fields' => array_intersect_key( $post, array_flip( self::FIELDS ) ),
+			'meta'   => array(
+				'_wob_version'      => get_post_meta( $id, '_wob_version', true ),
+				'_wob_settings'     => get_post_meta( $id, '_wob_settings', true ),
+				'_thumbnail_id'     => get_post_meta( $id, '_thumbnail_id', true ),
+				'_wp_page_template' => get_post_meta( $id, '_wp_page_template', true ),
+			),
+			'terms'  => $terms,
+		);
+	}
+
+	/**
+	 * Adds to the photo how the entry was left, to notice later changes.
+	 *
+	 * @param array $undo Photo.
+	 */
+	public static function sealed( array $undo ): array {
+		return isset( $undo['id'] ) ? $undo + array( 'after' => Revision::token( (int) $undo['id'] ) ) : $undo;
+	}
+
+	/**
+	 * Photo of an option.
+	 *
+	 * @param string $name Option.
+	 */
+	public static function option( string $name ): array {
+		return array(
+			'kind'   => 'option',
+			'name'   => $name,
+			'before' => get_option( $name, null ),
+		);
+	}
+
+	/**
+	 * Goes back.
+	 *
+	 * @param array $undo  Photo.
+	 * @param bool  $force Whether to ignore later changes.
+	 * @return true|\WP_Error
+	 */
+	public static function apply( array $undo, bool $force = false ): true|\WP_Error {
+		$id = (int) ( $undo['id'] ?? 0 );
+		switch ( $undo['kind'] ?? '' ) {
+			case 'many':
+				foreach ( array_reverse( $undo['items'] ) as $item ) {
+					$done = self::apply( $item, $force );
+					if ( is_wp_error( $done ) ) {
+						return $done;
+					}
+				}
+				return true;
+
+			case 'post':
+				if ( ! get_post( $id ) ) {
+					return new \WP_Error( 'missing', __( 'The entry no longer exists.', 'wp-open-builder' ), array( 'status' => 404 ) );
+				}
+				if ( ! $force && isset( $undo['after'] ) && Revision::token( $id ) !== $undo['after'] ) {
+					return new \WP_Error( 'conflict', __( 'There were later changes on this entry. If you undo this, you will lose them too.', 'wp-open-builder' ), array( 'status' => 409 ) );
+				}
+				foreach ( $undo['meta'] as $key => $value ) {
+					if ( '' === $value ) {
+						delete_post_meta( $id, $key );
+					} else {
+						update_post_meta( $id, $key, wp_slash( $value ) );
+					}
+				}
+				Revision::claim( $id, null );
+				$saved = Store::without_kses( static fn() => wp_update_post( wp_slash( array( 'ID' => $id ) + $undo['fields'] + array( 'edit_date' => true ) ), true ) );
+				if ( is_wp_error( $saved ) ) {
+					return $saved;
+				}
+				foreach ( $undo['terms'] as $taxonomy => $terms ) {
+					wp_set_object_terms( $id, array_map( 'intval', $terms ), $taxonomy );
+				}
+				if ( 'wob_class' === get_post_type( $id ) ) {
+					Classes::refresh( (string) get_post_field( 'post_name', $id ) );
+				} elseif ( 'wob_variables' === get_post_type( $id ) ) {
+					Sheet::reset_design();
+				} elseif ( Store::is_document( $id ) ) {
+					Usage::refresh( $id, Tree::parse( $undo['fields']['post_content'] ) );
+				}
+				Sheet::reset( $id );
+				return true;
+
+			case 'created':
+				wp_trash_post( $id );
+				if ( 'wob_class' === get_post_type( $id ) ) {
+					Classes::refresh( (string) get_post_meta( $id, '_wp_desired_post_slug', true ) );
+				}
+				Sheet::reset_design();
+				return true;
+
+			case 'trashed':
+				wp_untrash_post( $id );
+				wp_update_post(
+					array(
+						'ID'          => $id,
+						'post_status' => $undo['status'] ?? 'draft',
+					)
+				);
+				Classes::refresh( (string) get_post_field( 'post_name', $id ) );
+				return true;
+
+			case 'option':
+				if ( ! in_array( $undo['name'], self::OPTIONS, true ) ) {
+					break;
+				}
+				null === $undo['before'] ? delete_option( $undo['name'] ) : update_option( $undo['name'], $undo['before'] );
+				return true;
+
+			case 'term':
+				$done = wp_update_term( $id, $undo['taxonomy'], wp_slash( $undo['fields'] ) );
+				return is_wp_error( $done ) ? $done : true;
+
+			case 'term_created':
+				wp_delete_term( $id, $undo['taxonomy'] );
+				return true;
+
+			case 'comment':
+				wp_set_comment_status( $id, $undo['status'] );
+				return true;
+
+			case 'plugin':
+				require_once ABSPATH . 'wp-admin/includes/plugin.php';
+				if ( $undo['active'] ) {
+					$done = activate_plugin( $undo['file'] );
+					return is_wp_error( $done ) ? $done : true;
+				}
+				deactivate_plugins( $undo['file'] );
+				return true;
+
+			case 'theme':
+				switch_theme( $undo['stylesheet'] );
+				return true;
+
+			case 'menu':
+				return Menus::restore( $undo );
+		}
+		return new \WP_Error( 'cannot_undo', __( 'This change has no way back.', 'wp-open-builder' ), array( 'status' => 400 ) );
+	}
+}

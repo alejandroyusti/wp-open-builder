@@ -1,0 +1,14 @@
+<?php
+// What PHPStan needs to know about WP-CLI, which only exists in the console.
+namespace {
+	class WP_CLI {
+		/** @param class-string $command */
+		public static function add_command( string $name, string $command ): void {}
+		public static function error( string $text ): never { exit( 1 ); }
+		public static function line( string $text ): void {}
+	}
+}
+namespace WP_CLI\Utils {
+	/** @param array<int|string, mixed> $items @param string[] $fields */
+	function format_items( string $format, array $items, array $fields ): void {}
+}

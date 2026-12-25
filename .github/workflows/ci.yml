@@ -27,6 +27,7 @@ jobs:
           cache: npm
       - run: node scripts/check-privacy.mjs
       - run: npm ci
+      - run: npm run build
       - run: npm run typecheck
       - run: composer install --no-interaction --no-progress
       - run: composer lint
@@ -52,6 +53,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run build
       - run: composer install --no-interaction --no-progress
       - run: npm run env start
       - run: npm run test:php
@@ -79,6 +81,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run build
       - run: composer install --no-interaction --no-progress
       - run: npm run env start
       - run: npm run test:old

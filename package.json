@@ -8,6 +8,7 @@
 	},
 	"scripts": {
 		"env": "wp-env",
+		"build": "node scripts/build.mjs",
 		"composer": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder composer",
 		"typecheck": "tsc",
 		"test:php": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder vendor/bin/phpunit",
@@ -19,7 +20,13 @@
 	"devDependencies": {
 		"@playwright/test": "^1.66.1",
 		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
 		"@wordpress/env": "^12.4.1",
+		"esbuild": "^0.28.2",
+		"lucide-static": "^1.96.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
 		"typescript": "^7.1.2"
 	}
 }

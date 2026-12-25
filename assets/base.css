@@ -1,0 +1,9 @@
+/* Minimum that every document needs. No weight, so the theme and the user always win. */
+:where(.wob) { font-family: var(--wob-font-body); color: var(--wob-color-text); font-size: var(--wob-text-m); line-height: 1.6; }
+:where(.wob, .wob *) { box-sizing: border-box; }
+:where(.wob img, .wob video, .wob iframe) { max-width: 100%; }
+:where(.wob img, .wob video) { height: auto; }
+:where(.wob .wob-svg) { display: block; flex: none; }
+/* The theme must not narrow the sections of a page. */
+.wob { max-width: none; margin-block: 0; }
+.wob > * { margin-block: 0; }

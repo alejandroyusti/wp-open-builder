@@ -1,0 +1,5 @@
+:where(.wob-heading) { margin: 0; font-family: var(--wob-font-heading); line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; }
+:where(h1.wob-heading) { font-size: var(--wob-text-2xl); }
+:where(h2.wob-heading) { font-size: var(--wob-text-xl); }
+:where(h3.wob-heading) { font-size: var(--wob-text-l); }
+:where(.wob-heading a) { color: inherit; text-decoration: none; }
