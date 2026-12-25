@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/html",
+	"title": "HTML",
+	"description": "Your own HTML code.",
+	"category": "widgets",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"html": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "code",
+		"ai": "Clean HTML for what has no element, like a table. Scripts are removed.",
+		"controls": [
+			{
+				"name": "html",
+				"type": "html",
+				"label": "HTML code"
+			}
+		]
+	}
+}

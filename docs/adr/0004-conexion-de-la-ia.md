@@ -22,6 +22,8 @@ Opción A.
 - **OAuth con `league/oauth2-server`,** una librería mantenida, en lugar de programar el protocolo a mano.
 - Encima de la librería se agrega lo que pide MCP y ella no trae: documentos de descubrimiento, registro de clientes, y comprobar que el token se emitió para este sitio.
 - Solo se acepta PKCE con S256.
+- **Los tokens son opacos,** no JWT: el sitio los busca en su base de datos, donde solo está su huella. Así, revocar una conexión tiene efecto inmediato. Duran una hora y se renuevan con otro token que cambia en cada uso.
+- Si el token de renovación se repite, la conexión se anula, porque puede ser un robo. Hay 30 segundos de margen, para que un fallo de red no desconecte a nadie.
 - Las contraseñas de aplicación siguen disponibles para herramientas locales como Claude Code, con los mismos permisos y escudos.
 
 ## Consecuencias

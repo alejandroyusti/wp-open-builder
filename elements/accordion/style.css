@@ -1,0 +1,1 @@
+:where(.wob-accordion) { display: flex; flex-direction: column; gap: var(--wob-space-s); }

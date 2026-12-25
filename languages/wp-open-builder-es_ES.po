@@ -6,8 +6,8 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-25T08:02:29+00:00\n"
-"POT-Creation-Date: 2026-12-25T08:02:29+00:00\n"
+"PO-Revision-Date: 2026-12-25T13:15:09+00:00\n"
+"POT-Creation-Date: 2026-12-25T13:15:09+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: WP Open Builder\n"
 "Report-Msgid-Bugs-To: \n"
@@ -33,12 +33,7223 @@ msgstr "Constructor visual para WordPress, gratis y de código abierto. Trabaja 
 msgid "WP Open Builder contributors"
 msgstr "Colaboradores de WP Open Builder"
 
+#: elements/breadcrumbs/render.php:11
+#: src/Admin/Screens.php:33
+msgid "Home"
+msgstr "Inicio"
+
+#: elements/breadcrumbs/render.php:23
+#: languages/element-texts.php:58
+msgid "Breadcrumbs"
+msgstr "Ruta de navegación"
+
+#: elements/carousel/render.php:13
+msgid "Previous"
+msgstr "Anterior"
+
+#. translators: %d: number of the slide.
+#: elements/carousel/render.php:19
+#, php-format
+msgid "Go to slide %d"
+msgstr "Ir a la diapositiva %d"
+
+#: elements/carousel/render.php:24
+#: src/Site/Forms.php:125
+msgid "Next"
+msgstr "Siguiente"
+
+#: elements/carousel/render.php:30
+msgid "Slides"
+msgstr "Diapositivas"
+
+#: elements/countdown/render.php:17
+msgid "days"
+msgstr "días"
+
+#: elements/countdown/render.php:18
+msgid "hours"
+msgstr "horas"
+
+#: elements/countdown/render.php:19
+msgid "minutes"
+msgstr "minutos"
+
+#: elements/countdown/render.php:20
+msgid "seconds"
+msgstr "segundos"
+
+#: elements/map/render.php:38
+msgid "Show the map. It connects to Google."
+msgstr "Mostrar el mapa. Se conecta con Google."
+
+#: elements/search/render.php:11
+#: elements/search/render.php:20
+#: languages/editor-texts.php:630
+#: languages/element-texts.php:265
+#: src/Import/Divi.php:576
+msgid "Search"
+msgstr "Buscar"
+
+#: elements/video/render.php:42
+msgid "Play the video"
+msgstr "Reproducir el video"
+
+#. translators: "%s" asked for it on %s.
+#: languages/editor-texts.php:10
+#, php-format
+msgid "\"%s\" asked for it on %s."
+msgstr "\"%s\" lo pidió el %s."
+
+#. translators: "%s" asked for it on %s.
+#: languages/editor-texts.php:11
+#, php-format
+msgid "\"%s\" works better. You can keep it."
+msgstr "\"%s\" funciona mejor. Puedes quedarte con ella."
+
+#. translators: "%s" works better. You can keep it.
+#: languages/editor-texts.php:12
+#, php-format
+msgid "%s chosen"
+msgstr "%s elegidos"
+
+#. translators: %s chosen
+#: languages/editor-texts.php:13
+#, php-format
+msgid "%s elements can be edited with Open Builder."
+msgstr "%s elementos se pueden editar con Open Builder."
+
+#. translators: %s elements can be edited with Open Builder.
+#: languages/editor-texts.php:14
+#, php-format
+msgid "%s elements selected."
+msgstr "%s elementos seleccionados."
+
+#. translators: %s elements selected.
+#: languages/editor-texts.php:15
+#, php-format
+msgid "%s entries changed. You can undo it in the activity."
+msgstr "%s contenidos cambiados. Puedes deshacerlo en la actividad."
+
+#. translators: %s entries changed. You can undo it in the activity.
+#: languages/editor-texts.php:16
+#, php-format
+msgid "%s entries would change."
+msgstr "%s contenidos cambiarían."
+
+#. translators: %s entries would change.
+#: languages/editor-texts.php:17
+#, php-format
+msgid "%s is editing this page now. If you both save, the second one will be warned."
+msgstr "%s está editando esta página ahora. Si guardan los dos, el segundo recibirá un aviso."
+
+#. translators: %s is editing this page now. If you both save, the second one will be warned.
+#: languages/editor-texts.php:18
+#, php-format
+msgid "%s saved another version. Yours is safe in this browser: nothing has been lost."
+msgstr "%s guardó otra versión. La tuya está a salvo en este navegador: no se perdió nada."
+
+#. translators: %s saved another version. Yours is safe in this browser: nothing has been lost.
+#: languages/editor-texts.php:19
+#, php-format
+msgid "(%1$s entries, %2$s images, %3$s MB)"
+msgstr "(%1$s contenidos, %2$s imágenes, %3$s MB)"
+
+#. translators: (%1$s entries, %2$s images, %3$s MB)
+#: languages/editor-texts.php:20
+msgid "(no title)"
+msgstr "(sin título)"
+
+#: languages/editor-texts.php:21
+msgid "30 days"
+msgstr "30 días"
+
+#: languages/editor-texts.php:22
+msgid "90 days"
+msgstr "90 días"
+
+#: languages/editor-texts.php:23
+msgid "A box over the background"
+msgstr "Una caja sobre el fondo"
+
+#: languages/editor-texts.php:24
+msgid "A footer"
+msgstr "Un pie de página"
+
+#: languages/editor-texts.php:25
+msgid "A header"
+msgstr "Una cabecera"
+
+#: languages/editor-texts.php:26
+msgid "A less important text"
+msgstr "Un texto menos importante"
+
+#: languages/editor-texts.php:27
+msgid "A link"
+msgstr "Un enlace"
+
+#: languages/editor-texts.php:28
+msgid "A shared style gives the same look to several elements. You create and change them in the editor: choose an element and, in Design, its shared style."
+msgstr "Un estilo compartido da el mismo aspecto a varios elementos. Se crean y cambian en el editor: elige un elemento y, en Diseño, su estilo compartido."
+
+#: languages/editor-texts.php:29
+msgid "A shared style is used by many elements. Change it once and all of them change."
+msgstr "Un estilo compartido lo usan muchos elementos. Si lo cambias una vez, cambian todos."
+
+#: languages/editor-texts.php:30
+msgid "A template exported from Elementor or from the library of Divi, with .json at the end."
+msgstr "Una plantilla exportada de Elementor o de la biblioteca de Divi, terminada en .json."
+
+#: languages/editor-texts.php:31
+msgid "A/B tests"
+msgstr "Pruebas A/B"
+
+#: languages/editor-texts.php:32
+msgid "Actions"
+msgstr "Acciones"
+
+#: languages/editor-texts.php:33
+msgid "Active"
+msgstr "Activo"
+
+#: languages/editor-texts.php:34
+#: src/Operations/Assistants.php:118
+msgid "Activity"
+msgstr "Actividad"
+
+#: languages/editor-texts.php:35
+msgid "Add"
+msgstr "Agregar"
+
+#: languages/editor-texts.php:36
+msgid "Add a CSS class"
+msgstr "Agregar una clase CSS"
+
+#: languages/editor-texts.php:37
+msgid "Add a condition"
+msgstr "Agregar una condición"
+
+#: languages/editor-texts.php:38
+msgid "Add an attribute"
+msgstr "Agregar un atributo"
+
+#: languages/editor-texts.php:39
+msgid "Add an interaction"
+msgstr "Agregar una interacción"
+
+#: languages/editor-texts.php:40
+msgid "Add below"
+msgstr "Agregar debajo"
+
+#: languages/editor-texts.php:41
+msgid "Add code"
+msgstr "Agregar código"
+
+#: languages/editor-texts.php:42
+msgid "Add elements"
+msgstr "Agregar elementos"
+
+#: languages/editor-texts.php:43
+msgid "Add images"
+msgstr "Agregar imágenes"
+
+#: languages/editor-texts.php:44
+msgid "Add or remove a CSS class"
+msgstr "Poner o quitar una clase CSS"
+
+#: languages/editor-texts.php:45
+msgid "Add something"
+msgstr "Agrega algo"
+
+#: languages/editor-texts.php:46
+msgid "Add this line to the file wp-config.php. It turns off all the advanced code without deleting it:"
+msgstr "Agrega esta línea al archivo wp-config.php. Apaga todo el código avanzado sin borrarlo:"
+
+#: languages/editor-texts.php:47
+msgid "Add this to the file mcp.json of Cursor."
+msgstr "Agrega esto al archivo mcp.json de Cursor."
+
+#. translators: Add: %s
+#: languages/editor-texts.php:48
+#, php-format
+msgid "Add: %s"
+msgstr "Agregar: %s"
+
+#. translators: Add: %s
+#: languages/editor-texts.php:49
+#: languages/element-texts.php:40
+msgid "Address"
+msgstr "Dirección"
+
+#: languages/editor-texts.php:50
+msgid "Address of the image"
+msgstr "Dirección de la imagen"
+
+#: languages/editor-texts.php:51
+msgid "Address of the link. Leave it empty to remove the link."
+msgstr "Dirección del enlace. Déjala vacía para quitar el enlace."
+
+#: languages/editor-texts.php:52
+msgid "Address of your site for the AI"
+msgstr "Dirección de tu sitio para la IA"
+
+#: languages/editor-texts.php:53
+msgid "Add…"
+msgstr "Agregar…"
+
+#: languages/editor-texts.php:54
+msgid "Administrators can always do everything. Each role still edits only what WordPress allows it to."
+msgstr "Los administradores siempre pueden hacer todo. Cada rol edita solo lo que WordPress le permite."
+
+#: languages/editor-texts.php:55
+msgid "Advanced"
+msgstr "Avanzado"
+
+#: languages/editor-texts.php:56
+#: src/Admin/Screens.php:39
+msgid "Advanced code"
+msgstr "Código avanzado"
+
+#: languages/editor-texts.php:57
+msgid "After scrolling a part of the page"
+msgstr "Después de recorrer una parte de la página"
+
+#: languages/editor-texts.php:58
+msgid "After some seconds"
+msgstr "Después de unos segundos"
+
+#: languages/editor-texts.php:59
+msgid "After some seconds without activity"
+msgstr "Después de unos segundos sin actividad"
+
+#: languages/editor-texts.php:60
+msgid "Afterwards they are deleted on their own. Zero keeps them until you delete them."
+msgstr "Después se borran solos. Con cero se conservan hasta que los borres."
+
+#: languages/editor-texts.php:61
+msgid "Alignment"
+msgstr "Alineación"
+
+#: languages/editor-texts.php:62
+#: languages/element-texts.php:42
+msgid "All"
+msgstr "Todo"
+
+#: languages/editor-texts.php:63
+msgid "All capitals"
+msgstr "Todo en mayúsculas"
+
+#: languages/editor-texts.php:64
+msgid "All lowercase"
+msgstr "Todo en minúsculas"
+
+#: languages/editor-texts.php:65
+msgid "All of them"
+msgstr "Todas"
+
+#: languages/editor-texts.php:66
+msgid "All of them are met"
+msgstr "Se cumplen todas"
+
+#: languages/editor-texts.php:67
+msgid "All sides together"
+msgstr "Todos los lados juntos"
+
+#: languages/editor-texts.php:68
+msgid "Allow"
+msgstr "Permitir"
+
+#: languages/editor-texts.php:69
+msgid "Also delete the templates, popups, components, global design, submissions and settings"
+msgstr "Borrar también las plantillas, los popups, los componentes, el diseño global, los envíos y los ajustes"
+
+#: languages/editor-texts.php:70
+msgid "Always"
+msgstr "Siempre"
+
+#: languages/editor-texts.php:71
+msgid "Amount"
+msgstr "Cantidad"
+
+#: languages/editor-texts.php:72
+msgid "An administrator has to turn it on first."
+msgstr "Primero lo tiene que encender un administrador."
+
+#: languages/editor-texts.php:73
+msgid "An update of the theme or plugin erases what you change here. For something lasting, use a child theme or a piece of code."
+msgstr "Una actualización del tema o del plugin borra lo que cambies aquí. Para algo duradero, usa un tema hijo o un fragmento de código."
+
+#: languages/editor-texts.php:74
+msgid "And the look of entries, lists and the page not found."
+msgstr "Y el aspecto de las entradas, los listados y la página de error 404."
+
+#: languages/editor-texts.php:75
+msgid "And this is a paragraph, with the size and the font that you chose."
+msgstr "Y esto es un párrafo, con el tamaño y la fuente que elegiste."
+
+#: languages/editor-texts.php:76
+msgid "Another color"
+msgstr "Otro color"
+
+#: languages/editor-texts.php:77
+msgid "Another part"
+msgstr "Otra parte"
+
+#: languages/editor-texts.php:78
+msgid "Another person"
+msgstr "Otra persona"
+
+#: languages/editor-texts.php:79
+msgid "Another version was saved. Yours is safe in this browser: nothing has been lost."
+msgstr "Se guardó otra versión. La tuya está a salvo en este navegador: no se perdió nada."
+
+#: languages/editor-texts.php:80
+msgid "Appear"
+msgstr "Aparecer"
+
+#: languages/editor-texts.php:81
+msgid "Approvals"
+msgstr "Aprobaciones"
+
+#: languages/editor-texts.php:82
+msgid "Approve"
+msgstr "Aprobar"
+
+#: languages/editor-texts.php:83
+msgid "Approved"
+msgstr "Aprobada"
+
+#: languages/editor-texts.php:84
+msgid "Approved and done"
+msgstr "Aprobada y hecha"
+
+#. translators: Approved, but it could not be done: %s
+#: languages/editor-texts.php:85
+#, php-format
+msgid "Approved, but it could not be done: %s"
+msgstr "Aprobada, pero no se pudo hacer: %s"
+
+#. translators: Approved, but it could not be done: %s
+#: languages/editor-texts.php:86
+msgid "Approved, but it failed"
+msgstr "Aprobada, pero falló"
+
+#: languages/editor-texts.php:87
+msgid "Around the content"
+msgstr "Alrededor del contenido"
+
+#: languages/editor-texts.php:88
+msgid "Arrow"
+msgstr "Flecha"
+
+#: languages/editor-texts.php:89
+msgid "As the theme does it"
+msgstr "Como lo hace el tema"
+
+#: languages/editor-texts.php:90
+msgid "As written"
+msgstr "Como está escrito"
+
+#: languages/editor-texts.php:91
+msgid "Ask for a page, a change or a menu in your own words, and see it on your site. You use your own account of Claude or ChatGPT: this plugin does not charge you or send data to anyone."
+msgstr "Pide una página, un cambio o un menú con tus propias palabras y míralo en tu sitio. Usas tu propia cuenta de Claude o ChatGPT: este plugin no te cobra ni envía datos a nadie."
+
+#: languages/editor-texts.php:92
+msgid "At least one is met"
+msgstr "Se cumple al menos una"
+
+#: languages/editor-texts.php:93
+msgid "At the beginning of the page"
+msgstr "Al principio de la página"
+
+#: languages/editor-texts.php:94
+msgid "At the end of the page"
+msgstr "Al final de la página"
+
+#: languages/editor-texts.php:95
+#: src/Site/Forms.php:123
+msgid "Back"
+msgstr "Volver"
+
+#: languages/editor-texts.php:96
+#: src/Design/Variables.php:35
+msgid "Background"
+msgstr "Fondo"
+
+#: languages/editor-texts.php:97
+msgid "Background of the page"
+msgstr "Fondo de la página"
+
+#: languages/editor-texts.php:98
+msgid "Balanced, for titles"
+msgstr "Equilibrado, para títulos"
+
+#: languages/editor-texts.php:99
+msgid "Bar"
+msgstr "Barra"
+
+#: languages/editor-texts.php:100
+msgid "Bar at the bottom"
+msgstr "Barra abajo"
+
+#: languages/editor-texts.php:101
+msgid "Bar at the top"
+msgstr "Barra arriba"
+
+#: languages/editor-texts.php:102
+msgid "Basic"
+msgstr "Básico"
+
+#: languages/editor-texts.php:103
+msgid "Best sellers"
+msgstr "Más vendidos"
+
+#: languages/editor-texts.php:104
+msgid "Black and white"
+msgstr "Blanco y negro"
+
+#: languages/editor-texts.php:105
+msgid "Blank component"
+msgstr "Componente en blanco"
+
+#: languages/editor-texts.php:106
+msgid "Blank popup"
+msgstr "Popup en blanco"
+
+#. translators: Block: %s
+#: languages/editor-texts.php:107
+#, php-format
+msgid "Block: %s"
+msgstr "Bloque: %s"
+
+#. translators: Block: %s
+#: languages/editor-texts.php:108
+msgid "Blur"
+msgstr "Desenfoque"
+
+#: languages/editor-texts.php:109
+msgid "Bold"
+msgstr "Negrita"
+
+#: languages/editor-texts.php:110
+msgid "Border and shadow"
+msgstr "Borde y sombra"
+
+#: languages/editor-texts.php:111
+msgid "Bottom"
+msgstr "Abajo"
+
+#: languages/editor-texts.php:112
+msgid "Bottom left"
+msgstr "Abajo a la izquierda"
+
+#: languages/editor-texts.php:113
+msgid "Bottom right"
+msgstr "Abajo a la derecha"
+
+#: languages/editor-texts.php:114
+msgid "Boxes and columns"
+msgstr "Cajas y columnas"
+
+#: languages/editor-texts.php:115
+msgid "Brightness"
+msgstr "Brillo"
+
+#: languages/editor-texts.php:116
+msgid "Bring a site or designs from a file"
+msgstr "Traer un sitio o diseños desde un archivo"
+
+#: languages/editor-texts.php:117
+msgid "Bring it back"
+msgstr "Recuperar"
+
+#: languages/editor-texts.php:118
+#: languages/element-texts.php:60
+msgid "Button"
+msgstr "Botón"
+
+#: languages/editor-texts.php:119
+msgid "CSS class"
+msgstr "Clase CSS"
+
+#: languages/editor-texts.php:120
+msgid "CSS classes"
+msgstr "Clases CSS"
+
+#: languages/editor-texts.php:121
+msgid "CSS of the page"
+msgstr "CSS de la página"
+
+#: languages/editor-texts.php:122
+msgid "Can be scrolled"
+msgstr "Se puede desplazar"
+
+#: languages/editor-texts.php:123
+#: src/Ai/Consent.php:84
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: languages/editor-texts.php:124
+msgid "Capital letters"
+msgstr "Mayúsculas"
+
+#: languages/editor-texts.php:125
+#: languages/element-texts.php:65
+msgid "Caption"
+msgstr "Pie de foto"
+
+#: languages/editor-texts.php:126
+msgid "Center"
+msgstr "Centro"
+
+#: languages/editor-texts.php:127
+msgid "Chance of being better than the original"
+msgstr "Probabilidad de ser mejor que el original"
+
+#: languages/editor-texts.php:128
+msgid "Change"
+msgstr "Cambiar"
+
+#: languages/editor-texts.php:129
+msgid "Change all the elements with this style"
+msgstr "Cambiar todos los elementos con este estilo"
+
+#: languages/editor-texts.php:130
+msgid "Change of address"
+msgstr "Cambio de dirección"
+
+#: languages/editor-texts.php:131
+msgid "Change the image"
+msgstr "Cambiar la imagen"
+
+#: languages/editor-texts.php:132
+msgid "Changed here. Click to remove the change."
+msgstr "Cambiado aquí. Pulsa para quitar el cambio."
+
+#: languages/editor-texts.php:133
+msgid "Check again"
+msgstr "Comprobar de nuevo"
+
+#: languages/editor-texts.php:134
+msgid "Check first"
+msgstr "Comprobar primero"
+
+#: languages/editor-texts.php:135
+msgid "Checking that your hosting allows it…"
+msgstr "Comprobando que tu hosting lo permite…"
+
+#: languages/editor-texts.php:136
+msgid "Choose"
+msgstr "Elegir"
+
+#: languages/editor-texts.php:137
+msgid "Choose \"Add custom connector\" and paste this address."
+msgstr "Elige \"Agregar conector personalizado\" y pega esta dirección."
+
+#. translators: Choose a color: %s
+#: languages/editor-texts.php:138
+#, php-format
+msgid "Choose a color: %s"
+msgstr "Elegir un color: %s"
+
+#. translators: Choose a color: %s
+#: languages/editor-texts.php:139
+msgid "Choose a component first."
+msgstr "Primero elige un componente."
+
+#: languages/editor-texts.php:140
+msgid "Choose a design to start a page with it. Inside the editor you can add as many as you want, and save your own."
+msgstr "Elige un diseño para empezar una página con él. Dentro del editor puedes agregar los que quieras y guardar los tuyos."
+
+#: languages/editor-texts.php:141
+msgid "Choose a file."
+msgstr "Elige un archivo."
+
+#: languages/editor-texts.php:142
+msgid "Choose a font"
+msgstr "Elegir una fuente"
+
+#: languages/editor-texts.php:143
+msgid "Choose a version to see it on the page. Nothing changes on the site until you save, and you can undo it."
+msgstr "Elige una versión para verla en la página. Nada cambia en el sitio hasta que guardes, y puedes deshacerlo."
+
+#: languages/editor-texts.php:144
+msgid "Choose a video"
+msgstr "Elegir un video"
+
+#: languages/editor-texts.php:145
+msgid "Choose a video of the library"
+msgstr "Elegir un video de la biblioteca"
+
+#: languages/editor-texts.php:146
+msgid "Choose an icon"
+msgstr "Elegir un ícono"
+
+#: languages/editor-texts.php:147
+msgid "Choose an image"
+msgstr "Elegir una imagen"
+
+#: languages/editor-texts.php:148
+msgid "Choose images"
+msgstr "Elegir imágenes"
+
+#. translators: Choose the submission of %s
+#: languages/editor-texts.php:149
+#, php-format
+msgid "Choose the submission of %s"
+msgstr "Elegir el envío de %s"
+
+#. translators: Choose the submission of %s
+#: languages/editor-texts.php:150
+msgid "Choose your colors and fonts"
+msgstr "Elige tus colores y fuentes"
+
+#: languages/editor-texts.php:151
+msgid "Choose…"
+msgstr "Elegir…"
+
+#: languages/editor-texts.php:152
+msgid "Chosen one"
+msgstr "El elegido"
+
+#. translators: Chosen: %s
+#: languages/editor-texts.php:153
+#, php-format
+msgid "Chosen: %s"
+msgstr "Elegido: %s"
+
+#. translators: Chosen: %s
+#: languages/editor-texts.php:154
+msgid "Classic content"
+msgstr "Contenido clásico"
+
+#: languages/editor-texts.php:155
+msgid "Click it again to write directly on the page."
+msgstr "Púlsalo otra vez para escribir directamente en la página."
+
+#: languages/editor-texts.php:156
+msgid "Click something on the page to change it."
+msgstr "Pulsa algo en la página para cambiarlo."
+
+#: languages/editor-texts.php:157
+#: src/Site/Popups.php:112
+msgid "Close"
+msgstr "Cerrar"
+
+#: languages/editor-texts.php:158
+msgid "Close the popup"
+msgstr "Cerrar el popup"
+
+#: languages/editor-texts.php:159
+#: src/Code/Snippets.php:367
+#: src/Operations/Code.php:172
+msgid "Code"
+msgstr "Código"
+
+#: languages/editor-texts.php:160
+msgid "Color"
+msgstr "Color"
+
+#. translators: Color of %s
+#: languages/editor-texts.php:161
+#, php-format
+msgid "Color of %s"
+msgstr "Color de %s"
+
+#. translators: Color of %s
+#: languages/editor-texts.php:162
+msgid "Color strength"
+msgstr "Intensidad del color"
+
+#: languages/editor-texts.php:163
+msgid "Colors and fonts"
+msgstr "Colores y fuentes"
+
+#: languages/editor-texts.php:164
+msgid "Colors of the site. If you change them in Global design, they change everywhere."
+msgstr "Colores del sitio. Si los cambias en Diseño global, cambian en todas partes."
+
+#: languages/editor-texts.php:165
+msgid "Colors, fonts and sizes"
+msgstr "Colores, fuentes y tamaños"
+
+#: languages/editor-texts.php:166
+#: languages/element-texts.php:80
+msgid "Columns"
+msgstr "Columnas"
+
+#: languages/editor-texts.php:167
+msgid "Columns it takes"
+msgstr "Columnas que ocupa"
+
+#: languages/editor-texts.php:168
+msgid "Come into focus"
+msgstr "Enfocarse"
+
+#. translators: Comes from: %s
+#: languages/editor-texts.php:169
+#, php-format
+msgid "Comes from: %s"
+msgstr "Viene de: %s"
+
+#. translators: Comes from: %s
+#: languages/editor-texts.php:170
+msgid "Comment"
+msgstr "Comentario"
+
+#: languages/editor-texts.php:171
+#: languages/element-texts.php:84
+msgid "Component"
+msgstr "Componente"
+
+#: languages/editor-texts.php:172
+msgid "Component created. You will find it in Add."
+msgstr "Componente creado. Lo encontrarás en Agregar."
+
+#: languages/editor-texts.php:173
+msgid "Component: if you change it, it changes everywhere"
+msgstr "Componente: si lo cambias, cambia en todas partes"
+
+#: languages/editor-texts.php:174
+#: src/Site/Types.php:24
+msgid "Components"
+msgstr "Componentes"
+
+#: languages/editor-texts.php:175
+msgid "Computer"
+msgstr "Computadora"
+
+#: languages/editor-texts.php:176
+msgid "Condition"
+msgstr "Condición"
+
+#: languages/editor-texts.php:177
+#: src/Ai/Consent.php:84
+msgid "Connect"
+msgstr "Conectar"
+
+#: languages/editor-texts.php:178
+msgid "Connect an assistant"
+msgstr "Conectar un asistente"
+
+#: languages/editor-texts.php:179
+msgid "Connect the service where you keep your contacts. Then, in each form, choose to which list it adds them. The keys are kept on your site and are not shown again."
+msgstr "Conecta el servicio donde guardas tus contactos. Después, en cada formulario, elige a qué lista los agrega. Las claves se guardan en tu sitio y no se vuelven a mostrar."
+
+#: languages/editor-texts.php:180
+msgid "Connected"
+msgstr "Conectado"
+
+#: languages/editor-texts.php:181
+msgid "Connected."
+msgstr "Conectado."
+
+#: languages/editor-texts.php:182
+msgid "Connections"
+msgstr "Conexiones"
+
+#: languages/editor-texts.php:183
+#: languages/element-texts.php:89
+msgid "Content"
+msgstr "Contenido"
+
+#: languages/editor-texts.php:184
+msgid "Continue"
+msgstr "Continuar"
+
+#: languages/editor-texts.php:185
+msgid "Continue on another line"
+msgstr "Continuar en otra línea"
+
+#: languages/editor-texts.php:186
+msgid "Continue where you left off"
+msgstr "Sigue donde lo dejaste"
+
+#: languages/editor-texts.php:187
+msgid "Contrast"
+msgstr "Contraste"
+
+#: languages/editor-texts.php:188
+msgid "Convert"
+msgstr "Convertir"
+
+#. translators: Convert "%s"
+#. translators: %s: title of a page.
+#: languages/editor-texts.php:189
+#: src/Operations/Tools.php:71
+#, php-format
+msgid "Convert \"%s\""
+msgstr "Convertir \"%s\""
+
+#. translators: Convert "%s"
+#: languages/editor-texts.php:190
+msgid "Convert your Elementor or Divi pages"
+msgstr "Convierte tus páginas de Elementor o Divi"
+
+#: languages/editor-texts.php:191
+msgid "Converted"
+msgstr "Convertido"
+
+#: languages/editor-texts.php:192
+msgid "Copied"
+msgstr "Copiado"
+
+#: languages/editor-texts.php:193
+msgid "Copied."
+msgstr "Copiado."
+
+#: languages/editor-texts.php:194
+msgid "Copied. It has no keys or personal data, so you can paste it when you ask for help."
+msgstr "Copiado. No tiene claves ni datos personales, así que puedes pegarlo cuando pidas ayuda."
+
+#: languages/editor-texts.php:195
+msgid "Copied. The copy is a draft."
+msgstr "Copiado. La copia es un borrador."
+
+#: languages/editor-texts.php:196
+msgid "Copy"
+msgstr "Copiar"
+
+#: languages/editor-texts.php:197
+msgid "Copy it now: it will not be shown again. It only works for the address of the AI, not to enter WordPress."
+msgstr "Cópiala ahora: no se volverá a mostrar. Solo sirve para la dirección de la IA, no para entrar a WordPress."
+
+#. translators: Copy of %s
+#: languages/editor-texts.php:198
+#, php-format
+msgid "Copy of %s"
+msgstr "Copia de %s"
+
+#. translators: Copy of %s
+#: languages/editor-texts.php:199
+msgid "Copy styles"
+msgstr "Copiar estilos"
+
+#: languages/editor-texts.php:200
+msgid "Copy to another site"
+msgstr "Copiar a otro sitio"
+
+#: languages/editor-texts.php:201
+msgid "Copy to ask for help"
+msgstr "Copiar para pedir ayuda"
+
+#: languages/editor-texts.php:202
+msgid "Copy to the library the images that are on other sites"
+msgstr "Copiar a la biblioteca las imágenes que están en otros sitios"
+
+#: languages/editor-texts.php:203
+msgid "Create"
+msgstr "Crear"
+
+#: languages/editor-texts.php:204
+msgid "Create a connector, paste this address and choose OAuth."
+msgstr "Crea un conector, pega esta dirección y elige OAuth."
+
+#: languages/editor-texts.php:205
+msgid "Create a page"
+msgstr "Crear una página"
+
+#: languages/editor-texts.php:206
+msgid "Create a password only for that tool."
+msgstr "Crea una contraseña solo para esa herramienta."
+
+#: languages/editor-texts.php:207
+msgid "Create the file"
+msgstr "Crear el archivo"
+
+#: languages/editor-texts.php:208
+msgid "Create the password"
+msgstr "Crear la contraseña"
+
+#: languages/editor-texts.php:209
+msgid "Cross alignment"
+msgstr "Alineación transversal"
+
+#: languages/editor-texts.php:210
+msgid "Crossed out"
+msgstr "Tachado"
+
+#: languages/editor-texts.php:211
+msgid "Current or open"
+msgstr "Actual o abierto"
+
+#: languages/editor-texts.php:212
+msgid "Cut"
+msgstr "Cortar"
+
+#: languages/editor-texts.php:213
+msgid "Dashed"
+msgstr "Guiones"
+
+#: languages/editor-texts.php:214
+#: languages/element-texts.php:96
+#: src/Elements/Dynamic.php:36
+msgid "Date"
+msgstr "Fecha"
+
+#: languages/editor-texts.php:215
+msgid "Days"
+msgstr "Días"
+
+#: languages/editor-texts.php:216
+msgid "Days of the week"
+msgstr "Días de la semana"
+
+#: languages/editor-texts.php:217
+msgid "Days that the submissions are kept"
+msgstr "Días que se conservan los envíos"
+
+#: languages/editor-texts.php:218
+msgid "Decided"
+msgstr "Decidido"
+
+#: languages/editor-texts.php:219
+msgid "Decision"
+msgstr "Decisión"
+
+#: languages/editor-texts.php:220
+msgid "Delete"
+msgstr "Borrar"
+
+#. translators: Delete "%s" from the library
+#: languages/editor-texts.php:221
+#, php-format
+msgid "Delete \"%s\" from the library"
+msgstr "Borrar \"%s\" de la biblioteca"
+
+#. translators: Delete "%s" from the library
+#: languages/editor-texts.php:222
+#, php-format
+msgid "Delete \"%s\" from the library?"
+msgstr "¿Borrar \"%s\" de la biblioteca?"
+
+#. translators: Delete "%s" from the library?
+#: languages/editor-texts.php:223
+#, php-format
+msgid "Delete \"%s\"?"
+msgstr "¿Borrar \"%s\"?"
+
+#. translators: Delete "%s"?
+#: languages/editor-texts.php:224
+msgid "Delete for ever"
+msgstr "Borrar para siempre"
+
+#. translators: Delete the style "%s"? The elements that use it will lose that look.
+#: languages/editor-texts.php:225
+#, php-format
+msgid "Delete the style \"%s\"? The elements that use it will lose that look."
+msgstr "¿Borrar el estilo \"%s\"? Los elementos que lo usan perderán ese aspecto."
+
+#. translators: Delete the style "%s"? The elements that use it will lose that look.
+#: languages/editor-texts.php:226
+msgid "Delete them for ever? This cannot be undone."
+msgstr "¿Borrarlos para siempre? Esto no se puede deshacer."
+
+#: languages/editor-texts.php:227
+msgid "Deleted."
+msgstr "Borrado."
+
+#: languages/editor-texts.php:228
+msgid "Describe the image for people who cannot see it"
+msgstr "Describe la imagen para las personas que no pueden verla"
+
+#: languages/editor-texts.php:229
+msgid "Description of the image"
+msgstr "Descripción de la imagen"
+
+#: languages/editor-texts.php:230
+msgid "Design"
+msgstr "Diseño"
+
+#: languages/editor-texts.php:231
+msgid "Design: each copy is independent"
+msgstr "Diseño: cada copia es independiente"
+
+#: languages/editor-texts.php:232
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: languages/editor-texts.php:233
+msgid "Direction"
+msgstr "Dirección"
+
+#: languages/editor-texts.php:234
+msgid "Discard"
+msgstr "Descartar"
+
+#: languages/editor-texts.php:235
+msgid "Discard it"
+msgstr "Descartarla"
+
+#: languages/editor-texts.php:236
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#. translators: Disconnect "%s"? To use it again you will have to connect it again.
+#: languages/editor-texts.php:237
+#, php-format
+msgid "Disconnect \"%s\"? To use it again you will have to connect it again."
+msgstr "¿Desconectar \"%s\"? Para volver a usarlo tendrás que conectarlo otra vez."
+
+#. translators: Disconnect "%s"? To use it again you will have to connect it again.
+#: languages/editor-texts.php:238
+msgid "Disconnected."
+msgstr "Desconectado."
+
+#: languages/editor-texts.php:239
+msgid "Do"
+msgstr "Hacer"
+
+#: languages/editor-texts.php:240
+msgid "Done. Now connect your assistant."
+msgstr "Listo. Ahora conecta tu asistente."
+
+#: languages/editor-texts.php:241
+msgid "Done. The AI will see the result."
+msgstr "Listo. La IA verá el resultado."
+
+#: languages/editor-texts.php:242
+msgid "Done. The styles are made again on the next visit."
+msgstr "Listo. Los estilos se vuelven a crear en la próxima visita."
+
+#: languages/editor-texts.php:243
+msgid "Done. These are now the colors and fonts of your theme."
+msgstr "Listo. Ahora estos son los colores y las fuentes de tu tema."
+
+#: languages/editor-texts.php:244
+msgid "Dot"
+msgstr "Punto"
+
+#: languages/editor-texts.php:245
+msgid "Dotted"
+msgstr "Puntos"
+
+#: languages/editor-texts.php:246
+msgid "Double"
+msgstr "Doble"
+
+#: languages/editor-texts.php:247
+msgid "Down"
+msgstr "Bajar"
+
+#: languages/editor-texts.php:248
+msgid "Download"
+msgstr "Descargar"
+
+#: languages/editor-texts.php:249
+msgid "Download for a spreadsheet"
+msgstr "Descargar para una hoja de cálculo"
+
+#: languages/editor-texts.php:250
+msgid "Download the file"
+msgstr "Descargar el archivo"
+
+#: languages/editor-texts.php:251
+msgid "Draft"
+msgstr "Borrador"
+
+#: languages/editor-texts.php:252
+msgid "Draft saved."
+msgstr "Borrador guardado."
+
+#: languages/editor-texts.php:253
+msgid "Drafts"
+msgstr "Borradores"
+
+#: languages/editor-texts.php:254
+msgid "Drag to change the order. With the keyboard: arrows to move around, Alt and arrows to move the element, F2 to rename it."
+msgstr "Arrastra para cambiar el orden. Con el teclado: flechas para moverte, Alt y flechas para mover el elemento, F2 para cambiarle el nombre."
+
+#: languages/editor-texts.php:255
+msgid "Drag to move"
+msgstr "Arrastra para mover"
+
+#: languages/editor-texts.php:256
+msgid "Drawing"
+msgstr "Dibujo"
+
+#: languages/editor-texts.php:257
+msgid "Duplicate"
+msgstr "Duplicar"
+
+#. translators: Duplicate "%s"
+#: languages/editor-texts.php:258
+#, php-format
+msgid "Duplicate \"%s\""
+msgstr "Duplicar \"%s\""
+
+#. translators: Duplicate "%s"
+#: languages/editor-texts.php:259
+#, php-format
+msgid "Each one of: %s"
+msgstr "Cada uno de: %s"
+
+#. translators: Each one of: %s
+#: languages/editor-texts.php:260
+msgid "Each side apart"
+msgstr "Cada lado aparte"
+
+#: languages/editor-texts.php:261
+msgid "Edit"
+msgstr "Editar"
+
+#: languages/editor-texts.php:262
+msgid "Edit the component"
+msgstr "Editar el componente"
+
+#: languages/editor-texts.php:263
+msgid "Element"
+msgstr "Elemento"
+
+#: languages/editor-texts.php:264
+msgid "Elements"
+msgstr "Elementos"
+
+#: languages/editor-texts.php:265
+msgid "Elements of this page that use it"
+msgstr "Elementos de esta página que lo usan"
+
+#: languages/editor-texts.php:266
+#: src/Operations/Site.php:352
+msgid "Email services"
+msgstr "Servicios de email"
+
+#: languages/editor-texts.php:267
+msgid "End"
+msgstr "Final"
+
+#: languages/editor-texts.php:268
+msgid "Entrance"
+msgstr "Entrada"
+
+#: languages/editor-texts.php:269
+#: languages/element-texts.php:107
+msgid "Entry"
+msgstr "Contenido"
+
+#: languages/editor-texts.php:270
+msgid "Every AI is paused."
+msgstr "Todas las IA están en pausa."
+
+#: languages/editor-texts.php:271
+msgid "Every change is written down and can be undone."
+msgstr "Cada cambio queda anotado y se puede deshacer."
+
+#: languages/editor-texts.php:272
+msgid "Every entry and page"
+msgstr "Todas las entradas y páginas"
+
+#: languages/editor-texts.php:273
+msgid "Every list of entries"
+msgstr "Todos los listados de entradas"
+
+#: languages/editor-texts.php:274
+msgid "Every page uses these values. If you change one here, it changes everywhere."
+msgstr "Todas las páginas usan estos valores. Si cambias uno aquí, cambia en todas partes."
+
+#: languages/editor-texts.php:275
+msgid "Everything"
+msgstr "Todo"
+
+#: languages/editor-texts.php:276
+msgid "Everything could be converted."
+msgstr "Se pudo convertir todo."
+
+#: languages/editor-texts.php:277
+msgid "Everything that people and assistants did with Open Builder."
+msgstr "Todo lo que hicieron las personas y los asistentes con Open Builder."
+
+#: languages/editor-texts.php:278
+msgid "Everything: content and design"
+msgstr "Todo: contenido y diseño"
+
+#: languages/editor-texts.php:279
+msgid "Exact columns"
+msgstr "Columnas exactas"
+
+#: languages/editor-texts.php:280
+msgid "Exact rows"
+msgstr "Filas exactas"
+
+#: languages/editor-texts.php:281
+msgid "Except on"
+msgstr "Excepto en"
+
+#: languages/editor-texts.php:282
+msgid "Expired"
+msgstr "Caducó"
+
+#: languages/editor-texts.php:283
+msgid "Export"
+msgstr "Exportar"
+
+#: languages/editor-texts.php:284
+msgid "Extra bold"
+msgstr "Extranegrita"
+
+#: languages/editor-texts.php:285
+msgid "Fades in"
+msgstr "Aparece poco a poco"
+
+#: languages/editor-texts.php:286
+msgid "Fast"
+msgstr "Rápido"
+
+#: languages/editor-texts.php:287
+#: src/Elements/Dynamic.php:41
+msgid "Featured image"
+msgstr "Imagen destacada"
+
+#: languages/editor-texts.php:288
+msgid "Field to write"
+msgstr "Campo para escribir"
+
+#: languages/editor-texts.php:289
+msgid "File to convert"
+msgstr "Archivo para convertir"
+
+#: languages/editor-texts.php:290
+msgid "File to install"
+msgstr "Archivo para instalar"
+
+#: languages/editor-texts.php:291
+msgid "Files"
+msgstr "Archivos"
+
+#: languages/editor-texts.php:292
+#: src/Operations/Code.php:103
+msgid "Files of themes and plugins"
+msgstr "Archivos de temas y plugins"
+
+#: languages/editor-texts.php:293
+msgid "Fill"
+msgstr "Llenar"
+
+#: languages/editor-texts.php:294
+msgid "Fill what is left"
+msgstr "Ocupar lo que queda"
+
+#: languages/editor-texts.php:295
+msgid "Fill, cutting what is left over"
+msgstr "Llenar, recortando lo que sobra"
+
+#: languages/editor-texts.php:296
+msgid "Filters"
+msgstr "Filtros"
+
+#: languages/editor-texts.php:297
+msgid "First letter of each word"
+msgstr "Primera letra de cada palabra"
+
+#: languages/editor-texts.php:298
+msgid "Fixed on the screen"
+msgstr "Fijo en la pantalla"
+
+#: languages/editor-texts.php:299
+msgid "Font"
+msgstr "Fuente"
+
+#: languages/editor-texts.php:300
+msgid "Font installed on your site. Visitors do not connect to Google."
+msgstr "Fuente instalada en tu sitio. Los visitantes no se conectan con Google."
+
+#: languages/editor-texts.php:301
+msgid "Font installed on your site. Visitors do not connect to Google. Reload the editor to see it."
+msgstr "Fuente instalada en tu sitio. Los visitantes no se conectan con Google. Vuelve a cargar el editor para verla."
+
+#: languages/editor-texts.php:302
+#: languages/element-texts.php:126
+msgid "Footer"
+msgstr "Pie de página"
+
+#: languages/editor-texts.php:303
+msgid "For how long"
+msgstr "Por cuánto tiempo"
+
+#: languages/editor-texts.php:304
+msgid "For the new sections. For example 1200px."
+msgstr "Para las secciones nuevas. Por ejemplo, 1200px."
+
+#: languages/editor-texts.php:305
+#: languages/element-texts.php:131
+msgid "Form"
+msgstr "Formulario"
+
+#: languages/editor-texts.php:306
+msgid "Free inside its box"
+msgstr "Libre dentro de su caja"
+
+#: languages/editor-texts.php:307
+msgid "From"
+msgstr "Desde"
+
+#: languages/editor-texts.php:308
+msgid "From Elementor or Divi"
+msgstr "Desde Elementor o Divi"
+
+#: languages/editor-texts.php:309
+msgid "From a file"
+msgstr "Desde un archivo"
+
+#: languages/editor-texts.php:310
+msgid "From above"
+msgstr "Desde arriba"
+
+#: languages/editor-texts.php:311
+msgid "From below"
+msgstr "Desde abajo"
+
+#: languages/editor-texts.php:312
+msgid "From now on it will ask again."
+msgstr "Desde ahora volverá a preguntar."
+
+#: languages/editor-texts.php:313
+msgid "From other plugins"
+msgstr "De otros plugins"
+
+#: languages/editor-texts.php:314
+msgid "From the date"
+msgstr "Desde la fecha"
+
+#: languages/editor-texts.php:315
+msgid "From the left"
+msgstr "Desde la izquierda"
+
+#: languages/editor-texts.php:316
+msgid "From the right"
+msgstr "Desde la derecha"
+
+#: languages/editor-texts.php:317
+msgid "General"
+msgstr "General"
+
+#: languages/editor-texts.php:318
+msgid "Glass"
+msgstr "Vidrio"
+
+#: languages/editor-texts.php:319
+#: src/Admin/Screens.php:35
+msgid "Global design"
+msgstr "Diseño global"
+
+#: languages/editor-texts.php:320
+msgid "Go to"
+msgstr "Ir a"
+
+#. translators: Go to: %s
+#: languages/editor-texts.php:321
+#, php-format
+msgid "Go to: %s"
+msgstr "Ir a: %s"
+
+#. translators: Go to: %s
+#: languages/editor-texts.php:322
+msgid "Goals"
+msgstr "Objetivos"
+
+#: languages/editor-texts.php:323
+msgid "Good"
+msgstr "Bien"
+
+#: languages/editor-texts.php:324
+msgid "Gradient or CSS"
+msgstr "Degradado o CSS"
+
+#: languages/editor-texts.php:325
+msgid "Grid"
+msgstr "Cuadrícula"
+
+#: languages/editor-texts.php:326
+msgid "Grow"
+msgstr "Crecer"
+
+#: languages/editor-texts.php:327
+msgid "HTML attributes"
+msgstr "Atributos HTML"
+
+#: languages/editor-texts.php:328
+msgid "Hard"
+msgstr "Marcada"
+
+#: languages/editor-texts.php:329
+msgid "Has changes"
+msgstr "Tiene cambios"
+
+#: languages/editor-texts.php:330
+#: languages/element-texts.php:149
+msgid "Header"
+msgstr "Cabecera"
+
+#: languages/editor-texts.php:331
+msgid "Header, full width and footer"
+msgstr "Cabecera, ancho completo y pie"
+
+#: languages/editor-texts.php:332
+msgid "Height"
+msgstr "Alto"
+
+#: languages/editor-texts.php:333
+msgid "Here you will see the pages that you make."
+msgstr "Aquí verás las páginas que hagas."
+
+#: languages/editor-texts.php:334
+msgid "Hidden"
+msgstr "Oculto"
+
+#: languages/editor-texts.php:335
+msgid "Hide"
+msgstr "Ocultar"
+
+#: languages/editor-texts.php:336
+msgid "Hide the title of the theme"
+msgstr "Ocultar el título del tema"
+
+#: languages/editor-texts.php:337
+msgid "How"
+msgstr "Cómo"
+
+#: languages/editor-texts.php:338
+msgid "How it opens"
+msgstr "Cómo se abre"
+
+#: languages/editor-texts.php:339
+msgid "How many"
+msgstr "Cuántos"
+
+#: languages/editor-texts.php:340
+msgid "How often"
+msgstr "Cada cuánto"
+
+#: languages/editor-texts.php:341
+msgid "How the conditions are combined"
+msgstr "Cómo se combinan las condiciones"
+
+#: languages/editor-texts.php:342
+msgid "How the image fits"
+msgstr "Cómo encaja la imagen"
+
+#: languages/editor-texts.php:343
+msgid "I have copied it"
+msgstr "Ya la copié"
+
+#: languages/editor-texts.php:344
+msgid "I made this file"
+msgstr "Este archivo lo hice yo"
+
+#: languages/editor-texts.php:345
+#: languages/element-texts.php:160
+msgid "Icon"
+msgstr "Ícono"
+
+#: languages/editor-texts.php:346
+msgid "Icons"
+msgstr "Íconos"
+
+#: languages/editor-texts.php:347
+msgid "Id, for links such as #contact"
+msgstr "Id, para enlaces como #contacto"
+
+#: languages/editor-texts.php:348
+msgid "If it does not fit"
+msgstr "Si no cabe"
+
+#: languages/editor-texts.php:349
+msgid "If the site breaks because of a piece of code"
+msgstr "Si el sitio se rompe por un fragmento de código"
+
+#: languages/editor-texts.php:350
+msgid "If there is nothing"
+msgstr "Si no hay nada"
+
+#: languages/editor-texts.php:351
+msgid "If you delete the plugin"
+msgstr "Si borras el plugin"
+
+#. translators: If you did not ask for this, reject it. It expires on %s.
+#: languages/editor-texts.php:352
+#, php-format
+msgid "If you did not ask for this, reject it. It expires on %s."
+msgstr "Si no pediste esto, recházalo. Caduca el %s."
+
+#. translators: If you did not ask for this, reject it. It expires on %s.
+#: languages/editor-texts.php:353
+msgid "If your site moved to another domain, change the old address inside what you made with Open Builder: links, images and backgrounds."
+msgstr "Si tu sitio cambió de dominio, cambia la dirección vieja dentro de lo que hiciste con Open Builder: enlaces, imágenes y fondos."
+
+#: languages/editor-texts.php:354
+#: languages/element-texts.php:164
+msgid "Image"
+msgstr "Imagen"
+
+#: languages/editor-texts.php:355
+msgid "Images and video"
+msgstr "Imágenes y video"
+
+#: languages/editor-texts.php:356
+msgid "Import designs from a file"
+msgstr "Importar diseños desde un archivo"
+
+#: languages/editor-texts.php:357
+msgid "In ChatGPT, open Settings, Apps and connectors, and turn on the developer mode in the advanced options."
+msgstr "En ChatGPT, abre Ajustes, Aplicaciones y conectores, y activa el modo de desarrollador en las opciones avanzadas."
+
+#: languages/editor-texts.php:358
+msgid "In Claude, open Settings and then Connectors."
+msgstr "En Claude, abre Ajustes y después Conectores."
+
+#: languages/editor-texts.php:359
+msgid "In a line"
+msgstr "En línea"
+
+#: languages/editor-texts.php:360
+msgid "In a single line"
+msgstr "En una sola línea"
+
+#: languages/editor-texts.php:361
+msgid "In front or behind"
+msgstr "Delante o detrás"
+
+#: languages/editor-texts.php:362
+msgid "In pixels. A change applies to the whole site."
+msgstr "En píxeles. Un cambio se aplica a todo el sitio."
+
+#: languages/editor-texts.php:363
+msgid "In the center"
+msgstr "En el centro"
+
+#: languages/editor-texts.php:364
+msgid "In the editor it is always seen. On sites with page cache, conditions about the visitor may not work: this only affects the pages kept in the cache."
+msgstr "En el editor se ve siempre. En sitios con caché de página, las condiciones sobre el visitante pueden no funcionar: esto solo afecta a las páginas guardadas en la caché."
+
+#: languages/editor-texts.php:365
+msgid "In the head of the page"
+msgstr "En la cabecera del código de la página"
+
+#: languages/editor-texts.php:366
+msgid "Include the addresses that the forms send to"
+msgstr "Incluir las direcciones a las que envían los formularios"
+
+#: languages/editor-texts.php:367
+msgid "Inside"
+msgstr "Dentro"
+
+#: languages/editor-texts.php:368
+msgid "Install"
+msgstr "Instalar"
+
+#: languages/editor-texts.php:369
+msgid "Install another one"
+msgstr "Instalar otro"
+
+#: languages/editor-texts.php:370
+msgid "Installed."
+msgstr "Instalado."
+
+#: languages/editor-texts.php:371
+msgid "Interactions"
+msgstr "Interacciones"
+
+#: languages/editor-texts.php:372
+msgid "Interactive"
+msgstr "Interactivo"
+
+#: languages/editor-texts.php:373
+msgid "Is hidden"
+msgstr "Se oculta"
+
+#: languages/editor-texts.php:374
+msgid "Is seen"
+msgstr "Se ve"
+
+#: languages/editor-texts.php:375
+msgid "It also changes what visitors see: pages, templates, menus, colors and products."
+msgstr "También cambia lo que ven los visitantes: páginas, plantillas, menús, colores y productos."
+
+#: languages/editor-texts.php:376
+msgid "It can also ask for changes in settings, users, plugins and themes. Each one waits for your approval."
+msgstr "También puede pedir cambios en ajustes, usuarios, plugins y temas. Cada uno espera tu aprobación."
+
+#: languages/editor-texts.php:377
+msgid "It can change things"
+msgstr "Puede cambiar cosas"
+
+#: languages/editor-texts.php:378
+msgid "It can work again."
+msgstr "Puede volver a trabajar."
+
+#: languages/editor-texts.php:379
+msgid "It cannot use the editor"
+msgstr "No puede usar el editor"
+
+#. translators: It comes from %s.
+#: languages/editor-texts.php:380
+#, php-format
+msgid "It comes from %s."
+msgstr "Viene de %s."
+
+#. translators: It comes from %s.
+#: languages/editor-texts.php:381
+msgid "It comes into view"
+msgstr "Aparece en pantalla"
+
+#: languages/editor-texts.php:382
+msgid "It does not show anywhere yet"
+msgstr "Todavía no se muestra en ninguna parte"
+
+#: languages/editor-texts.php:383
+msgid "It failed"
+msgstr "Falló"
+
+#. translators: It has %1$s entries, %2$s images and %3$s menus.
+#: languages/editor-texts.php:384
+#, php-format
+msgid "It has %1$s entries, %2$s images and %3$s menus."
+msgstr "Tiene %1$s contenidos, %2$s imágenes y %3$s menús."
+
+#. translators: It has %1$s entries, %2$s images and %3$s menus.
+#: languages/editor-texts.php:385
+msgid "It installs MCP Adapter, the official free plugin of WordPress for this, from WordPress.org."
+msgstr "Instala MCP Adapter, el plugin oficial y gratuito de WordPress para esto, desde WordPress.org."
+
+#: languages/editor-texts.php:386
+msgid "It is"
+msgstr "Es"
+
+#: languages/editor-texts.php:387
+msgid "It is a delicate action, so it always needs a person."
+msgstr "Es una acción delicada, así que siempre necesita a una persona."
+
+#: languages/editor-texts.php:388
+msgid "It is deleted from the server after one day."
+msgstr "Se borra del servidor después de un día."
+
+#: languages/editor-texts.php:389
+msgid "It is in the trash. You can recover it in AI assistants, Activity."
+msgstr "Está en la papelera. Puedes recuperarlo en Asistentes de IA, Actividad."
+
+#: languages/editor-texts.php:390
+msgid "It is off because almost nobody needs it. An AI can only propose code: it always waits for your approval."
+msgstr "Está apagado porque casi nadie lo necesita. Una IA solo puede proponer código: siempre espera tu aprobación."
+
+#: languages/editor-texts.php:391
+msgid "It is off."
+msgstr "Está apagado."
+
+#: languages/editor-texts.php:392
+msgid "It is pressed"
+msgstr "Se pulsa"
+
+#: languages/editor-texts.php:393
+msgid "It is the home page"
+msgstr "Es la página de inicio"
+
+#: languages/editor-texts.php:394
+msgid "It is too soon to know. Wait until more people see it."
+msgstr "Es pronto para saberlo. Espera a que la vea más gente."
+
+#: languages/editor-texts.php:395
+msgid "It keeps its scripts and where its forms send data. Do not check it if someone else gave it to you."
+msgstr "Conserva sus scripts y los sitios a los que sus formularios envían datos. No lo marques si te lo dio otra persona."
+
+#: languages/editor-texts.php:396
+msgid "It keeps its scripts. Do not check it if someone else gave it to you."
+msgstr "Conserva sus scripts. No marques esta casilla si te lo dio otra persona."
+
+#: languages/editor-texts.php:397
+msgid "It looks at the site and answers questions. It cannot change anything."
+msgstr "Mira el sitio y responde preguntas. No puede cambiar nada."
+
+#: languages/editor-texts.php:398
+msgid "It makes a copy of the page as a draft and tells you one by one what could not be converted. The original is not touched."
+msgstr "Hace una copia de la página como borrador y te dice una por una las cosas que no se pudieron convertir. El original no se toca."
+
+#: languages/editor-texts.php:399
+msgid "It only reads"
+msgstr "Solo lee"
+
+#: languages/editor-texts.php:400
+msgid "It opens"
+msgstr "Se abre"
+
+#: languages/editor-texts.php:401
+msgid "It prepares pages and changes that nobody sees until you publish them."
+msgstr "Prepara páginas y cambios que nadie ve hasta que los publiques."
+
+#: languages/editor-texts.php:402
+msgid "It read text of strangers: for a while, what it publishes needs approval"
+msgstr "Leyó textos de desconocidos: durante un rato, lo que publique necesita aprobación"
+
+#. translators: It uses these fonts: %s. Install them in Global design so it looks the same.
+#: languages/editor-texts.php:403
+#, php-format
+msgid "It uses these fonts: %s. Install them in Global design so it looks the same."
+msgstr "Usa estas fuentes: %s. Instálalas en Diseño global para que se vea igual."
+
+#. translators: It uses these fonts: %s. Install them in Global design so it looks the same.
+#: languages/editor-texts.php:404
+#, php-format
+msgid "It was turned off because it failed: %s"
+msgstr "Se apagó porque falló: %s"
+
+#. translators: It was turned off because it failed: %s
+#: languages/editor-texts.php:405
+msgid "It will be added at the end of the page. You can also drag it."
+msgstr "Se agregará al final de la página. También puedes arrastrarlo."
+
+#. translators: It will be added next to or inside "%s". You can also drag it.
+#: languages/editor-texts.php:406
+#, php-format
+msgid "It will be added next to or inside \"%s\". You can also drag it."
+msgstr "Se agregará junto a \"%s\" o dentro. También puedes arrastrarlo."
+
+#. translators: It will be added next to or inside "%s". You can also drag it.
+#: languages/editor-texts.php:407
+msgid "It would send data to an address that you have not used before."
+msgstr "Enviaría datos a una dirección que no has usado antes."
+
+#: languages/editor-texts.php:408
+msgid "Italics"
+msgstr "Cursiva"
+
+#: languages/editor-texts.php:409
+msgid "Item"
+msgstr "Elemento"
+
+#. translators: Item %s
+#: languages/editor-texts.php:410
+#, php-format
+msgid "Item %s"
+msgstr "Elemento %s"
+
+#. translators: Item %s
+#: languages/editor-texts.php:411
+msgid "Its place in the box"
+msgstr "Su lugar en la caja"
+
+#: languages/editor-texts.php:412
+msgid "Justify"
+msgstr "Justificar"
+
+#: languages/editor-texts.php:413
+msgid "Keep mine"
+msgstr "Conservar la mía"
+
+#: languages/editor-texts.php:414
+msgid "Keyboard focus"
+msgstr "Foco del teclado"
+
+#: languages/editor-texts.php:415
+msgid "Keyboard shortcuts"
+msgstr "Atajos de teclado"
+
+#: languages/editor-texts.php:416
+#: languages/element-texts.php:169
+msgid "Label"
+msgstr "Etiqueta"
+
+#: languages/editor-texts.php:417
+msgid "Large"
+msgstr "Grande"
+
+#: languages/editor-texts.php:418
+#: src/Elements/Dynamic.php:37
+msgid "Last change"
+msgstr "Último cambio"
+
+#: languages/editor-texts.php:419
+msgid "Last use"
+msgstr "Último uso"
+
+#: languages/editor-texts.php:420
+msgid "Layers"
+msgstr "Capas"
+
+#: languages/editor-texts.php:421
+msgid "Layout"
+msgstr "Distribución"
+
+#: languages/editor-texts.php:422
+msgid "Leave"
+msgstr "Salir"
+
+#: languages/editor-texts.php:423
+msgid "Leave safe mode"
+msgstr "Salir del modo seguro"
+
+#: languages/editor-texts.php:424
+msgid "Leave the editor"
+msgstr "Salir del editor"
+
+#: languages/editor-texts.php:425
+msgid "Leave without saving the changes of this file?"
+msgstr "¿Salir sin guardar los cambios de este archivo?"
+
+#: languages/editor-texts.php:426
+msgid "Left"
+msgstr "Izquierda"
+
+#: languages/editor-texts.php:427
+msgid "Let administrators add PHP, JavaScript, CSS and HTML, and edit files of themes and plugins"
+msgstr "Permitir a los administradores agregar PHP, JavaScript, CSS y HTML, y editar archivos de temas y plugins"
+
+#: languages/editor-texts.php:428
+msgid "Let them work again"
+msgstr "Dejar que vuelvan a trabajar"
+
+#: languages/editor-texts.php:429
+msgid "Light"
+msgstr "Fina"
+
+#: languages/editor-texts.php:430
+#: languages/element-texts.php:173
+msgid "Line"
+msgstr "Línea"
+
+#: languages/editor-texts.php:431
+msgid "Line breaks"
+msgstr "Saltos de línea"
+
+#: languages/editor-texts.php:432
+#: languages/element-texts.php:174
+msgid "Link"
+msgstr "Enlace"
+
+#: languages/editor-texts.php:433
+msgid "Links"
+msgstr "Enlaces"
+
+#: languages/editor-texts.php:434
+#: languages/element-texts.php:176
+msgid "List"
+msgstr "Lista"
+
+#: languages/editor-texts.php:435
+msgid "List of entries"
+msgstr "Listado de contenidos"
+
+#: languages/editor-texts.php:436
+msgid "Loading the page…"
+msgstr "Cargando la página…"
+
+#: languages/editor-texts.php:437
+#: src/Admin/Screens.php:69
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: languages/editor-texts.php:438
+msgid "Lowest or oldest first"
+msgstr "De menor a mayor o del más antiguo"
+
+#: languages/editor-texts.php:439
+msgid "Made from the title"
+msgstr "Se crea a partir del título"
+
+#: languages/editor-texts.php:440
+msgid "Made with"
+msgstr "Hecho con"
+
+#: languages/editor-texts.php:441
+msgid "Main alignment"
+msgstr "Alineación principal"
+
+#: languages/editor-texts.php:442
+msgid "Make one with the look of this element"
+msgstr "Crear uno con el aspecto de este elemento"
+
+#: languages/editor-texts.php:443
+msgid "Make the header and the footer"
+msgstr "Haz la cabecera y el pie"
+
+#: languages/editor-texts.php:444
+msgid "Make the styles of the site again"
+msgstr "Volver a crear los estilos del sitio"
+
+#: languages/editor-texts.php:445
+msgid "Make your site with Claude or ChatGPT"
+msgstr "Haz tu sitio con Claude o ChatGPT"
+
+#: languages/editor-texts.php:446
+msgid "Manage"
+msgstr "Administrar"
+
+#: languages/editor-texts.php:447
+msgid "Mark as new"
+msgstr "Marcar como nuevo"
+
+#: languages/editor-texts.php:448
+msgid "Mark as read"
+msgstr "Marcar como leído"
+
+#: languages/editor-texts.php:449
+msgid "Maximum height"
+msgstr "Alto máximo"
+
+#: languages/editor-texts.php:450
+msgid "Maximum width"
+msgstr "Ancho máximo"
+
+#: languages/editor-texts.php:451
+msgid "Medium"
+msgstr "Mediana"
+
+#: languages/editor-texts.php:452
+msgid "Menu button"
+msgstr "Botón del menú"
+
+#: languages/editor-texts.php:453
+msgid "Minimum height"
+msgstr "Alto mínimo"
+
+#: languages/editor-texts.php:454
+msgid "Minimum width"
+msgstr "Ancho mínimo"
+
+#: languages/editor-texts.php:455
+msgid "Mix with what is behind"
+msgstr "Mezclar con lo que hay detrás"
+
+#: languages/editor-texts.php:456
+msgid "Moment"
+msgstr "Momento"
+
+#. translators: More than %s entries would change.
+#: languages/editor-texts.php:457
+#, php-format
+msgid "More than %s entries would change."
+msgstr "Más de %s contenidos cambiarían."
+
+#. translators: More than %s entries would change.
+#: languages/editor-texts.php:458
+msgid "Mouse over"
+msgstr "Ratón encima"
+
+#. translators: Move "%s" to the trash
+#. translators: %s: title.
+#: languages/editor-texts.php:459
+#: src/Operations/Content.php:161
+#, php-format
+msgid "Move \"%s\" to the trash"
+msgstr "Mover \"%s\" a la papelera"
+
+#. translators: Move "%s" to the trash
+#: languages/editor-texts.php:460
+#, php-format
+msgid "Move \"%s\" to the trash?"
+msgstr "¿Mover \"%s\" a la papelera?"
+
+#. translators: Move "%s" to the trash?
+#: languages/editor-texts.php:461
+msgid "Move before"
+msgstr "Mover antes"
+
+#: languages/editor-texts.php:462
+msgid "Move down"
+msgstr "Mover hacia abajo"
+
+#: languages/editor-texts.php:463
+msgid "Move sideways"
+msgstr "Mover hacia los lados"
+
+#: languages/editor-texts.php:464
+msgid "Move up"
+msgstr "Mover hacia arriba"
+
+#: languages/editor-texts.php:465
+msgid "Move up or down"
+msgstr "Mover arriba o abajo"
+
+#: languages/editor-texts.php:466
+msgid "Movement"
+msgstr "Movimiento"
+
+#: languages/editor-texts.php:467
+msgid "Moves at another speed"
+msgstr "Se mueve a otra velocidad"
+
+#: languages/editor-texts.php:468
+msgid "Moves with the page"
+msgstr "Se mueve con la página"
+
+#: languages/editor-texts.php:469
+msgid "My tool cannot connect with a button"
+msgstr "Mi herramienta no puede conectarse con un botón"
+
+#: languages/editor-texts.php:470
+#: languages/element-texts.php:191
+#: src/Elements/Dynamic.php:42
+#: src/Import/Divi.php:469
+msgid "Name"
+msgstr "Nombre"
+
+#: languages/editor-texts.php:471
+msgid "Name in Layers"
+msgstr "Nombre en Capas"
+
+#: languages/editor-texts.php:472
+msgid "Name of a new one"
+msgstr "Nombre de uno nuevo"
+
+#: languages/editor-texts.php:473
+msgid "Name of the style"
+msgstr "Nombre del estilo"
+
+#: languages/editor-texts.php:474
+msgid "Name of the tool"
+msgstr "Nombre de la herramienta"
+
+#: languages/editor-texts.php:475
+msgid "Name, for example: Card"
+msgstr "Nombre, por ejemplo: Tarjeta"
+
+#: languages/editor-texts.php:476
+msgid "Name, only for you"
+msgstr "Nombre, solo para ti"
+
+#: languages/editor-texts.php:477
+msgid "New"
+msgstr "Nuevo"
+
+#: languages/editor-texts.php:478
+msgid "New address"
+msgstr "Dirección nueva"
+
+#: languages/editor-texts.php:479
+msgid "New component"
+msgstr "Componente nuevo"
+
+#: languages/editor-texts.php:480
+msgid "New page"
+msgstr "Página nueva"
+
+#: languages/editor-texts.php:481
+msgid "New popup"
+msgstr "Popup nuevo"
+
+#: languages/editor-texts.php:482
+msgid "Newer"
+msgstr "Más recientes"
+
+#: languages/editor-texts.php:483
+msgid "Next element"
+msgstr "Elemento siguiente"
+
+#: languages/editor-texts.php:484
+#: src/Operations/Tools.php:300
+#: src/Operations/Tools.php:301
+#: src/Operations/Tools.php:302
+msgid "No"
+msgstr "No"
+
+#: languages/editor-texts.php:485
+msgid "No other plugin offers any."
+msgstr "Ningún otro plugin ofrece acciones."
+
+#: languages/editor-texts.php:486
+msgid "Nobody has connected yet."
+msgstr "Todavía no se conectó nadie."
+
+#: languages/editor-texts.php:487
+msgid "Nobody has sent a form yet."
+msgstr "Todavía nadie envió un formulario."
+
+#: languages/editor-texts.php:488
+msgid "None"
+msgstr "Ninguno"
+
+#: languages/editor-texts.php:489
+msgid "Normal"
+msgstr "Normal"
+
+#: languages/editor-texts.php:490
+msgid "Not saved"
+msgstr "Sin guardar"
+
+#: languages/editor-texts.php:491
+msgid "Not set"
+msgstr "Sin definir"
+
+#: languages/editor-texts.php:492
+msgid "Nothing is waiting for you."
+msgstr "No hay nada esperándote."
+
+#: languages/editor-texts.php:493
+msgid "Nothing was found."
+msgstr "No se encontró nada."
+
+#: languages/editor-texts.php:494
+msgid "Nothing: blank canvas"
+msgstr "Nada: lienzo en blanco"
+
+#: languages/editor-texts.php:495
+#: languages/element-texts.php:202
+msgid "Number"
+msgstr "Número"
+
+#: languages/editor-texts.php:496
+#: src/Elements/Dynamic.php:39
+msgid "Number of comments"
+msgstr "Número de comentarios"
+
+#: languages/editor-texts.php:497
+msgid "Numbered list"
+msgstr "Lista numerada"
+
+#: languages/editor-texts.php:498
+msgid "Off"
+msgstr "Apagado"
+
+#: languages/editor-texts.php:499
+msgid "Old address"
+msgstr "Dirección vieja"
+
+#: languages/editor-texts.php:500
+msgid "Older"
+msgstr "Más antiguas"
+
+#: languages/editor-texts.php:501
+#: src/Operations/Documents.php:275
+msgid "Older versions"
+msgstr "Versiones anteriores"
+
+#: languages/editor-texts.php:502
+msgid "On"
+msgstr "Encendido"
+
+#. translators: On the site, in %s pages.
+#: languages/editor-texts.php:503
+#, php-format
+msgid "On the site, in %s pages."
+msgstr "En el sitio, en %s páginas."
+
+#. translators: On the site, in %s pages.
+#: languages/editor-texts.php:504
+#, php-format
+msgid "On this page it is used by %s."
+msgstr "En esta página lo usan %s."
+
+#. translators: On this page it is used by %s.
+#: languages/editor-texts.php:505
+msgid "On which pages"
+msgstr "En qué páginas"
+
+#: languages/editor-texts.php:506
+msgid "Once every several days"
+msgstr "Una vez cada varios días"
+
+#: languages/editor-texts.php:507
+msgid "Once per visit"
+msgstr "Una vez por visita"
+
+#: languages/editor-texts.php:508
+msgid "One below another"
+msgstr "Uno debajo del otro"
+
+#: languages/editor-texts.php:509
+msgid "One per line: all, front_page, singular:page, post:12, archive, 404…"
+msgstr "Una por línea: all, front_page, singular:page, post:12, archive, 404…"
+
+#: languages/editor-texts.php:510
+msgid "One year"
+msgstr "Un año"
+
+#: languages/editor-texts.php:511
+msgid "Only content: texts, images and links"
+msgstr "Solo el contenido: textos, imágenes y enlaces"
+
+#: languages/editor-texts.php:512
+msgid "Only featured"
+msgstr "Solo destacados"
+
+#: languages/editor-texts.php:513
+msgid "Only from"
+msgstr "Solo desde"
+
+#: languages/editor-texts.php:514
+msgid "Only if the file is for you."
+msgstr "Solo si el archivo es para ti."
+
+#: languages/editor-texts.php:515
+msgid "Only on sale"
+msgstr "Solo en oferta"
+
+#: languages/editor-texts.php:516
+msgid "Only one entry"
+msgstr "Solo un contenido"
+
+#: languages/editor-texts.php:517
+msgid "Only read"
+msgstr "Solo leer"
+
+#: languages/editor-texts.php:518
+msgid "Only the dashboard"
+msgstr "Solo en la administración"
+
+#: languages/editor-texts.php:519
+msgid "Only the site"
+msgstr "Solo en el sitio"
+
+#: languages/editor-texts.php:520
+msgid "Only this one"
+msgstr "Solo este"
+
+#: languages/editor-texts.php:521
+msgid "Only this one, or all the same?"
+msgstr "¿Solo este, o todos los iguales?"
+
+#: languages/editor-texts.php:522
+msgid "Only what it needs"
+msgstr "Solo lo que necesita"
+
+#: languages/editor-texts.php:523
+msgid "Only when"
+msgstr "Solo cuando"
+
+#: languages/editor-texts.php:524
+msgid "Opacity, from 0 to 1"
+msgstr "Opacidad, de 0 a 1"
+
+#. translators: Open "%s"
+#: languages/editor-texts.php:525
+#, php-format
+msgid "Open \"%s\""
+msgstr "Abrir \"%s\""
+
+#. translators: Open "%s"
+#: languages/editor-texts.php:526
+msgid "Open a popup"
+msgstr "Abrir un popup"
+
+#: languages/editor-texts.php:527
+msgid "Open in another tab"
+msgstr "Abrir en otra pestaña"
+
+#: languages/editor-texts.php:528
+msgid "Open in safe mode"
+msgstr "Abrir en modo seguro"
+
+#: languages/editor-texts.php:529
+msgid "Open the popup"
+msgstr "Abrir el popup"
+
+#: languages/editor-texts.php:530
+msgid "Option"
+msgstr "Opción"
+
+#: languages/editor-texts.php:531
+msgid "Options of the element"
+msgstr "Opciones del elemento"
+
+#: languages/editor-texts.php:532
+msgid "Or open a popup…"
+msgstr "O abrir un popup…"
+
+#: languages/editor-texts.php:533
+msgid "Or paste an address"
+msgstr "O pega una dirección"
+
+#: languages/editor-texts.php:534
+msgid "Or start from a design"
+msgstr "O empieza con un diseño"
+
+#: languages/editor-texts.php:535
+msgid "Order"
+msgstr "Orden"
+
+#: languages/editor-texts.php:536
+msgid "Order inside"
+msgstr "Orden de lo que hay dentro"
+
+#: languages/editor-texts.php:537
+msgid "Order set by hand"
+msgstr "Orden puesto a mano"
+
+#: languages/editor-texts.php:538
+#: languages/element-texts.php:219
+msgid "Original"
+msgstr "Original"
+
+#: languages/editor-texts.php:539
+msgid "Other plugins"
+msgstr "Otros plugins"
+
+#: languages/editor-texts.php:540
+msgid "Other plugins can also offer actions for an AI. They are all off: turn on only the ones that you need. Those that change something always wait for your approval."
+msgstr "Otros plugins también pueden ofrecer acciones para una IA. Todas están apagadas: enciende solo las que necesites. Las que cambian algo siempre esperan tu aprobación."
+
+#: languages/editor-texts.php:541
+msgid "Otherwise everything arrives as a draft, so you can review it."
+msgstr "Si no, todo llega como borrador para que lo revises."
+
+#: languages/editor-texts.php:542
+msgid "Outside"
+msgstr "Fuera"
+
+#: languages/editor-texts.php:543
+msgid "Own CSS"
+msgstr "CSS propio"
+
+#: languages/editor-texts.php:544
+msgid "Page"
+msgstr "Página"
+
+#: languages/editor-texts.php:545
+msgid "Page being edited"
+msgstr "Página que se está editando"
+
+#: languages/editor-texts.php:546
+msgid "Page settings"
+msgstr "Ajustes de la página"
+
+#: languages/editor-texts.php:547
+#: src/Site/Listing.php:99
+msgid "Pages"
+msgstr "Páginas"
+
+#: languages/editor-texts.php:548
+msgid "Pages of this site"
+msgstr "Páginas de este sitio"
+
+#: languages/editor-texts.php:549
+msgid "Pages that use it"
+msgstr "Páginas que lo usan"
+
+#: languages/editor-texts.php:550
+msgid "Pages, templates, popups, components, global design, menus and images. It never has users, submissions or keys."
+msgstr "Páginas, plantillas, popups, componentes, diseño global, menús e imágenes. Nunca lleva usuarios, envíos ni claves."
+
+#: languages/editor-texts.php:551
+msgid "Panel"
+msgstr "Panel"
+
+#: languages/editor-texts.php:552
+msgid "Panel on the left"
+msgstr "Panel a la izquierda"
+
+#: languages/editor-texts.php:553
+msgid "Panel on the right"
+msgstr "Panel a la derecha"
+
+#: languages/editor-texts.php:554
+msgid "Panels"
+msgstr "Paneles"
+
+#: languages/editor-texts.php:555
+msgid "Paragraph"
+msgstr "Párrafo"
+
+#: languages/editor-texts.php:556
+msgid "Part of the element"
+msgstr "Parte del elemento"
+
+#: languages/editor-texts.php:557
+#: languages/element-texts.php:226
+msgid "Parts of the site"
+msgstr "Partes del sitio"
+
+#: languages/editor-texts.php:558
+msgid "Password"
+msgstr "Contraseña"
+
+#: languages/editor-texts.php:559
+msgid "Paste"
+msgstr "Pegar"
+
+#: languages/editor-texts.php:560
+msgid "Paste styles"
+msgstr "Pegar estilos"
+
+#: languages/editor-texts.php:561
+msgid "Pause"
+msgstr "Pausar"
+
+#: languages/editor-texts.php:562
+msgid "Pause every AI now"
+msgstr "Pausar todas las IA ahora"
+
+#: languages/editor-texts.php:563
+msgid "Paused"
+msgstr "En pausa"
+
+#: languages/editor-texts.php:564
+msgid "Paused."
+msgstr "En pausa."
+
+#: languages/editor-texts.php:565
+msgid "People who saw it"
+msgstr "Personas que lo vieron"
+
+#: languages/editor-texts.php:566
+msgid "Percentage of the page"
+msgstr "Porcentaje de la página"
+
+#: languages/editor-texts.php:567
+#: languages/element-texts.php:230
+msgid "Phone"
+msgstr "Teléfono"
+
+#: languages/editor-texts.php:568
+msgid "Phone: up to"
+msgstr "Teléfono: hasta"
+
+#: languages/editor-texts.php:569
+#: src/Operations/Code.php:34
+msgid "Pieces of code"
+msgstr "Fragmentos de código"
+
+#: languages/editor-texts.php:570
+msgid "Pieces that repeat on several pages. If you change one, it changes everywhere it is used."
+msgstr "Piezas que se repiten en varias páginas. Si cambias una, cambia en todos los lugares donde se usa."
+
+#: languages/editor-texts.php:571
+msgid "Plugins"
+msgstr "Plugins"
+
+#: languages/editor-texts.php:572
+msgid "Popups and side panels"
+msgstr "Popups y paneles laterales"
+
+#: languages/editor-texts.php:573
+msgid "Position"
+msgstr "Posición"
+
+#: languages/editor-texts.php:574
+msgid "Press Connect. You will come back here to choose what it can do."
+msgstr "Pulsa Conectar. Volverás aquí para elegir lo que puede hacer."
+
+#: languages/editor-texts.php:575
+msgid "Pressed"
+msgstr "Pulsado"
+
+#: languages/editor-texts.php:576
+msgid "Previous element"
+msgstr "Elemento anterior"
+
+#: languages/editor-texts.php:577
+#: languages/element-texts.php:240
+msgid "Price"
+msgstr "Precio"
+
+#: languages/editor-texts.php:578
+msgid "Priority if there are several"
+msgstr "Prioridad si hay varias"
+
+#: languages/editor-texts.php:579
+msgid "Private"
+msgstr "Privada"
+
+#: languages/editor-texts.php:580
+msgid "Proportion"
+msgstr "Proporción"
+
+#: languages/editor-texts.php:581
+#: src/Ai/Consent.php:22
+msgid "Publish"
+msgstr "Publicar"
+
+#: languages/editor-texts.php:582
+msgid "Publish what was published"
+msgstr "Publicar lo que estaba publicado"
+
+#: languages/editor-texts.php:583
+msgid "Published"
+msgstr "Publicada"
+
+#: languages/editor-texts.php:584
+msgid "Put inside a box"
+msgstr "Meter en una caja"
+
+#: languages/editor-texts.php:585
+msgid "Put into the previous box"
+msgstr "Meter en la caja anterior"
+
+#: languages/editor-texts.php:586
+msgid "Random"
+msgstr "Al azar"
+
+#: languages/editor-texts.php:587
+msgid "Rate"
+msgstr "Porcentaje de éxito"
+
+#: languages/editor-texts.php:588
+msgid "Ready-made"
+msgstr "Diseños listos"
+
+#: languages/editor-texts.php:589
+msgid "Redo"
+msgstr "Rehacer"
+
+#: languages/editor-texts.php:590
+msgid "Reject"
+msgstr "Rechazar"
+
+#: languages/editor-texts.php:591
+msgid "Rejected"
+msgstr "Rechazada"
+
+#: languages/editor-texts.php:592
+msgid "Rejected. Nothing changed."
+msgstr "Rechazada. Nada cambió."
+
+#: languages/editor-texts.php:593
+msgid "Relative"
+msgstr "Relativa"
+
+#: languages/editor-texts.php:594
+msgid "Reload"
+msgstr "Recargar"
+
+#: languages/editor-texts.php:595
+msgid "Remove"
+msgstr "Quitar"
+
+#. translators: Remove %s
+#: languages/editor-texts.php:596
+#, php-format
+msgid "Remove %s"
+msgstr "Quitar %s"
+
+#. translators: Remove %s
+#: languages/editor-texts.php:597
+msgid "Remove a CSS class"
+msgstr "Quitar una clase CSS"
+
+#: languages/editor-texts.php:598
+msgid "Remove format"
+msgstr "Quitar formato"
+
+#: languages/editor-texts.php:599
+msgid "Remove the icon"
+msgstr "Quitar el ícono"
+
+#: languages/editor-texts.php:600
+msgid "Remove the image"
+msgstr "Quitar la imagen"
+
+#. translators: Remove this change: %s
+#: languages/editor-texts.php:601
+#, php-format
+msgid "Remove this change: %s"
+msgstr "Quitar este cambio: %s"
+
+#. translators: Remove this change: %s
+#: languages/editor-texts.php:602
+#: languages/element-texts.php:255
+msgid "Repeat"
+msgstr "Repetir"
+
+#: languages/editor-texts.php:603
+msgid "Replace"
+msgstr "Reemplazar"
+
+#: languages/editor-texts.php:604
+msgid "Replace the colors and fonts of Open Builder with those of your theme?"
+msgstr "¿Reemplazar los colores y las fuentes de Open Builder con los de tu tema?"
+
+#: languages/editor-texts.php:605
+msgid "Results"
+msgstr "Resultados"
+
+#: languages/editor-texts.php:606
+msgid "Resume"
+msgstr "Reanudar"
+
+#: languages/editor-texts.php:607
+msgid "Right"
+msgstr "Derecha"
+
+#: languages/editor-texts.php:608
+msgid "Rotate"
+msgstr "Girar"
+
+#: languages/editor-texts.php:609
+#: src/Design/Variables.php:61
+msgid "Rounded corners"
+msgstr "Esquinas redondeadas"
+
+#: languages/editor-texts.php:610
+msgid "Row of the form"
+msgstr "Fila del formulario"
+
+#: languages/editor-texts.php:611
+msgid "Run these two lines in your terminal."
+msgstr "Ejecuta estas dos líneas en tu terminal."
+
+#: languages/editor-texts.php:612
+msgid "Run this in your terminal, and then write /mcp to connect."
+msgstr "Ejecuta esto en tu terminal y después escribe /mcp para conectar."
+
+#: languages/editor-texts.php:613
+msgid "Safe mode: the page is shown without the theme extras and without other plugins."
+msgstr "Modo seguro: la página se muestra sin los extras del tema y sin otros plugins."
+
+#: languages/editor-texts.php:614
+msgid "Sample"
+msgstr "Muestra"
+
+#: languages/editor-texts.php:615
+msgid "Save"
+msgstr "Guardar"
+
+#: languages/editor-texts.php:616
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: languages/editor-texts.php:617
+msgid "Save draft"
+msgstr "Guardar borrador"
+
+#: languages/editor-texts.php:618
+msgid "Save for later"
+msgstr "Guardar para después"
+
+#: languages/editor-texts.php:619
+msgid "Save the file"
+msgstr "Guardar el archivo"
+
+#: languages/editor-texts.php:620
+msgid "Save what is selected as a design"
+msgstr "Guardar lo seleccionado como diseño"
+
+#: languages/editor-texts.php:621
+msgid "Saved"
+msgstr "Guardado"
+
+#: languages/editor-texts.php:622
+msgid "Saved."
+msgstr "Guardado."
+
+#: languages/editor-texts.php:623
+msgid "Saved. If it had broken the site, WordPress would have gone back."
+msgstr "Guardado. Si hubiera roto el sitio, WordPress habría vuelto atrás."
+
+#: languages/editor-texts.php:624
+msgid "Saved. It is already on the site."
+msgstr "Guardado. Ya está en el sitio."
+
+#: languages/editor-texts.php:625
+msgid "Saved. The whole site has already changed."
+msgstr "Guardado. Ya cambió todo el sitio."
+
+#: languages/editor-texts.php:626
+msgid "Saved. You will find it in Add, Ready-made."
+msgstr "Guardado. Lo encontrarás en Agregar, Diseños listos."
+
+#: languages/editor-texts.php:627
+msgid "Saving…"
+msgstr "Guardando…"
+
+#: languages/editor-texts.php:628
+msgid "Scale"
+msgstr "Escala"
+
+#: languages/editor-texts.php:629
+msgid "Scheduled"
+msgstr "Programada"
+
+#: languages/editor-texts.php:631
+msgid "Search a category or tag"
+msgstr "Buscar una categoría o etiqueta"
+
+#: languages/editor-texts.php:632
+msgid "Search a design"
+msgstr "Buscar un diseño"
+
+#: languages/editor-texts.php:633
+msgid "Search a page or paste an address"
+msgstr "Busca una página o pega una dirección"
+
+#: languages/editor-texts.php:634
+msgid "Search an element"
+msgstr "Buscar un elemento"
+
+#: languages/editor-texts.php:635
+msgid "Search by name"
+msgstr "Buscar por nombre"
+
+#: languages/editor-texts.php:636
+msgid "Search by title"
+msgstr "Buscar por título"
+
+#: languages/editor-texts.php:637
+#: src/Operations/Design.php:160
+msgid "Search fonts"
+msgstr "Buscar fuentes"
+
+#: languages/editor-texts.php:638
+msgid "Search for an action or element"
+msgstr "Buscar una acción o un elemento"
+
+#: languages/editor-texts.php:639
+msgid "Search icons"
+msgstr "Buscar íconos"
+
+#: languages/editor-texts.php:640
+msgid "Search in English: heart, phone, cart…"
+msgstr "Busca en inglés: heart, phone, cart…"
+
+#: languages/editor-texts.php:641
+msgid "Search in the submissions"
+msgstr "Buscar en los envíos"
+
+#: languages/editor-texts.php:642
+msgid "Seconds"
+msgstr "Segundos"
+
+#: languages/editor-texts.php:643
+msgid "Sections of this screen"
+msgstr "Secciones de esta pantalla"
+
+#: languages/editor-texts.php:644
+msgid "See as"
+msgstr "Ver como"
+
+#: languages/editor-texts.php:645
+msgid "See exactly what it will do"
+msgstr "Ver exactamente lo que hará"
+
+#: languages/editor-texts.php:646
+msgid "See the other version"
+msgstr "Ver la otra versión"
+
+#: languages/editor-texts.php:647
+msgid "See the page in another tab"
+msgstr "Ver la página en otra pestaña"
+
+#: languages/editor-texts.php:648
+msgid "See what it has"
+msgstr "Ver lo que tiene"
+
+#. translators: See what would happen with "%s"
+#: languages/editor-texts.php:649
+#, php-format
+msgid "See what would happen with \"%s\""
+msgstr "Ver qué pasaría con \"%s\""
+
+#. translators: See what would happen with "%s"
+#: languages/editor-texts.php:650
+msgid "See where"
+msgstr "Ver dónde"
+
+#: languages/editor-texts.php:651
+msgid "Select nothing"
+msgstr "No seleccionar nada"
+
+#: languages/editor-texts.php:652
+msgid "Select the box that contains it"
+msgstr "Seleccionar la caja que lo contiene"
+
+#: languages/editor-texts.php:653
+msgid "Select the first one inside"
+msgstr "Seleccionar el primero de dentro"
+
+#: languages/editor-texts.php:654
+msgid "Semibold"
+msgstr "Seminegrita"
+
+#: languages/editor-texts.php:655
+msgid "Shadow"
+msgstr "Sombra"
+
+#: languages/editor-texts.php:656
+msgid "Shadow in CSS"
+msgstr "Sombra en CSS"
+
+#: languages/editor-texts.php:657
+#: languages/element-texts.php:282
+msgid "Shape"
+msgstr "Forma"
+
+#: languages/editor-texts.php:658
+msgid "Share of the space"
+msgstr "Parte del espacio"
+
+#: languages/editor-texts.php:659
+msgid "Shared style"
+msgstr "Estilo compartido"
+
+#: languages/editor-texts.php:660
+msgid "Shared styles"
+msgstr "Estilos compartidos"
+
+#: languages/editor-texts.php:661
+#: languages/element-texts.php:283
+msgid "Shop"
+msgstr "Tienda"
+
+#: languages/editor-texts.php:662
+msgid "Show"
+msgstr "Mostrar"
+
+#: languages/editor-texts.php:663
+msgid "Show different versions of a part of a page and see which one works better. Add the element \"A/B test\" in the editor."
+msgstr "Muestra versiones distintas de una parte de la página y mira cuál funciona mejor. Agrega el elemento \"Prueba A/B\" en el editor."
+
+#: languages/editor-texts.php:664
+msgid "Show on"
+msgstr "Mostrar en"
+
+#: languages/editor-texts.php:665
+msgid "Show or hide"
+msgstr "Mostrar u ocultar"
+
+#: languages/editor-texts.php:666
+msgid "Shrink"
+msgstr "Encoger"
+
+#: languages/editor-texts.php:667
+msgid "Sideways"
+msgstr "Hacia los lados"
+
+#: languages/editor-texts.php:668
+msgid "Sideways, reversed"
+msgstr "Hacia los lados, al revés"
+
+#: languages/editor-texts.php:669
+msgid "Similar to the current entry"
+msgstr "Parecidos al contenido actual"
+
+#: languages/editor-texts.php:670
+msgid "Size"
+msgstr "Tamaño"
+
+#. translators: Sizes of the site: %s
+#: languages/editor-texts.php:671
+#, php-format
+msgid "Sizes of the site: %s"
+msgstr "Tamaños del sitio: %s"
+
+#. translators: Sizes of the site: %s
+#: languages/editor-texts.php:672
+msgid "Skip the first"
+msgstr "Saltar los primeros"
+
+#: languages/editor-texts.php:673
+msgid "Slide"
+msgstr "Deslizar"
+
+#: languages/editor-texts.php:674
+msgid "Slow"
+msgstr "Lento"
+
+#: languages/editor-texts.php:675
+msgid "Soft"
+msgstr "Suave"
+
+#: languages/editor-texts.php:676
+msgid "Solid"
+msgstr "Continua"
+
+#: languages/editor-texts.php:677
+msgid "Something went wrong."
+msgstr "Algo salió mal."
+
+#: languages/editor-texts.php:678
+#: src/Import/Elementor.php:464
+msgid "Space"
+msgstr "Espacio"
+
+#: languages/editor-texts.php:679
+msgid "Space between elements"
+msgstr "Espacio entre elementos"
+
+#: languages/editor-texts.php:680
+msgid "Space between letters"
+msgstr "Espacio entre letras"
+
+#: languages/editor-texts.php:681
+msgid "Space between lines"
+msgstr "Espacio entre líneas"
+
+#: languages/editor-texts.php:682
+msgid "Speed of the change"
+msgstr "Velocidad del cambio"
+
+#: languages/editor-texts.php:683
+msgid "Spread out"
+msgstr "Repartir"
+
+#: languages/editor-texts.php:684
+#: languages/element-texts.php:299
+msgid "Square"
+msgstr "Cuadrado"
+
+#: languages/editor-texts.php:685
+#: languages/element-texts.php:300
+msgid "Start"
+msgstr "Principio"
+
+#: languages/editor-texts.php:686
+msgid "Start blank"
+msgstr "Empezar en blanco"
+
+#: languages/editor-texts.php:687
+msgid "Start from a design"
+msgstr "Empezar con un diseño"
+
+#: languages/editor-texts.php:688
+msgid "Start with a blank page"
+msgstr "Empezar con una página en blanco"
+
+#: languages/editor-texts.php:689
+msgid "Starts with another size"
+msgstr "Empieza con otro tamaño"
+
+#: languages/editor-texts.php:690
+msgid "State"
+msgstr "Estado"
+
+#: languages/editor-texts.php:691
+#: src/Operations/Tools.php:165
+msgid "State of the system"
+msgstr "Estado del sistema"
+
+#: languages/editor-texts.php:692
+msgid "Status"
+msgstr "Estado"
+
+#: languages/editor-texts.php:693
+msgid "Stays still"
+msgstr "Se queda quieto"
+
+#: languages/editor-texts.php:694
+msgid "Sticks when scrolling"
+msgstr "Se pega al desplazarse"
+
+#: languages/editor-texts.php:695
+msgid "Stopped"
+msgstr "Detenido"
+
+#: languages/editor-texts.php:696
+msgid "Stretch"
+msgstr "Estirar"
+
+#: languages/editor-texts.php:697
+msgid "Strong"
+msgstr "Fuerte"
+
+#: languages/editor-texts.php:698
+msgid "Styles copied."
+msgstr "Estilos copiados."
+
+#: languages/editor-texts.php:699
+msgid "Submissions"
+msgstr "Envíos"
+
+#: languages/editor-texts.php:700
+msgid "Subtitle"
+msgstr "Subtítulo"
+
+#: languages/editor-texts.php:701
+msgid "Summary, for lists and search engines"
+msgstr "Resumen, para listados y buscadores"
+
+#: languages/editor-texts.php:702
+#: languages/element-texts.php:305
+msgid "Tab"
+msgstr "Pestaña"
+
+#: languages/editor-texts.php:703
+msgid "Tab writes a tab. Press Escape first to leave the box with Tab."
+msgstr "Tab escribe una tabulación. Pulsa Escape antes para salir del cuadro con Tab."
+
+#: languages/editor-texts.php:704
+msgid "Tablet"
+msgstr "Tableta"
+
+#: languages/editor-texts.php:705
+msgid "Tablet: up to"
+msgstr "Tableta: hasta"
+
+#: languages/editor-texts.php:706
+msgid "Take it from"
+msgstr "Tomarlo de"
+
+#: languages/editor-texts.php:707
+msgid "Take out of its box"
+msgstr "Sacar de su caja"
+
+#: languages/editor-texts.php:708
+msgid "Take over"
+msgstr "Tomar el control"
+
+#. translators: Take the style "%s" off this element
+#: languages/editor-texts.php:709
+#, php-format
+msgid "Take the style \"%s\" off this element"
+msgstr "Quitarle el estilo \"%s\" a este elemento"
+
+#. translators: Take the style "%s" off this element
+#: languages/editor-texts.php:710
+msgid "Take this site to a file"
+msgstr "Llevar este sitio a un archivo"
+
+#: languages/editor-texts.php:711
+msgid "Tell search engines not to follow it"
+msgstr "Pedir a los buscadores que no lo sigan"
+
+#: languages/editor-texts.php:712
+msgid "Test"
+msgstr "Prueba"
+
+#: languages/editor-texts.php:713
+#: languages/element-texts.php:314
+#: src/Design/Variables.php:33
+#: src/Design/Variables.php:45
+msgid "Text"
+msgstr "Texto"
+
+#: languages/editor-texts.php:714
+#: languages/element-texts.php:315
+msgid "Text after"
+msgstr "Texto después"
+
+#: languages/editor-texts.php:715
+#: languages/element-texts.php:316
+msgid "Text before"
+msgstr "Texto antes"
+
+#: languages/editor-texts.php:716
+msgid "Text format"
+msgstr "Formato del texto"
+
+#: languages/editor-texts.php:717
+msgid "Text shadow"
+msgstr "Sombra del texto"
+
+#: languages/editor-texts.php:718
+msgid "That does not fit here."
+msgstr "Eso no puede ir ahí."
+
+#: languages/editor-texts.php:719
+msgid "The AI has just read text written by strangers, which could try to deceive it."
+msgstr "La IA acaba de leer texto escrito por desconocidos, que podría intentar engañarla."
+
+#: languages/editor-texts.php:720
+msgid "The address has the parameter"
+msgstr "La dirección tiene el parámetro"
+
+#: languages/editor-texts.php:721
+msgid "The blog"
+msgstr "El blog"
+
+#: languages/editor-texts.php:722
+msgid "The content"
+msgstr "El contenido"
+
+#: languages/editor-texts.php:723
+msgid "The editor stopped"
+msgstr "El editor se detuvo"
+
+#: languages/editor-texts.php:724
+msgid "The entries of a date"
+msgstr "Los contenidos de una fecha"
+
+#: languages/editor-texts.php:725
+msgid "The entries of an author"
+msgstr "Los contenidos de un autor"
+
+#: languages/editor-texts.php:726
+msgid "The entry has a featured image"
+msgstr "El contenido tiene imagen destacada"
+
+#: languages/editor-texts.php:727
+msgid "The entry has the category or tag"
+msgstr "El contenido tiene la categoría o etiqueta"
+
+#: languages/editor-texts.php:728
+msgid "The header, the footer and the look of entries, lists, search results and the page not found. They work with any theme."
+msgstr "La cabecera, el pie y el aspecto de las entradas, los listados, los resultados de búsqueda y la página de error 404. Funcionan con cualquier tema."
+
+#: languages/editor-texts.php:729
+msgid "The home page"
+msgstr "La página de inicio"
+
+#: languages/editor-texts.php:730
+msgid "The key was deleted."
+msgstr "Se borró la clave."
+
+#: languages/editor-texts.php:731
+msgid "The language is"
+msgstr "El idioma es"
+
+#. translators: The list of: %s
+#: languages/editor-texts.php:732
+#, php-format
+msgid "The list of: %s"
+msgstr "El listado de: %s"
+
+#. translators: The list of: %s
+#: languages/editor-texts.php:733
+#, php-format
+msgid "The lists by: %s"
+msgstr "Los listados por: %s"
+
+#. translators: The lists by: %s
+#: languages/editor-texts.php:734
+msgid "The mouse is over it"
+msgstr "El ratón está encima"
+
+#: languages/editor-texts.php:735
+msgid "The one of the device"
+msgstr "La del dispositivo"
+
+#: languages/editor-texts.php:736
+msgid "The one of the site"
+msgstr "La del sitio"
+
+#: languages/editor-texts.php:737
+msgid "The one of the theme"
+msgstr "El del tema"
+
+#: languages/editor-texts.php:738
+msgid "The opposite"
+msgstr "Lo contrario"
+
+#: languages/editor-texts.php:739
+msgid "The original pages stay as they are."
+msgstr "Las páginas originales quedan como están."
+
+#: languages/editor-texts.php:740
+msgid "The original works better."
+msgstr "El original funciona mejor."
+
+#: languages/editor-texts.php:741
+msgid "The page can still be used behind"
+msgstr "La página de detrás se puede seguir usando"
+
+#: languages/editor-texts.php:742
+msgid "The page cannot be shown here, not even in safe mode. Look at Tools, System status, for the cause."
+msgstr "La página no se puede mostrar aquí, ni en modo seguro. Mira la causa en Herramientas, Estado del sistema."
+
+#: languages/editor-texts.php:743
+msgid "The page is empty."
+msgstr "La página está vacía."
+
+#: languages/editor-texts.php:744
+msgid "The page loads"
+msgstr "Se carga la página"
+
+#: languages/editor-texts.php:745
+msgid "The page not found"
+msgstr "La página de error 404"
+
+#: languages/editor-texts.php:746
+msgid "The plugin that makes this element is not active. Its data is safe."
+msgstr "El plugin que hace este elemento no está activo. Sus datos están a salvo."
+
+#: languages/editor-texts.php:747
+msgid "The result is a draft. The original page was not changed."
+msgstr "El resultado es un borrador. La página original no cambió."
+
+#: languages/editor-texts.php:748
+msgid "The search results"
+msgstr "Los resultados de búsqueda"
+
+#: languages/editor-texts.php:749
+msgid "The site and the dashboard"
+msgstr "El sitio y la administración"
+
+#. translators: The site answered something unexpected (%s). Another plugin or the hosting may be blocking it.
+#: languages/editor-texts.php:750
+#, php-format
+msgid "The site answered something unexpected (%s). Another plugin or the hosting may be blocking it."
+msgstr "El sitio respondió algo inesperado (%s). Otro plugin o el hosting puede estar bloqueándolo."
+
+#. translators: The site answered something unexpected (%s). Another plugin or the hosting may be blocking it.
+#: languages/editor-texts.php:751
+msgid "The theme or another plugin does not let the page be shown here."
+msgstr "El tema u otro plugin no deja mostrar la página aquí."
+
+#: languages/editor-texts.php:752
+msgid "The type of content is"
+msgstr "El tipo de contenido es"
+
+#: languages/editor-texts.php:753
+msgid "The visitor has the role"
+msgstr "El visitante tiene el rol"
+
+#: languages/editor-texts.php:754
+msgid "The visitor is about to leave"
+msgstr "El visitante está por irse"
+
+#: languages/editor-texts.php:755
+msgid "The visitor is signed in"
+msgstr "El visitante inició sesión"
+
+#: languages/editor-texts.php:756
+msgid "The whole element"
+msgstr "El elemento entero"
+
+#: languages/editor-texts.php:757
+msgid "The whole page will be saved."
+msgstr "Se guardará la página entera."
+
+#: languages/editor-texts.php:758
+msgid "The whole site"
+msgstr "Todo el sitio"
+
+#: languages/editor-texts.php:759
+msgid "Theme"
+msgstr "Tema"
+
+#: languages/editor-texts.php:760
+msgid "Theme or plugin"
+msgstr "Tema o plugin"
+
+#. translators: There are %s more. Write a word to find them.
+#: languages/editor-texts.php:761
+#, php-format
+msgid "There are %s more. Write a word to find them."
+msgstr "Hay %s más. Escribe una palabra para encontrarlos."
+
+#. translators: There are %s more. Write a word to find them.
+#: languages/editor-texts.php:762
+msgid "There are no older versions yet."
+msgstr "Todavía no hay versiones anteriores."
+
+#: languages/editor-texts.php:763
+msgid "There are no pages made with Elementor or Divi."
+msgstr "No hay páginas hechas con Elementor o Divi."
+
+#: languages/editor-texts.php:764
+msgid "There are no tests yet."
+msgstr "Todavía no hay pruebas."
+
+#: languages/editor-texts.php:765
+msgid "There are none yet."
+msgstr "Todavía no hay ninguno."
+
+#: languages/editor-texts.php:766
+msgid "There are none yet. Choose an element and, in Design, create one from its look."
+msgstr "Todavía no hay ninguno. Elige un elemento y, en Diseño, crea uno con su aspecto."
+
+#: languages/editor-texts.php:767
+msgid "There is no clear winner yet."
+msgstr "Todavía no hay un ganador claro."
+
+#: languages/editor-texts.php:768
+msgid "There is no code."
+msgstr "No hay código."
+
+#: languages/editor-texts.php:769
+msgid "There is no connection with the site. Your work is safe in this browser."
+msgstr "No hay conexión con el sitio. Tu trabajo está a salvo en este navegador."
+
+#: languages/editor-texts.php:770
+msgid "There is no element with that name."
+msgstr "No hay ningún elemento con ese nombre."
+
+#: languages/editor-texts.php:771
+#: languages/element-texts.php:334
+msgid "There is nothing here yet."
+msgstr "Todavía no hay nada aquí."
+
+#. translators: There is work from %s that was not saved.
+#: languages/editor-texts.php:772
+#, php-format
+msgid "There is work from %s that was not saved."
+msgstr "Hay trabajo de %s que no se guardó."
+
+#. translators: There is work from %s that was not saved.
+#: languages/editor-texts.php:773
+msgid "They can work again."
+msgstr "Ya pueden volver a trabajar."
+
+#: languages/editor-texts.php:774
+msgid "They change on the whole site at once."
+msgstr "Cambian en todo el sitio a la vez."
+
+#: languages/editor-texts.php:775
+msgid "Thickness"
+msgstr "Grosor"
+
+#: languages/editor-texts.php:776
+msgid "This box has no content of its own. Put elements inside it, or change how it looks in Design."
+msgstr "Esta caja no tiene contenido propio. Pon elementos dentro o cambia su aspecto en Diseño."
+
+#: languages/editor-texts.php:777
+msgid "This change is seen when you save and reload."
+msgstr "Este cambio se ve al guardar y recargar."
+
+#: languages/editor-texts.php:778
+msgid "This element"
+msgstr "Este elemento"
+
+#: languages/editor-texts.php:779
+msgid "This element has no options here."
+msgstr "Este elemento no tiene opciones aquí."
+
+#. translators: This element uses the shared style "%s".
+#: languages/editor-texts.php:780
+#, php-format
+msgid "This element uses the shared style \"%s\"."
+msgstr "Este elemento usa el estilo compartido \"%s\"."
+
+#. translators: This element uses the shared style "%s".
+#: languages/editor-texts.php:781
+msgid "This is how a title looks"
+msgstr "Así se ve un título"
+
+#: languages/editor-texts.php:782
+msgid "This is what would happen"
+msgstr "Esto es lo que pasaría"
+
+#: languages/editor-texts.php:783
+msgid "This page changed while you were editing it"
+msgstr "Esta página cambió mientras la editabas"
+
+#: languages/editor-texts.php:784
+msgid "This page is empty. Drag an element here, or start with a ready-made section."
+msgstr "Esta página está vacía. Arrastra un elemento aquí o empieza con una sección lista."
+
+#: languages/editor-texts.php:785
+msgid "This part was made with the editor of WordPress or with another plugin. It is kept exactly as it is. You can move it, duplicate it or delete it, and edit it in the editor of WordPress."
+msgstr "Esta parte se hizo con el editor de WordPress o con otro plugin. Se conserva exactamente como está. Puedes moverla, duplicarla o borrarla, y editarla en el editor de WordPress."
+
+#. translators: Those of: %s
+#: languages/editor-texts.php:786
+#, php-format
+msgid "Those of: %s"
+msgstr "Los de: %s"
+
+#. translators: Those of: %s
+#: languages/editor-texts.php:787
+msgid "Tilt"
+msgstr "Inclinar"
+
+#: languages/editor-texts.php:788
+#: languages/element-texts.php:345
+#: src/Elements/Dynamic.php:34
+#: src/Elements/Dynamic.php:52
+msgid "Title"
+msgstr "Título"
+
+#: languages/editor-texts.php:789
+msgid "Title of the page"
+msgstr "Título de la página"
+
+#: languages/editor-texts.php:790
+msgid "To open it from a button, choose it in the link of the button."
+msgstr "Para abrirlo desde un botón, elígelo en el enlace del botón."
+
+#: languages/editor-texts.php:791
+msgid "To review"
+msgstr "Para revisar"
+
+#: languages/editor-texts.php:792
+msgid "Top"
+msgstr "Arriba"
+
+#: languages/editor-texts.php:793
+msgid "Top left"
+msgstr "Arriba a la izquierda"
+
+#: languages/editor-texts.php:794
+msgid "Top right"
+msgstr "Arriba a la derecha"
+
+#: languages/editor-texts.php:795
+msgid "Track"
+msgstr "Pista"
+
+#: languages/editor-texts.php:796
+msgid "Transform"
+msgstr "Transformar"
+
+#: languages/editor-texts.php:797
+msgid "Try again"
+msgstr "Intentar de nuevo"
+
+#: languages/editor-texts.php:798
+msgid "Turn"
+msgstr "Giro"
+
+#: languages/editor-texts.php:799
+msgid "Turn off"
+msgstr "Apagar"
+
+#: languages/editor-texts.php:800
+msgid "Turn off the control by AI? The connections are kept, but none will work."
+msgstr "¿Apagar el control con IA? Las conexiones se conservan, pero ninguna funcionará."
+
+#: languages/editor-texts.php:801
+msgid "Turn on"
+msgstr "Encender"
+
+#: languages/editor-texts.php:802
+msgid "Turn on the advanced code? Whoever manages the site will be able to add PHP and JavaScript. A mistake there can break it."
+msgstr "¿Encender el código avanzado? Quien administre el sitio podrá agregar PHP y JavaScript. Un error ahí puede romperlo."
+
+#: languages/editor-texts.php:803
+msgid "Turn the colors"
+msgstr "Girar los colores"
+
+#: languages/editor-texts.php:804
+msgid "Turns"
+msgstr "Gira"
+
+#: languages/editor-texts.php:805
+#: languages/element-texts.php:348
+msgid "Type"
+msgstr "Tipo"
+
+#: languages/editor-texts.php:806
+msgid "Type of content"
+msgstr "Tipo de contenido"
+
+#: languages/editor-texts.php:807
+msgid "Underline"
+msgstr "Subrayado"
+
+#: languages/editor-texts.php:808
+msgid "Undo"
+msgstr "Deshacer"
+
+#: languages/editor-texts.php:809
+#: src/Operations/Assistants.php:137
+msgid "Undo a change"
+msgstr "Deshacer un cambio"
+
+#: languages/editor-texts.php:810
+msgid "Undo it anyway? The later changes will be lost."
+msgstr "¿Deshacerlo igualmente? Los cambios posteriores se perderán."
+
+#: languages/editor-texts.php:811
+msgid "Undo the conversion"
+msgstr "Deshacer la conversión"
+
+#: languages/editor-texts.php:812
+msgid "Undo the whole installation"
+msgstr "Deshacer toda la instalación"
+
+#. translators: Undo: %s
+#: languages/editor-texts.php:813
+#, php-format
+msgid "Undo: %s"
+msgstr "Deshacer: %s"
+
+#. translators: Undo: %s
+#: languages/editor-texts.php:814
+msgid "Undone"
+msgstr "Deshecho"
+
+#: languages/editor-texts.php:815
+msgid "Undone."
+msgstr "Deshecho."
+
+#: languages/editor-texts.php:816
+msgid "Unit"
+msgstr "Unidad"
+
+#. translators: Unit: %s
+#: languages/editor-texts.php:817
+#, php-format
+msgid "Unit: %s"
+msgstr "Unidad: %s"
+
+#. translators: Unit: %s
+#: languages/editor-texts.php:818
+#, php-format
+msgid "Until %s"
+msgstr "Hasta el %s"
+
+#. translators: Until %s
+#: languages/editor-texts.php:819
+msgid "Until I disconnect it"
+msgstr "Hasta que lo desconecte"
+
+#: languages/editor-texts.php:820
+msgid "Until the date"
+msgstr "Hasta la fecha"
+
+#: languages/editor-texts.php:821
+msgid "Untitled"
+msgstr "Sin título"
+
+#: languages/editor-texts.php:822
+msgid "Up"
+msgstr "Subir"
+
+#. translators: Use data of the site: %s
+#: languages/editor-texts.php:823
+#, php-format
+msgid "Use data of the site: %s"
+msgstr "Usar datos del sitio: %s"
+
+#. translators: Use data of the site: %s
+#: languages/editor-texts.php:824
+msgid "Use its home page as mine"
+msgstr "Usar su página de inicio como la mía"
+
+#: languages/editor-texts.php:825
+msgid "Use the colors and fonts of my theme"
+msgstr "Usar los colores y las fuentes de mi tema"
+
+#: languages/editor-texts.php:826
+msgid "Use the content of the component"
+msgstr "Usar el contenido del componente"
+
+#: languages/editor-texts.php:827
+msgid "Use this gradient"
+msgstr "Usar este degradado"
+
+#: languages/editor-texts.php:828
+msgid "Use those of the file"
+msgstr "Usar los del archivo"
+
+#: languages/editor-texts.php:829
+msgid "User"
+msgstr "Usuario"
+
+#: languages/editor-texts.php:830
+msgid "Value"
+msgstr "Valor"
+
+#: languages/editor-texts.php:831
+msgid "Version"
+msgstr "Versión"
+
+#: languages/editor-texts.php:832
+msgid "Versions"
+msgstr "Versiones"
+
+#: languages/editor-texts.php:833
+msgid "View"
+msgstr "Ver"
+
+#: languages/editor-texts.php:834
+msgid "View as computer"
+msgstr "Ver como computadora"
+
+#: languages/editor-texts.php:835
+msgid "View as phone"
+msgstr "Ver como teléfono"
+
+#: languages/editor-texts.php:836
+msgid "View as tablet"
+msgstr "Ver como tableta"
+
+#: languages/editor-texts.php:837
+msgid "Visitors do not see it until you publish it"
+msgstr "Los visitantes no lo ven hasta que lo publiques"
+
+#: languages/editor-texts.php:838
+msgid "Visitors who ask their device for less movement do not see any of this."
+msgstr "Los visitantes que piden menos movimiento en su dispositivo no ven nada de esto."
+
+#: languages/editor-texts.php:839
+msgid "Visual order"
+msgstr "Orden visual"
+
+#: languages/editor-texts.php:840
+msgid "Wait"
+msgstr "Espera"
+
+#: languages/editor-texts.php:841
+msgid "Waiting for review"
+msgstr "Pendiente de revisión"
+
+#: languages/editor-texts.php:842
+msgid "Weight"
+msgstr "Grosor"
+
+#: languages/editor-texts.php:843
+msgid "What"
+msgstr "Qué"
+
+#: languages/editor-texts.php:844
+msgid "What I choose here"
+msgstr "Lo que elijo aquí"
+
+#: languages/editor-texts.php:845
+msgid "What I write here"
+msgstr "Lo que escribo aquí"
+
+#: languages/editor-texts.php:846
+msgid "What corresponds to the page: archive or search"
+msgstr "Lo que corresponde a la página: archivo o búsqueda"
+
+#: languages/editor-texts.php:847
+msgid "What do you want to do?"
+msgstr "¿Qué quieres hacer?"
+
+#: languages/editor-texts.php:848
+msgid "What do you want to make?"
+msgstr "¿Qué quieres crear?"
+
+#: languages/editor-texts.php:849
+msgid "What does not fit"
+msgstr "Lo que no cabe"
+
+#: languages/editor-texts.php:850
+msgid "What each role can do"
+msgstr "Lo que puede hacer cada rol"
+
+#: languages/editor-texts.php:851
+msgid "What happened"
+msgstr "Qué pasó"
+
+#: languages/editor-texts.php:852
+msgid "What is delicate always waits for your approval here."
+msgstr "Lo delicado siempre espera aquí tu aprobación."
+
+#: languages/editor-texts.php:853
+msgid "What is selected will be saved."
+msgstr "Se guardará lo seleccionado."
+
+#: languages/editor-texts.php:854
+msgid "What it can do"
+msgstr "Lo que puede hacer"
+
+#: languages/editor-texts.php:855
+msgid "What it does"
+msgstr "Lo que hace"
+
+#: languages/editor-texts.php:856
+msgid "What it shows"
+msgstr "Lo que muestra"
+
+#: languages/editor-texts.php:857
+msgid "What they sent"
+msgstr "Lo que enviaron"
+
+#: languages/editor-texts.php:858
+msgid "What to add"
+msgstr "Qué agregar"
+
+#: languages/editor-texts.php:859
+msgid "What to copy"
+msgstr "Qué copiar"
+
+#: languages/editor-texts.php:860
+msgid "What you change here changes on the whole site when you save."
+msgstr "Lo que cambies aquí cambia en todo el sitio al guardar."
+
+#: languages/editor-texts.php:861
+msgid "What you write here runs on your site. Make a backup first, and do not paste code that you do not understand."
+msgstr "Lo que escribas aquí se ejecuta en tu sitio. Haz antes una copia de seguridad y no pegues código que no entiendas."
+
+#: languages/editor-texts.php:862
+msgid "Whatever you choose, both stay in Versions, and seeing the other one can be undone."
+msgstr "Elijas lo que elijas, las dos quedan en Versiones, y ver la otra se puede deshacer."
+
+#: languages/editor-texts.php:863
+msgid "When"
+msgstr "Cuándo"
+
+#: languages/editor-texts.php:864
+msgid "When scrolling"
+msgstr "Al desplazarse"
+
+#: languages/editor-texts.php:865
+msgid "When the visitor is about to leave"
+msgstr "Cuando el visitante está por irse"
+
+#: languages/editor-texts.php:866
+msgid "Where"
+msgstr "Dónde"
+
+#: languages/editor-texts.php:867
+msgid "Where an AI can send data without asking"
+msgstr "A dónde puede enviar datos una IA sin preguntar"
+
+#: languages/editor-texts.php:868
+msgid "Where it goes"
+msgstr "Dónde va"
+
+#: languages/editor-texts.php:869
+msgid "Where it is seen"
+msgstr "Dónde se ve"
+
+#: languages/editor-texts.php:870
+msgid "Where it is used"
+msgstr "Dónde se usa"
+
+#: languages/editor-texts.php:871
+msgid "Where it shows"
+msgstr "Dónde aparece"
+
+#: languages/editor-texts.php:872
+msgid "Where you add it"
+msgstr "Dónde lo agregas"
+
+#: languages/editor-texts.php:873
+msgid "Where you use it"
+msgstr "Dónde lo usas"
+
+#: languages/editor-texts.php:874
+msgid "Which one do you use?"
+msgstr "¿Cuál usas?"
+
+#: languages/editor-texts.php:875
+msgid "While scrolling"
+msgstr "Mientras se desplaza"
+
+#: languages/editor-texts.php:876
+msgid "Who"
+msgstr "Quién"
+
+#: languages/editor-texts.php:877
+msgid "Who asked"
+msgstr "Quién lo pidió"
+
+#: languages/editor-texts.php:878
+msgid "Whole image"
+msgstr "Imagen completa"
+
+#: languages/editor-texts.php:879
+#: languages/element-texts.php:367
+msgid "Width"
+msgstr "Ancho"
+
+#: languages/editor-texts.php:880
+msgid "Width of the content"
+msgstr "Ancho del contenido"
+
+#: languages/editor-texts.php:881
+msgid "Windows and side panels that open by themselves or from a button. To open one from a button, choose it in its link."
+msgstr "Ventanas y paneles laterales que se abren solos o desde un botón. Para abrir uno desde un botón, elígelo en su enlace."
+
+#: languages/editor-texts.php:882
+msgid "With a link or button"
+msgstr "Con un enlace o botón"
+
+#: languages/editor-texts.php:883
+msgid "With these words"
+msgstr "Con estas palabras"
+
+#: languages/editor-texts.php:884
+msgid "With your own account. You decide how much it can do."
+msgstr "Con tu propia cuenta. Tú decides cuánto puede hacer."
+
+#: languages/editor-texts.php:885
+msgid "Within the text"
+msgstr "Dentro del texto"
+
+#: languages/editor-texts.php:886
+msgid "Without loose words"
+msgstr "Sin palabras sueltas"
+
+#: languages/editor-texts.php:887
+msgid "Without the opening <?php. If it breaks the site, it turns off on its own."
+msgstr "Sin el <?php del principio. Si rompe el sitio, se apaga solo."
+
+#: languages/editor-texts.php:888
+msgid "Work with Claude or ChatGPT"
+msgstr "Trabaja con Claude o ChatGPT"
+
+#: languages/editor-texts.php:889
+msgid "Write \"selector\" to talk about this element."
+msgstr "Escribe \"selector\" para referirte a este elemento."
+
+#: languages/editor-texts.php:890
+msgid "Write an action or the name of an element"
+msgstr "Escribe una acción o el nombre de un elemento"
+
+#: languages/editor-texts.php:891
+msgid "Write the text of the element"
+msgstr "Escribe el texto del elemento"
+
+#: languages/editor-texts.php:892
+#: src/Operations/Tools.php:300
+#: src/Operations/Tools.php:301
+#: src/Operations/Tools.php:302
+#: src/Site/Forms.php:351
+msgid "Yes"
+msgstr "Sí"
+
+#: languages/editor-texts.php:893
+msgid "Yes, save mine over it"
+msgstr "Sí, guardar la mía encima"
+
+#: languages/editor-texts.php:894
+msgid "You can change it later in the settings of WordPress."
+msgstr "Puedes cambiarlo después en los ajustes de WordPress."
+
+#: languages/editor-texts.php:895
+msgid "You can move them, duplicate them, delete them or put them inside a box."
+msgstr "Puedes moverlos, duplicarlos, borrarlos o meterlos en una caja."
+
+#: languages/editor-texts.php:896
+msgid "You choose what each connection can do, from only reading to managing."
+msgstr "Tú eliges lo que puede hacer cada conexión, desde solo leer hasta administrar."
+
+#: languages/editor-texts.php:897
+msgid "You have not said what it is"
+msgstr "Todavía no dijiste qué es"
+
+#: languages/editor-texts.php:898
+msgid "You will see what it has before installing it, and you can undo everything afterwards. Nothing that you already have is overwritten."
+msgstr "Verás lo que tiene antes de instalarlo y después podrás deshacer todo. No se sobrescribe nada de lo que ya tienes."
+
+#: languages/editor-texts.php:899
+msgid "Your components"
+msgstr "Tus componentes"
+
+#: languages/editor-texts.php:900
+msgid "Your connections"
+msgstr "Tus conexiones"
+
+#: languages/editor-texts.php:901
+msgid "Your hosting is ready."
+msgstr "Tu hosting está listo."
+
+#: languages/editor-texts.php:902
+msgid "Your pages always stay, with their texts, images and links."
+msgstr "Tus páginas siempre se quedan, con sus textos, imágenes y enlaces."
+
+#: languages/editor-texts.php:903
+msgid "Your role cannot change the design of the whole site."
+msgstr "Tu rol no puede cambiar el diseño de todo el sitio."
+
+#: languages/editor-texts.php:904
+msgid "Your user cannot write HTML on this site."
+msgstr "Tu usuario no puede escribir HTML en este sitio."
+
+#: languages/editor-texts.php:905
+msgid "Your work is safe in this browser. Reload to continue where you were."
+msgstr "Tu trabajo está a salvo en este navegador. Recarga para seguir donde estabas."
+
+#: languages/editor-texts.php:906
+msgid "automatic copy"
+msgstr "copia automática"
+
+#. translators: connected by %s
+#: languages/editor-texts.php:907
+#, php-format
+msgid "connected by %s"
+msgstr "conectado por %s"
+
+#. translators: connected by %s
+#: languages/editor-texts.php:908
+msgid "this site does not have this type of content, so it will be skipped"
+msgstr "este sitio no tiene este tipo de contenido, así que se omitirá"
+
+#: languages/element-texts.php:10
+msgid "\"Load more\" button"
+msgstr "Botón \"Cargar más\""
+
+#: languages/element-texts.php:11
+msgid ".wob-field > label, .wob-field > legend"
+msgstr ".wob-field > label, .wob-field > legend"
+
+#: languages/element-texts.php:12
+msgid "16:9"
+msgstr "16:9"
+
+#: languages/element-texts.php:13
+msgid "3:2"
+msgstr "3:2"
+
+#: languages/element-texts.php:14
+msgid "4:3"
+msgstr "4:3"
+
+#: languages/element-texts.php:15
+msgid "<p>Write here. Select some words to give them format.</p>"
+msgstr "<p>Escribe aquí. Selecciona unas palabras para darles formato.</p>"
+
+#: languages/element-texts.php:16
+msgid "<p>Write here.</p>"
+msgstr "<p>Escribe aquí.</p>"
+
+#: languages/element-texts.php:17
+msgid "<p>Write the answer here.</p>"
+msgstr "<p>Escribe la respuesta aquí.</p>"
+
+#: languages/element-texts.php:18
+msgid "A bar with a percentage."
+msgstr "Una barra con un porcentaje."
+
+#: languages/element-texts.php:19
+msgid "A box that holds and orders other elements."
+msgstr "Una caja que contiene y ordena otros elementos."
+
+#: languages/element-texts.php:20
+msgid "A box to search the site."
+msgstr "Un cuadro para buscar en el sitio."
+
+#: languages/element-texts.php:21
+msgid "A click on a link or button inside"
+msgstr "Un clic en un enlace o botón de dentro"
+
+#: languages/element-texts.php:22
+msgid "A design that you use in several places and change once."
+msgstr "Un diseño que usas en varios lugares y cambias una sola vez."
+
+#: languages/element-texts.php:23
+msgid "A drawing from the icon library."
+msgstr "Un dibujo de la biblioteca de íconos."
+
+#: languages/element-texts.php:24
+msgid "A form that saves what people send and warns you."
+msgstr "Un formulario que guarda lo que envía la gente y te avisa."
+
+#: languages/element-texts.php:25
+msgid "A line that separates two parts."
+msgstr "Una línea que separa dos partes."
+
+#: languages/element-texts.php:26
+msgid "A link that looks like a button, or a real button."
+msgstr "Un enlace con aspecto de botón, o un botón de verdad."
+
+#: languages/element-texts.php:27
+msgid "A map of an address."
+msgstr "El mapa de una dirección."
+
+#: languages/element-texts.php:28
+msgid "A message or a ten-minute call."
+msgstr "Un mensaje o una llamada de diez minutos."
+
+#: languages/element-texts.php:29
+msgid "A number that counts up when it appears."
+msgstr "Un número que sube contando cuando aparece."
+
+#: languages/element-texts.php:30
+msgid "A part of a WooCommerce product."
+msgstr "Una parte de un producto de WooCommerce."
+
+#: languages/element-texts.php:31
+msgid "A person assigned to you"
+msgstr "Una persona asignada para ti"
+
+#: languages/element-texts.php:32
+msgid "A picture, with an optional caption and link."
+msgstr "Una imagen, con pie de foto y enlace opcionales."
+
+#: languages/element-texts.php:33
+msgid "A place, a dish or a moment worth the trip"
+msgstr "Un lugar, un plato o un momento que valen el viaje"
+
+#: languages/element-texts.php:34
+msgid "A title or subtitle."
+msgstr "Un título o subtítulo."
+
+#: languages/element-texts.php:35
+msgid "A video from YouTube, Vimeo or your media library."
+msgstr "Un video de YouTube, Vimeo o tu biblioteca de medios."
+
+#: languages/element-texts.php:36
+msgid "A/B test"
+msgstr "Prueba A/B"
+
+#: languages/element-texts.php:37
+msgid "Accordion"
+msgstr "Acordeón"
+
+#: languages/element-texts.php:38
+msgid "Add to cart"
+msgstr "Agregar al carrito"
+
+#: languages/element-texts.php:39
+msgid "Add what makes it possible, in plain words."
+msgstr "Agrega lo que lo hace posible, con palabras sencillas."
+
+#: languages/element-texts.php:41
+msgid "Address of the video"
+msgstr "Dirección del video"
+
+#: languages/element-texts.php:43
+msgid "Allowed files, for example .pdf,.jpg"
+msgstr "Archivos permitidos, por ejemplo .pdf,.jpg"
+
+#: languages/element-texts.php:44
+msgid "Answer here the doubt that stops people: price, time or commitment."
+msgstr "Responde aquí la duda que frena a la gente: precio, tiempo o compromiso."
+
+#: languages/element-texts.php:45
+msgid "Answer in the first sentence. Then explain."
+msgstr "Responde en la primera frase. Después explica."
+
+#: languages/element-texts.php:46
+msgid "Approve the proposal"
+msgstr "Apruebas la propuesta"
+
+#: languages/element-texts.php:47
+msgid "Archive"
+msgstr "Archivo"
+
+#: languages/element-texts.php:48
+msgid "Archive of entries"
+msgstr "Archivo de entradas"
+
+#: languages/element-texts.php:49
+msgid "Article (article)"
+msgstr "Artículo (article)"
+
+#: languages/element-texts.php:50
+msgid "Ask before connecting to Google"
+msgstr "Preguntar antes de conectarse con Google"
+
+#: languages/element-texts.php:51
+msgid "Ask for a quote"
+msgstr "Pide un presupuesto"
+
+#: languages/element-texts.php:52
+msgid "Ask for permission to use the name and the photo."
+msgstr "Pide permiso para usar el nombre y la foto."
+
+#: languages/element-texts.php:53
+msgid "Availability"
+msgstr "Disponibilidad"
+
+#: languages/element-texts.php:54
+msgid "Book a table"
+msgstr "Reservar una mesa"
+
+#: languages/element-texts.php:55
+msgid "Box (div)"
+msgstr "Caja (div)"
+
+#: languages/element-texts.php:56
+msgid "Box to accept"
+msgstr "Casilla para aceptar"
+
+#: languages/element-texts.php:57
+msgid "Boxes, several at a time"
+msgstr "Casillas, varias a la vez"
+
+#: languages/element-texts.php:59
+msgid "Business"
+msgstr "Negocio"
+
+#: languages/element-texts.php:61
+msgid "Buttons"
+msgstr "Botones"
+
+#: languages/element-texts.php:62
+msgid "Buy now"
+msgstr "Comprar ahora"
+
+#: languages/element-texts.php:63
+msgid "Call to action"
+msgstr "Llamada a la acción"
+
+#: languages/element-texts.php:64
+msgid "Can I return it?"
+msgstr "¿Puedo devolverlo?"
+
+#: languages/element-texts.php:66
+msgid "Carousel"
+msgstr "Carrusel"
+
+#: languages/element-texts.php:67
+#: src/Site/Shop.php:140
+msgid "Cart"
+msgstr "Carrito"
+
+#: languages/element-texts.php:68
+msgid "Cart icon"
+msgstr "Ícono del carrito"
+
+#: languages/element-texts.php:69
+msgid "Centered opening"
+msgstr "Portada centrada"
+
+#: languages/element-texts.php:70
+msgid "Checkout"
+msgstr "Pago"
+
+#: languages/element-texts.php:71
+msgid "Choices, one per line"
+msgstr "Opciones, una por línea"
+
+#: languages/element-texts.php:72
+msgid "Choose Business"
+msgstr "Elegir Negocio"
+
+#: languages/element-texts.php:73
+msgid "Choose Company"
+msgstr "Elegir Empresa"
+
+#: languages/element-texts.php:74
+msgid "Choose Start"
+msgstr "Elegir Inicial"
+
+#: languages/element-texts.php:75
+msgid "Choose a photo in Design, Background. The dark layer keeps the text readable."
+msgstr "Elige una foto en Diseño, Fondo. La capa oscura mantiene el texto legible."
+
+#: languages/element-texts.php:76
+msgid "Choose by"
+msgstr "Elegir por"
+
+#: languages/element-texts.php:77
+msgid "Choose opinions that answer a frequent doubt."
+msgstr "Elige opiniones que respondan una duda frecuente."
+
+#: languages/element-texts.php:78
+msgid "Clear prices"
+msgstr "Precios claros"
+
+#: languages/element-texts.php:79
+msgid "Closeness"
+msgstr "Cercanía"
+
+#: languages/element-texts.php:81
+#: src/Operations/Content.php:341
+msgid "Comments"
+msgstr "Comentarios"
+
+#: languages/element-texts.php:82
+msgid "Company"
+msgstr "Empresa"
+
+#: languages/element-texts.php:83
+msgid "Company or city"
+msgstr "Empresa o ciudad"
+
+#: languages/element-texts.php:85
+msgid "Component to show"
+msgstr "Componente que se muestra"
+
+#: languages/element-texts.php:86
+#: src/Import/Divi.php:812
+#: src/Import/Elementor.php:998
+msgid "Contact"
+msgstr "Contacto"
+
+#: languages/element-texts.php:87
+msgid "Contact with form"
+msgstr "Contacto con formulario"
+
+#: languages/element-texts.php:88
+msgid "Container"
+msgstr "Contenedor"
+
+#: languages/element-texts.php:90
+msgid "Content in several tabs."
+msgstr "Contenido en varias pestañas."
+
+#: languages/element-texts.php:91
+msgid "Content only for this place"
+msgstr "Contenido solo para este lugar"
+
+#: languages/element-texts.php:92
+msgid "Countdown"
+msgstr "Cuenta regresiva"
+
+#: languages/element-texts.php:93
+msgid "Counter"
+msgstr "Contador"
+
+#: languages/element-texts.php:94
+msgid "Cover"
+msgstr "Portada"
+
+#: languages/element-texts.php:95
+msgid "Customer account"
+msgstr "Cuenta del cliente"
+
+#: languages/element-texts.php:97
+msgid "Date and time"
+msgstr "Fecha y hora"
+
+#: languages/element-texts.php:98
+#: src/Elements/Dynamic.php:53
+msgid "Description"
+msgstr "Descripción"
+
+#: languages/element-texts.php:99
+msgid "Description and reviews"
+msgstr "Descripción y reseñas"
+
+#: languages/element-texts.php:100
+msgid "Description for screen readers"
+msgstr "Descripción para lectores de pantalla"
+
+#: languages/element-texts.php:101
+msgid "Divider"
+msgstr "Separador"
+
+#: languages/element-texts.php:102
+msgid "Do not show more"
+msgstr "No mostrar más"
+
+#: languages/element-texts.php:103
+msgid "Do you work outside the city?"
+msgstr "¿Trabajan fuera de la ciudad?"
+
+#: languages/element-texts.php:104
+#: src/Import/Divi.php:471
+msgid "Email"
+msgstr "Email"
+
+#: languages/element-texts.php:105
+msgid "Email marketing"
+msgstr "Email marketing"
+
+#: languages/element-texts.php:106
+msgid "Entries"
+msgstr "Entradas"
+
+#: languages/element-texts.php:108
+msgid "Entry content"
+msgstr "Contenido de la entrada"
+
+#: languages/element-texts.php:109
+msgid "Every screen"
+msgstr "Todas las pantallas"
+
+#: languages/element-texts.php:110
+msgid "Everything in Business"
+msgstr "Todo lo de Negocio"
+
+#: languages/element-texts.php:111
+msgid "Example inside the box"
+msgstr "Ejemplo dentro del cuadro"
+
+#: languages/element-texts.php:112
+msgid "Example inside the field"
+msgstr "Ejemplo dentro del campo"
+
+#: languages/element-texts.php:113
+#: src/Elements/Dynamic.php:35
+msgid "Excerpt"
+msgstr "Extracto"
+
+#: languages/element-texts.php:114
+msgid "Explain the days, the conditions and who pays the shipping."
+msgstr "Explica los días, las condiciones y quién paga el envío."
+
+#: languages/element-texts.php:115
+msgid "Explain what happens if something goes wrong."
+msgstr "Explica qué pasa si algo sale mal."
+
+#: languages/element-texts.php:116
+msgid "Explain who it is for and what changes for them. Two lines are enough."
+msgstr "Explica para quién es y qué cambia para esa persona. Con dos líneas basta."
+
+#: languages/element-texts.php:117
+msgid "Fields"
+msgstr "Campos"
+
+#: languages/element-texts.php:118
+msgid "Figure (figure)"
+msgstr "Figura (figure)"
+
+#: languages/element-texts.php:119
+msgid "Figures"
+msgstr "Cifras"
+
+#: languages/element-texts.php:120
+msgid "File"
+msgstr "Archivo"
+
+#: languages/element-texts.php:121
+#: src/Site/Listing.php:128
+#: src/Site/Listing.php:158
+msgid "Filter"
+msgstr "Filtro"
+
+#: languages/element-texts.php:122
+msgid "First"
+msgstr "Primero"
+
+#: languages/element-texts.php:123
+msgid "First point"
+msgstr "Primer punto"
+
+#: languages/element-texts.php:124
+msgid "First question"
+msgstr "Primera pregunta"
+
+#: languages/element-texts.php:125
+msgid "First slide"
+msgstr "Primera diapositiva"
+
+#: languages/element-texts.php:127
+msgid "Footer (footer)"
+msgstr "Pie (footer)"
+
+#: languages/element-texts.php:128
+msgid "For a team that works every day."
+msgstr "Para un equipo que trabaja todos los días."
+
+#: languages/element-texts.php:129
+msgid "For one person who is starting."
+msgstr "Para una persona que empieza."
+
+#: languages/element-texts.php:130
+msgid "For several teams at once."
+msgstr "Para varios equipos a la vez."
+
+#: languages/element-texts.php:132
+msgid "Four columns"
+msgstr "Cuatro columnas"
+
+#: languages/element-texts.php:133
+msgid "Frequent questions"
+msgstr "Preguntas frecuentes"
+
+#: languages/element-texts.php:134
+msgid "From the blog"
+msgstr "Del blog"
+
+#: languages/element-texts.php:135
+msgid "Full"
+msgstr "Completo"
+
+#: languages/element-texts.php:136
+msgid "Gallery"
+msgstr "Galería"
+
+#: languages/element-texts.php:137
+msgid "Give a fact instead of an adjective. A number is easier to believe."
+msgstr "Da un dato en lugar de un adjetivo. Un número es más fácil de creer."
+
+#: languages/element-texts.php:138
+msgid "Go to the home page"
+msgstr "Ir a la página de inicio"
+
+#: languages/element-texts.php:139
+msgid "H1, main title of the page"
+msgstr "H1, título principal de la página"
+
+#: languages/element-texts.php:140
+msgid "H2, title of a section"
+msgstr "H2, título de una sección"
+
+#: languages/element-texts.php:141
+msgid "H3"
+msgstr "H3"
+
+#: languages/element-texts.php:142
+msgid "H4"
+msgstr "H4"
+
+#: languages/element-texts.php:143
+msgid "H5"
+msgstr "H5"
+
+#: languages/element-texts.php:144
+msgid "H6"
+msgstr "H6"
+
+#: languages/element-texts.php:145
+msgid "HTML"
+msgstr "HTML"
+
+#: languages/element-texts.php:146
+msgid "HTML code"
+msgstr "Código HTML"
+
+#: languages/element-texts.php:147
+msgid "HTML tag"
+msgstr "Etiqueta HTML"
+
+#: languages/element-texts.php:148
+msgid "Half"
+msgstr "Mitad"
+
+#: languages/element-texts.php:150
+msgid "Header (header)"
+msgstr "Cabecera (header)"
+
+#: languages/element-texts.php:151
+msgid "Heading"
+msgstr "Título"
+
+#: languages/element-texts.php:152
+msgid "Help below the field"
+msgstr "Ayuda debajo del campo"
+
+#: languages/element-texts.php:153
+msgid "Help by email"
+msgstr "Ayuda por email"
+
+#: languages/element-texts.php:154
+msgid "Help the same day"
+msgstr "Ayuda en el mismo día"
+
+#: languages/element-texts.php:155
+msgid "Hidden value"
+msgstr "Valor oculto"
+
+#: languages/element-texts.php:156
+msgid "How can I pay?"
+msgstr "¿Cómo puedo pagar?"
+
+#: languages/element-texts.php:157
+msgid "How can we help you?"
+msgstr "¿Cómo podemos ayudarte?"
+
+#: languages/element-texts.php:158
+msgid "How long does it take?"
+msgstr "¿Cuánto tarda?"
+
+#: languages/element-texts.php:159
+msgid "How we work"
+msgstr "Cómo trabajamos"
+
+#: languages/element-texts.php:161
+msgid "Icon after the text"
+msgstr "Ícono después del texto"
+
+#: languages/element-texts.php:162
+msgid "Icon for all"
+msgstr "Ícono para todos"
+
+#: languages/element-texts.php:163
+msgid "If yours is not here, write to us."
+msgstr "Si la tuya no está aquí, escríbenos."
+
+#: languages/element-texts.php:165
+msgid "Image and text"
+msgstr "Imagen y texto"
+
+#: languages/element-texts.php:166
+msgid "Images"
+msgstr "Imágenes"
+
+#: languages/element-texts.php:167
+msgid "Importance"
+msgstr "Importancia"
+
+#: languages/element-texts.php:168
+msgid "Items"
+msgstr "Elementos"
+
+#: languages/element-texts.php:170
+msgid "Large panels"
+msgstr "Paneles grandes"
+
+#: languages/element-texts.php:171
+msgid "Latest entries"
+msgstr "Últimas entradas"
+
+#: languages/element-texts.php:172
+msgid "Lets visitors choose what a listing shows."
+msgstr "Permite a los visitantes elegir qué muestra un listado."
+
+#: languages/element-texts.php:175
+msgid "Link of the whole box"
+msgstr "Enlace de toda la caja"
+
+#: languages/element-texts.php:177
+msgid "List (ul)"
+msgstr "Lista (ul)"
+
+#: languages/element-texts.php:178
+msgid "List every way to pay that you accept."
+msgstr "Enumera todas las formas de pago que aceptas."
+
+#: languages/element-texts.php:179
+msgid "List item (li)"
+msgstr "Elemento de lista (li)"
+
+#: languages/element-texts.php:180
+msgid "List or audience"
+msgstr "Lista o audiencia"
+
+#: languages/element-texts.php:181
+msgid "Listing"
+msgstr "Listado"
+
+#: languages/element-texts.php:182
+msgid "Listing to filter"
+msgstr "Listado que se filtra"
+
+#: languages/element-texts.php:183
+msgid "Long text"
+msgstr "Texto largo"
+
+#: languages/element-texts.php:184
+msgid "Look"
+msgstr "Aspecto"
+
+#: languages/element-texts.php:185
+msgid "Main content (main)"
+msgstr "Contenido principal (main)"
+
+#: languages/element-texts.php:186
+msgid "Map"
+msgstr "Mapa"
+
+#: languages/element-texts.php:187
+#: src/Import/Package.php:767
+#: src/Operations/Content.php:886
+msgid "Menu"
+msgstr "Menú"
+
+#: languages/element-texts.php:188
+msgid "Message"
+msgstr "Mensaje"
+
+#: languages/element-texts.php:189
+msgid "Message after sending"
+msgstr "Mensaje después de enviar"
+
+#: languages/element-texts.php:190
+msgid "More results"
+msgstr "Más resultados"
+
+#: languages/element-texts.php:192
+msgid "Name and surname"
+msgstr "Nombre y apellido"
+
+#: languages/element-texts.php:193
+msgid "Name for integrations"
+msgstr "Nombre para integraciones"
+
+#: languages/element-texts.php:194
+msgid "Name of the form"
+msgstr "Nombre del formulario"
+
+#: languages/element-texts.php:195
+msgid "Name of the test"
+msgstr "Nombre de la prueba"
+
+#: languages/element-texts.php:196
+msgid "Name the places where you work."
+msgstr "Nombra los lugares donde trabajas."
+
+#: languages/element-texts.php:197
+msgid "Navigation (nav)"
+msgstr "Navegación (nav)"
+
+#: languages/element-texts.php:198
+msgid "Never"
+msgstr "Nunca"
+
+#: languages/element-texts.php:199
+msgid "New question"
+msgstr "Pregunta nueva"
+
+#: languages/element-texts.php:200
+msgid "New step"
+msgstr "Paso nuevo"
+
+#: languages/element-texts.php:201
+msgid "New tab"
+msgstr "Pestaña nueva"
+
+#: languages/element-texts.php:203
+msgid "Numbered"
+msgstr "Numerada"
+
+#: languages/element-texts.php:204
+msgid "Numbered list (ol)"
+msgstr "Lista numerada (ol)"
+
+#: languages/element-texts.php:205
+msgid "Numbered pages"
+msgstr "Páginas numeradas"
+
+#: languages/element-texts.php:206
+msgid "One choice"
+msgstr "Una sola opción"
+
+#: languages/element-texts.php:207
+msgid "One or more paragraphs with format, lists and links."
+msgstr "Uno o más párrafos con formato, listas y enlaces."
+
+#: languages/element-texts.php:208
+msgid "One project"
+msgstr "Un proyecto"
+
+#: languages/element-texts.php:209
+msgid "One question of an accordion."
+msgstr "Una pregunta de un acordeón."
+
+#: languages/element-texts.php:210
+msgid "One tab and its content."
+msgstr "Una pestaña y su contenido."
+
+#: languages/element-texts.php:211
+msgid "One year of guarantee"
+msgstr "Un año de garantía"
+
+#: languages/element-texts.php:212
+msgid "Only one open at a time"
+msgstr "Solo uno abierto a la vez"
+
+#: languages/element-texts.php:213
+msgid "Open from the start"
+msgstr "Abierto desde el principio"
+
+#: languages/element-texts.php:214
+msgid "Open large when clicked"
+msgstr "Abrir en grande al pulsar"
+
+#: languages/element-texts.php:215
+msgid "Opening over a photo"
+msgstr "Portada sobre una foto"
+
+#: languages/element-texts.php:216
+msgid "Opening with an image"
+msgstr "Portada con imagen"
+
+#: languages/element-texts.php:217
+msgid "Openings"
+msgstr "Portadas"
+
+#: languages/element-texts.php:218
+msgid "Opinions"
+msgstr "Opiniones"
+
+#: languages/element-texts.php:220
+msgid "Page after sending"
+msgstr "Página después de enviar"
+
+#: languages/element-texts.php:221
+msgid "Page for a business"
+msgstr "Página para un negocio"
+
+#: languages/element-texts.php:222
+msgid "Page for a place"
+msgstr "Página para un lugar"
+
+#: languages/element-texts.php:223
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+#: languages/element-texts.php:224
+msgid "Page to reach"
+msgstr "Página a la que hay que llegar"
+
+#: languages/element-texts.php:225
+msgid "Page to sell one thing"
+msgstr "Página para vender una sola cosa"
+
+#: languages/element-texts.php:227
+msgid "Paste a real opinion here. The best ones tell what the problem was and what changed."
+msgstr "Pega aquí una opinión real. Las mejores cuentan cuál era el problema y qué cambió."
+
+#: languages/element-texts.php:228
+msgid "People"
+msgstr "Personas"
+
+#: languages/element-texts.php:229
+msgid "Percentage"
+msgstr "Porcentaje"
+
+#: languages/element-texts.php:231
+msgid "Phones"
+msgstr "Teléfonos"
+
+#: languages/element-texts.php:232
+msgid "Phones and tablets"
+msgstr "Teléfonos y tabletas"
+
+#: languages/element-texts.php:233
+msgid "Pictures"
+msgstr "Imágenes"
+
+#: languages/element-texts.php:234
+msgid "Plain link, without the look of a button"
+msgstr "Enlace simple, sin aspecto de botón"
+
+#: languages/element-texts.php:235
+msgid "Play alone, without sound"
+msgstr "Reproducir solo, sin sonido"
+
+#: languages/element-texts.php:236
+msgid "Points with an icon or a number."
+msgstr "Puntos con un ícono o un número."
+
+#: languages/element-texts.php:237
+msgid "Popup with form"
+msgstr "Popup con formulario"
+
+#: languages/element-texts.php:238
+#: src/Site/Types.php:25
+msgid "Popups"
+msgstr "Popups"
+
+#: languages/element-texts.php:239
+msgid "Portrait"
+msgstr "Vertical"
+
+#: languages/element-texts.php:241
+msgid "Prices"
+msgstr "Precios"
+
+#: languages/element-texts.php:242
+msgid "Product"
+msgstr "Producto"
+
+#: languages/element-texts.php:243
+#: src/Operations/Products.php:31
+msgid "Products"
+msgstr "Productos"
+
+#: languages/element-texts.php:244
+msgid "Progress bar"
+msgstr "Barra de progreso"
+
+#: languages/element-texts.php:245
+msgid "Question"
+msgstr "Pregunta"
+
+#: languages/element-texts.php:246
+msgid "Questions"
+msgstr "Preguntas"
+
+#: languages/element-texts.php:247
+msgid "Questions that open to show their answer."
+msgstr "Preguntas que se abren para mostrar su respuesta."
+
+#: languages/element-texts.php:248
+msgid "Quote (blockquote)"
+msgstr "Cita (blockquote)"
+
+#: languages/element-texts.php:249
+msgid "Rating"
+msgstr "Valoración"
+
+#: languages/element-texts.php:250
+msgid "Reaching another page"
+msgstr "Llegar a otra página"
+
+#: languages/element-texts.php:251
+msgid "Ready in 48 hours"
+msgstr "Listo en 48 horas"
+
+#: languages/element-texts.php:252
+msgid "Receive it at home"
+msgstr "Recíbelo en casa"
+
+#: languages/element-texts.php:253
+msgid "Receive the guide in your email"
+msgstr "Recibe la guía en tu email"
+
+#: languages/element-texts.php:254
+msgid "Related products"
+msgstr "Productos relacionados"
+
+#: languages/element-texts.php:256
+msgid "Repeats a design for each entry, product or result."
+msgstr "Repite un diseño para cada entrada, producto o resultado."
+
+#: languages/element-texts.php:257
+msgid "Required"
+msgstr "Obligatorio"
+
+#: languages/element-texts.php:258
+msgid "Results of this archive"
+msgstr "Resultados de este archivo"
+
+#: languages/element-texts.php:259
+msgid "Row"
+msgstr "Fila"
+
+#: languages/element-texts.php:260
+msgid "SKU and categories"
+msgstr "SKU y categorías"
+
+#: languages/element-texts.php:261
+msgid "Sales"
+msgstr "Ventas"
+
+#: languages/element-texts.php:262
+msgid "Save in Submissions"
+msgstr "Guardar en Envíos"
+
+#: languages/element-texts.php:263
+msgid "Say in one sentence what people get"
+msgstr "Di en una frase lo que la gente obtiene"
+
+#: languages/element-texts.php:264
+msgid "Say what is inside and how long it takes to read."
+msgstr "Di qué contiene y cuánto se tarda en leerla."
+
+#: languages/element-texts.php:266
+msgid "Search only in"
+msgstr "Buscar solo en"
+
+#: languages/element-texts.php:267
+msgid "Second"
+msgstr "Segundo"
+
+#: languages/element-texts.php:268
+msgid "Second point"
+msgstr "Segundo punto"
+
+#: languages/element-texts.php:269
+msgid "Second question"
+msgstr "Segunda pregunta"
+
+#: languages/element-texts.php:270
+msgid "Second slide"
+msgstr "Segunda diapositiva"
+
+#: languages/element-texts.php:271
+msgid "Seconds between slides. 0 does not move alone"
+msgstr "Segundos entre diapositivas. Con 0 no avanza solo"
+
+#: languages/element-texts.php:272
+msgid "Section"
+msgstr "Sección"
+
+#: languages/element-texts.php:273
+msgid "Section (section)"
+msgstr "Sección (section)"
+
+#: languages/element-texts.php:274
+msgid "See how it works"
+msgstr "Mira cómo funciona"
+
+#: languages/element-texts.php:275
+#: src/Import/Divi.php:814
+#: src/Import/Elementor.php:1000
+#: src/Site/Forms.php:126
+msgid "Send"
+msgstr "Enviar"
+
+#: languages/element-texts.php:276
+msgid "Send a copy to this email"
+msgstr "Enviar una copia a este email"
+
+#: languages/element-texts.php:277
+msgid "Send me the guide"
+msgstr "Envíame la guía"
+
+#: languages/element-texts.php:278
+msgid "Send to another service (webhook)"
+msgstr "Enviar a otro servicio (webhook)"
+
+#: languages/element-texts.php:279
+msgid "Sending a form on the page"
+msgstr "Enviar un formulario de la página"
+
+#: languages/element-texts.php:280
+msgid "Several choices"
+msgstr "Varias opciones"
+
+#: languages/element-texts.php:281
+msgid "Several pictures in a grid."
+msgstr "Varias imágenes en cuadrícula."
+
+#: languages/element-texts.php:284
+msgid "Shop messages"
+msgstr "Mensajes de la tienda"
+
+#: languages/element-texts.php:285
+msgid "Short description"
+msgstr "Descripción corta"
+
+#: languages/element-texts.php:286
+msgid "Short text"
+msgstr "Texto corto"
+
+#: languages/element-texts.php:287
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: languages/element-texts.php:288
+msgid "Show arrows"
+msgstr "Mostrar flechas"
+
+#: languages/element-texts.php:289
+msgid "Show as a button on"
+msgstr "Mostrar como botón en"
+
+#: languages/element-texts.php:290
+msgid "Show controls"
+msgstr "Mostrar controles"
+
+#: languages/element-texts.php:291
+msgid "Show dots"
+msgstr "Mostrar puntos"
+
+#: languages/element-texts.php:292
+msgid "Show only if: name=value"
+msgstr "Mostrar solo si: nombre=valor"
+
+#: languages/element-texts.php:293
+msgid "Shows each version to a part of the visitors and counts which works better."
+msgstr "Muestra cada versión a una parte de los visitantes y cuenta cuál funciona mejor."
+
+#: languages/element-texts.php:294
+msgid "Shows what another plugin offers with a [shortcode]."
+msgstr "Muestra lo que ofrece otro plugin con un [shortcode]."
+
+#: languages/element-texts.php:295
+msgid "Side content (aside)"
+msgstr "Contenido lateral (aside)"
+
+#: languages/element-texts.php:296
+#: src/Elements/Dynamic.php:46
+msgid "Site name"
+msgstr "Nombre del sitio"
+
+#: languages/element-texts.php:297
+msgid "Slides at a time"
+msgstr "Diapositivas a la vez"
+
+#: languages/element-texts.php:298
+msgid "Slides that move sideways. Each element inside is a slide."
+msgstr "Diapositivas que se mueven hacia los lados. Cada elemento de dentro es una diapositiva."
+
+#: languages/element-texts.php:301
+msgid "Start now"
+msgstr "Empezar ahora"
+
+#: languages/element-texts.php:302
+msgid "Starting value"
+msgstr "Valor inicial"
+
+#: languages/element-texts.php:303
+msgid "Steps"
+msgstr "Pasos"
+
+#: languages/element-texts.php:304
+msgid "Subject of the email"
+msgstr "Asunto del email"
+
+#: languages/element-texts.php:306
+msgid "Tabs"
+msgstr "Pestañas"
+
+#: languages/element-texts.php:307
+msgid "Tabs at the side"
+msgstr "Pestañas a un lado"
+
+#: languages/element-texts.php:308
+msgid "Team"
+msgstr "Equipo"
+
+#: languages/element-texts.php:309
+msgid "Tell how to reach you and how long you take to answer."
+msgstr "Cuenta cómo contactarte y cuánto tardas en responder."
+
+#: languages/element-texts.php:310
+msgid "Tell one idea per section. If there are two, use two sections."
+msgstr "Cuenta una idea por sección. Si hay dos, usa dos secciones."
+
+#: languages/element-texts.php:311
+msgid "Tell search engines that these are frequent questions"
+msgstr "Decir a los buscadores que son preguntas frecuentes"
+
+#: languages/element-texts.php:312
+msgid "Tell us what you need"
+msgstr "Cuéntanos qué necesitas"
+
+#: languages/element-texts.php:313
+msgid "Tell us what you need and receive a price tomorrow"
+msgstr "Cuéntanos qué necesitas y recibe un precio mañana"
+
+#: languages/element-texts.php:317
+msgid "Text for the home page"
+msgstr "Texto para la página de inicio"
+
+#: languages/element-texts.php:318
+msgid "Text of the button"
+msgstr "Texto del botón"
+
+#: languages/element-texts.php:319
+msgid "Text of the button. Empty shows an icon"
+msgstr "Texto del botón. Vacío muestra un ícono"
+
+#: languages/element-texts.php:320
+msgid "Text of the menu item"
+msgstr "Texto del elemento del menú"
+
+#: languages/element-texts.php:321
+msgid "Text that only looks like a title"
+msgstr "Texto que solo parece un título"
+
+#: languages/element-texts.php:322
+msgid "Text to show everything"
+msgstr "Texto para mostrar todo"
+
+#: languages/element-texts.php:323
+msgid "Text when the time is over"
+msgstr "Texto cuando se acaba el tiempo"
+
+#: languages/element-texts.php:324
+msgid "Text when there is nothing"
+msgstr "Texto cuando no hay nada"
+
+#: languages/element-texts.php:325
+msgid "Thank you. We will write to you soon."
+msgstr "Gracias. Te escribiremos pronto."
+
+#: languages/element-texts.php:326
+msgid "The address may have changed. Search for it or go back to the home page."
+msgstr "Puede que la dirección haya cambiado. Búscala o vuelve a la página de inicio."
+
+#: languages/element-texts.php:327
+msgid "The comments of the entry and the form to write one."
+msgstr "Los comentarios de la entrada y el formulario para escribir uno."
+
+#: languages/element-texts.php:328
+msgid "The content of the entry, inside a template."
+msgstr "El contenido de la entrada, dentro de una plantilla."
+
+#: languages/element-texts.php:329
+msgid "The menu of your site. On phones it opens from a button."
+msgstr "El menú de tu sitio. En teléfonos se abre con un botón."
+
+#: languages/element-texts.php:330
+msgid "The pages of WooCommerce: cart, checkout and account."
+msgstr "Las páginas de WooCommerce: carrito, pago y cuenta."
+
+#: languages/element-texts.php:331
+msgid "The people who will help you"
+msgstr "Las personas que te van a ayudar"
+
+#: languages/element-texts.php:332
+msgid "The result your customers want"
+msgstr "El resultado que quieren tus clientes"
+
+#: languages/element-texts.php:333
+msgid "The test is running"
+msgstr "La prueba está en marcha"
+
+#: languages/element-texts.php:335
+msgid "Third"
+msgstr "Tercero"
+
+#: languages/element-texts.php:336
+msgid "Third point"
+msgstr "Tercer punto"
+
+#: languages/element-texts.php:337
+msgid "Third question"
+msgstr "Tercera pregunta"
+
+#: languages/element-texts.php:338
+msgid "Third slide"
+msgstr "Tercera diapositiva"
+
+#: languages/element-texts.php:339
+msgid "This page does not exist"
+msgstr "Esta página no existe"
+
+#: languages/element-texts.php:340
+msgid "Three benefits"
+msgstr "Tres beneficios"
+
+#: languages/element-texts.php:341
+msgid "Three columns"
+msgstr "Tres columnas"
+
+#: languages/element-texts.php:342
+msgid "Three steps and it is done"
+msgstr "Tres pasos y listo"
+
+#: languages/element-texts.php:343
+msgid "Time"
+msgstr "Hora"
+
+#: languages/element-texts.php:344
+msgid "Time left until a date."
+msgstr "Tiempo que falta para una fecha."
+
+#: languages/element-texts.php:346
+msgid "Try it free"
+msgstr "Pruébalo gratis"
+
+#: languages/element-texts.php:347
+msgid "Two columns"
+msgstr "Dos columnas"
+
+#: languages/element-texts.php:349
+msgid "Unlimited people"
+msgstr "Personas ilimitadas"
+
+#: languages/element-texts.php:350
+msgid "Unlimited projects"
+msgstr "Proyectos ilimitados"
+
+#: languages/element-texts.php:351
+msgid "Up to ten people"
+msgstr "Hasta diez personas"
+
+#: languages/element-texts.php:352
+msgid "Version A"
+msgstr "Versión A"
+
+#: languages/element-texts.php:353
+msgid "Version B"
+msgstr "Versión B"
+
+#: languages/element-texts.php:354
+msgid "Video"
+msgstr "Video"
+
+#: languages/element-texts.php:355
+msgid "We answer the same day, from Monday to Friday."
+msgstr "Respondemos el mismo día, de lunes a viernes."
+
+#: languages/element-texts.php:356
+msgid "We finish on the agreed date"
+msgstr "Terminamos en la fecha acordada"
+
+#: languages/element-texts.php:357
+msgid "We install it and show you how it works."
+msgstr "Lo instalamos y te mostramos cómo funciona."
+
+#: languages/element-texts.php:358
+msgid "We visit you and measure"
+msgstr "Te visitamos y medimos"
+
+#: languages/element-texts.php:359
+msgid "Web address"
+msgstr "Dirección web"
+
+#: languages/element-texts.php:360
+msgid "What counts as success"
+msgstr "Qué cuenta como éxito"
+
+#: languages/element-texts.php:361
+msgid "What our customers say"
+msgstr "Lo que dicen nuestros clientes"
+
+#: languages/element-texts.php:362
+msgid "What this person does"
+msgstr "Lo que hace esta persona"
+
+#: languages/element-texts.php:363
+msgid "What to show"
+msgstr "Qué mostrar"
+
+#: languages/element-texts.php:364
+msgid "Where the visitor is inside the site."
+msgstr "En qué parte del sitio está el visitante."
+
+#: languages/element-texts.php:365
+msgid "Whole pages"
+msgstr "Páginas enteras"
+
+#: languages/element-texts.php:366
+msgid "Why people choose us"
+msgstr "Por qué nos eligen"
+
+#: languages/element-texts.php:368
+msgid "With price and date in writing."
+msgstr "Con precio y fecha por escrito."
+
+#: languages/element-texts.php:369
+msgid "Without permanence. Change plan whenever you want."
+msgstr "Sin permanencia. Cambia de plan cuando quieras."
+
+#: languages/element-texts.php:370
+msgid "Write to us"
+msgstr "Escríbenos"
+
+#: languages/element-texts.php:371
+msgid "Write your title here"
+msgstr "Escribe tu título aquí"
+
+#: languages/element-texts.php:372
+msgid "You receive a fixed price"
+msgstr "Recibes un precio fijo"
+
+#: languages/element-texts.php:373
+msgid "You talk to a person"
+msgstr "Hablas con una persona"
+
+#: languages/element-texts.php:374
+msgid "Your address"
+msgstr "Tu dirección"
+
+#: languages/element-texts.php:375
+msgid "Your email"
+msgstr "Tu email"
+
+#: languages/element-texts.php:376
+msgid "Your own HTML code."
+msgstr "Tu propio código HTML."
+
+#: languages/element-texts.php:377
+msgid "Your phone"
+msgstr "Tu teléfono"
+
+#: languages/element-texts.php:378
+msgid "Your skill"
+msgstr "Tu habilidad"
+
+#: languages/element-texts.php:379
+msgid "customers who come back"
+msgstr "clientes que vuelven"
+
+#: languages/element-texts.php:380
+msgid "projects finished"
+msgstr "proyectos terminados"
+
+#: languages/element-texts.php:381
+msgid "summary"
+msgstr "resumen"
+
+#: languages/element-texts.php:382
+msgid "to answer you"
+msgstr "para responderte"
+
+#: languages/element-texts.php:383
+msgid "years working"
+msgstr "años trabajando"
+
+#: src/Access.php:89
+msgid "Your role can change texts, images and links, but not the design."
+msgstr "Tu rol puede cambiar textos, imágenes y enlaces, pero no el diseño."
+
+#: src/Admin/Editor.php:45
+msgid "Editor"
+msgstr "Editor"
+
+#: src/Admin/Editor.php:68
+#: src/Admin/Editor.php:96
+#: src/Admin/Editor.php:117
+#: src/Admin/Editor.php:130
+msgid "Edit with Open Builder"
+msgstr "Editar con Open Builder"
+
+#: src/Admin/Editor.php:118
+msgid "This page was made with Open Builder. Edit it there so that nothing is lost."
+msgstr "Esta página se hizo con Open Builder. Edítala allí para que no se pierda nada."
+
+#: src/Admin/Editor.php:142
+msgid "You cannot edit this with Open Builder."
+msgstr "No puedes editar esto con Open Builder."
+
+#. translators: %s: title of a page.
+#: src/Admin/Editor.php:170
+#, php-format
+msgid "Edit \"%s\""
+msgstr "Editar \"%s\""
+
+#: src/Admin/Editor.php:173
+msgid "Opening the editor…"
+msgstr "Abriendo el editor…"
+
+#: src/Admin/Editor.php:281
+msgid "not connected"
+msgstr "sin conectar"
+
+#: src/Admin/Screens.php:34
+#: src/Site/Types.php:23
+msgid "Templates"
+msgstr "Plantillas"
+
+#: src/Admin/Screens.php:36
+msgid "Library"
+msgstr "Biblioteca"
+
+#: src/Admin/Screens.php:37
+msgid "Submissions and tests"
+msgstr "Envíos y pruebas"
+
+#: src/Admin/Screens.php:38
+msgid "AI assistants"
+msgstr "Asistentes de IA"
+
+#: src/Admin/Screens.php:40
+msgid "Tools"
+msgstr "Herramientas"
+
+#: src/Admin/Screens.php:41
+#: src/Operations/Site.php:68
+#: src/Operations/Undo.php:115
+msgid "Settings"
+msgstr "Ajustes"
+
+#: src/Admin/Screens.php:54
+msgid "Open"
+msgstr "Abrir"
+
+#: src/Ai/Approvals.php:125
+msgid "There is no such request from this connection."
+msgstr "No existe esa petición de esta conexión."
+
+#: src/Ai/Approvals.php:146
+msgid "That request does not exist."
+msgstr "Esa petición no existe."
+
+#: src/Ai/Approvals.php:151
+msgid "Your user could not do this either, so it cannot approve it."
+msgstr "Tu usuario tampoco podría hacer esto, así que no puede aprobarlo."
+
+#: src/Ai/Approvals.php:155
+msgid "The connection that asked for this was revoked."
+msgstr "La conexión que pidió esto fue revocada."
+
+#: src/Ai/Approvals.php:158
+msgid "The connection that asked for this is paused or expired. Resume it before approving."
+msgstr "La conexión que pidió esto está en pausa o caducó. Reactívala antes de aprobar."
+
+#: src/Ai/Approvals.php:173
+msgid "This request was already decided, or it expired."
+msgstr "Esta petición ya se decidió, o caducó."
+
+#: src/Ai/Clients.php:133
+msgid "An application without a name"
+msgstr "Una aplicación sin nombre"
+
+#: src/Ai/Consent.php:20
+msgid "Only look"
+msgstr "Solo mirar"
+
+#: src/Ai/Consent.php:20
+msgid "It reads pages, entries and design. It cannot change anything."
+msgstr "Lee páginas, entradas y diseño. No puede cambiar nada."
+
+#: src/Ai/Consent.php:21
+msgid "Prepare drafts"
+msgstr "Preparar borradores"
+
+#: src/Ai/Consent.php:21
+msgid "It creates pages and changes drafts. You decide what is published."
+msgstr "Crea páginas y cambia borradores. Tú decides qué se publica."
+
+#: src/Ai/Consent.php:22
+msgid "It also changes and publishes what visitors see."
+msgstr "También cambia y publica lo que ven los visitantes."
+
+#: src/Ai/Consent.php:23
+msgid "Manage the site"
+msgstr "Administrar el sitio"
+
+#: src/Ai/Consent.php:23
+msgid "It can also ask for changes in settings, plugins and users. You approve each one of them."
+msgstr "También puede pedir cambios en ajustes, plugins y usuarios. Tú apruebas cada uno."
+
+#. translators: %s: name of a program.
+#: src/Ai/Consent.php:40
+#, php-format
+msgid "Connect %s"
+msgstr "Conectar %s"
+
+#. translators: %s: name of a program.
+#: src/Ai/Consent.php:42
+#, php-format
+msgid "%s wants to work in your site"
+msgstr "%s quiere trabajar en tu sitio"
+
+#: src/Ai/Consent.php:47
+msgid "It is a program on this computer."
+msgstr "Es un programa de esta computadora."
+
+#: src/Ai/Consent.php:49
+#, php-format
+msgid "The answer will go to %s."
+msgstr "La respuesta irá a %s."
+
+#: src/Ai/Consent.php:51
+msgid "Continue only if you started this connection just now."
+msgstr "Continúa solo si empezaste esta conexión ahora mismo."
+
+#. translators: 1: name of the site, 2: name of the user.
+#: src/Ai/Consent.php:57
+#, php-format
+msgid "Site: %1$s. It will act as %2$s."
+msgstr "Sitio: %1$s. Actuará como %2$s."
+
+#: src/Ai/Consent.php:66
+msgid "What can it do?"
+msgstr "¿Qué puede hacer?"
+
+#: src/Ai/Consent.php:71
+msgid "The connection ends"
+msgstr "La conexión termina"
+
+#. translators: %d: number of days.
+#: src/Ai/Consent.php:77
+#, php-format
+msgid "in %d days"
+msgstr "en %d días"
+
+#: src/Ai/Consent.php:77
+msgid "when I revoke it"
+msgstr "cuando yo la revoque"
+
+#: src/Ai/Consent.php:83
+msgid "Deleting, users, plugins, settings and sending data to a new address always wait for your approval in WordPress. Every change is recorded and can be undone."
+msgstr "Borrar, los usuarios, los plugins, los ajustes y enviar datos a una dirección nueva siempre esperan tu aprobación en WordPress. Cada cambio queda registrado y se puede deshacer."
+
+#: src/Ai/Consent.php:97
+#: src/Ai/Consent.php:98
+msgid "It could not connect"
+msgstr "No se pudo conectar"
+
+#: src/Ai/Consent.php:98
+msgid "Go back to the program and start the connection again."
+msgstr "Vuelve al programa y empieza la conexión otra vez."
+
+#: src/Ai/Health.php:24
+msgid "The official connector of WordPress, MCP Adapter, is active."
+msgstr "El conector oficial de WordPress, MCP Adapter, está activo."
+
+#: src/Ai/Health.php:24
+msgid "Turn the AI control off and on again to install it."
+msgstr "Apaga el control con IA y vuelve a encenderlo para instalarlo."
+
+#: src/Ai/Health.php:25
+msgid "The site uses readable addresses."
+msgstr "El sitio usa direcciones legibles."
+
+#: src/Ai/Health.php:25
+msgid "In Settings, Permalinks, choose any option other than \"Plain\"."
+msgstr "En Ajustes, Enlaces permanentes, elige cualquier opción que no sea \"Simple\"."
+
+#: src/Ai/Health.php:26
+msgid "The site can be reached from the internet."
+msgstr "Se puede llegar al sitio desde internet."
+
+#: src/Ai/Health.php:26
+msgid "This site is on your computer. Claude Code and other local tools can connect, but Claude and ChatGPT on the web cannot."
+msgstr "Este sitio está en tu computadora. Claude Code y otras herramientas locales se pueden conectar, pero Claude y ChatGPT en la web no."
+
+#: src/Ai/Health.php:27
+msgid "The site uses HTTPS."
+msgstr "El sitio usa HTTPS."
+
+#: src/Ai/Health.php:27
+msgid "Ask your hosting for a free certificate. Claude and ChatGPT only connect through HTTPS."
+msgstr "Pide a tu hosting un certificado gratuito. Claude y ChatGPT solo se conectan por HTTPS."
+
+#: src/Ai/Health.php:37
+msgid "The AI can find how to ask for permission."
+msgstr "La IA puede encontrar cómo pedir permiso."
+
+#: src/Ai/Health.php:37
+msgid "Your hosting blocks the addresses that start with /.well-known/. Ask them to let WordPress answer them."
+msgstr "Tu hosting bloquea las direcciones que empiezan con /.well-known/. Pídele que deje que WordPress las responda."
+
+#: src/Ai/Health.php:39
+msgid "The credential of the AI arrives to WordPress."
+msgstr "La credencial de la IA llega a WordPress."
+
+#: src/Ai/Health.php:39
+msgid "Your hosting removes the Authorization header. In Apache, add this line to .htaccess: SetEnvIf Authorization \"(.*)\" HTTP_AUTHORIZATION=$1"
+msgstr "Tu hosting quita la cabecera Authorization. En Apache, agrega esta línea a .htaccess: SetEnvIf Authorization \"(.*)\" HTTP_AUTHORIZATION=$1"
+
+#. translators: %s: name of the site.
+#: src/Ai/Notices.php:24
+#, php-format
+msgid "[%s] An AI connection was paused"
+msgstr "[%s] Se pausó una conexión de IA"
+
+#. translators: 1: name of the connection, 2: address of the screen.
+#: src/Ai/Notices.php:27
+#, php-format
+msgid ""
+"\"%1$s\" made too many changes in one minute and was paused. Its changes can be undone.\n"
+"\n"
+"Review it here: %2$s"
+msgstr ""
+"\"%1$s\" hizo demasiados cambios en un minuto y quedó en pausa. Sus cambios se pueden deshacer.\n"
+"\n"
+"Revísala aquí: %2$s"
+
+#. translators: %d: number of actions.
+#: src/Ai/Notices.php:46
+#, php-format
+msgid "An AI is waiting for you to approve %d action."
+msgid_plural "An AI is waiting for you to approve %d actions."
+msgstr[0] "Una IA espera que apruebes %d acción."
+msgstr[1] "Una IA espera que apruebes %d acciones."
+
+#: src/Ai/Notices.php:48
+msgid "Review"
+msgstr "Revisar"
+
+#: src/Ai/OAuth.php:232
+#: src/Ai/Shields.php:41
+msgid "Only a person can do this, from the WordPress dashboard."
+msgstr "Esto solo puede hacerlo una persona, desde el escritorio de WordPress."
+
+#: src/Ai/OAuth.php:250
+msgid "Your user does not have permission to use the builder, so an AI cannot use it in your name."
+msgstr "Tu usuario no tiene permiso para usar el constructor, así que una IA no puede usarlo en tu nombre."
+
+#: src/Ai/OAuth.php:253
+msgid "An administrator paused every AI connection."
+msgstr "Un administrador pausó todas las conexiones de IA."
+
+#: src/Ai/OAuth.php:264
+msgid "Choose what it can do."
+msgstr "Elige lo que puede hacer."
+
+#: src/Ai/Server.php:121
+msgid "This credential is only for the AI address of WP Open Builder."
+msgstr "Esta credencial solo sirve en la dirección para IA de WP Open Builder."
+
+#: src/Ai/Server.php:179
+msgid "This password is only for the AI address of WP Open Builder."
+msgstr "Esta contraseña solo sirve para la dirección de IA de WP Open Builder."
+
+#: src/Ai/Shields.php:48
+msgid "This connection is paused, expired or revoked. A person has to review it in WordPress, under AI, Connections."
+msgstr "Esta conexión está en pausa, caducó o fue revocada. Una persona tiene que revisarla en WordPress, en Asistentes de IA, Conexiones."
+
+#. translators: 1: level of the connection, 2: level needed.
+#: src/Ai/Shields.php:56
+#, php-format
+msgid "This connection has the \"%1$s\" level and this needs \"%2$s\". It cannot raise its own level: a person has to connect again and choose another one."
+msgstr "Esta conexión tiene el nivel \"%1$s\" y esto necesita \"%2$s\". No puede subirse el nivel sola: una persona tiene que conectar otra vez y elegir otro."
+
+#: src/Ai/Shields.php:114
+msgid "Too many changes in one minute. The connection was paused and a person has to resume it."
+msgstr "Demasiados cambios en un minuto. La conexión quedó en pausa y una persona tiene que reanudarla."
+
+#: src/Code/Files.php:31
+msgid "Only files of themes and plugins can be opened, with a path like \"themes/my-theme/style.css\"."
+msgstr "Solo se pueden abrir archivos de temas y plugins, con una ruta como \"themes/mi-tema/style.css\"."
+
+#: src/Code/Files.php:34
+msgid "Open Builder does not change its own files."
+msgstr "Open Builder no cambia sus propios archivos."
+
+#: src/Code/Files.php:38
+msgid "Hidden files and files with keys cannot be opened."
+msgstr "Los archivos ocultos y los que tienen claves no se pueden abrir."
+
+#: src/Code/Files.php:47
+#: src/Site/Forms.php:662
+msgid "That file does not exist."
+msgstr "Ese archivo no existe."
+
+#: src/Code/Files.php:50
+msgid "WordPress does not allow to edit that type of file."
+msgstr "WordPress no permite editar ese tipo de archivo."
+
+#: src/Code/Files.php:114
+#: src/Code/Files.php:135
+msgid "That file is too big to edit here."
+msgstr "Ese archivo es demasiado grande para editarlo aquí."
+
+#: src/Code/Files.php:142
+msgid "The hosting does not allow to change that file."
+msgstr "El hosting no permite cambiar ese archivo."
+
+#: src/Code/Snippets.php:54
+msgid "Advanced code is off. An administrator can turn it on in Settings."
+msgstr "El código avanzado está apagado. Un administrador puede encenderlo en Ajustes."
+
+#: src/Code/Snippets.php:108
+msgid "That kind of code cannot go in that place."
+msgstr "Ese tipo de código no puede ir en ese lugar."
+
+#: src/Code/Snippets.php:120
+msgid "The code is empty."
+msgstr "El código está vacío."
+
+#. translators: 1: message of PHP, 2: number of the line.
+#: src/Code/Snippets.php:123
+#, php-format
+msgid "This PHP is not well written: %1$s (line %2$d)."
+msgstr "Este PHP tiene un error de escritura: %1$s (línea %2$d)."
+
+#: src/Design/Fonts.php:60
+msgid "That font is not in the collection."
+msgstr "Esa fuente no está en la colección."
+
+#: src/Design/Fonts.php:65
+msgid "The font folder cannot be written."
+msgstr "No se puede escribir en la carpeta de fuentes."
+
+#: src/Design/Fonts.php:85
+msgid "The downloaded file is not a font."
+msgstr "El archivo descargado no es una fuente."
+
+#: src/Design/Fonts.php:100
+msgid "That font has no usable files."
+msgstr "Esa fuente no tiene archivos que se puedan usar."
+
+#: src/Design/Records.php:102
+msgid "It could not be saved."
+msgstr "No se pudo guardar."
+
+#: src/Design/Variables.php:28
+msgid "Colors"
+msgstr "Colores"
+
+#: src/Design/Variables.php:30
+msgid "Brand"
+msgstr "Marca"
+
+#: src/Design/Variables.php:31
+msgid "Text on brand"
+msgstr "Texto sobre la marca"
+
+#: src/Design/Variables.php:32
+msgid "Accent"
+msgstr "Acento"
+
+#: src/Design/Variables.php:34
+msgid "Secondary text"
+msgstr "Texto secundario"
+
+#: src/Design/Variables.php:36
+msgid "Soft background"
+msgstr "Fondo suave"
+
+#: src/Design/Variables.php:37
+msgid "Lines"
+msgstr "Líneas"
+
+#: src/Design/Variables.php:42
+msgid "Fonts"
+msgstr "Fuentes"
+
+#: src/Design/Variables.php:44
+msgid "Headings"
+msgstr "Títulos"
+
+#: src/Design/Variables.php:50
+msgid "Sizes"
+msgstr "Tamaños"
+
+#: src/Design/Variables.php:52
+msgid "Small text"
+msgstr "Texto pequeño"
+
+#: src/Design/Variables.php:53
+msgid "Normal text"
+msgstr "Texto normal"
+
+#: src/Design/Variables.php:54
+msgid "Large text"
+msgstr "Texto grande"
+
+#: src/Design/Variables.php:55
+msgid "Section title"
+msgstr "Título de sección"
+
+#: src/Design/Variables.php:56
+msgid "Main title"
+msgstr "Título principal"
+
+#: src/Design/Variables.php:57
+msgid "Small space"
+msgstr "Espacio pequeño"
+
+#: src/Design/Variables.php:58
+msgid "Medium space"
+msgstr "Espacio mediano"
+
+#: src/Design/Variables.php:59
+msgid "Large space"
+msgstr "Espacio grande"
+
+#: src/Design/Variables.php:60
+msgid "Space between sections"
+msgstr "Espacio entre secciones"
+
+#: src/Design/Variables.php:62
+msgid "Content width"
+msgstr "Ancho del contenido"
+
+#: src/Document/Revision.php:68
+msgid "This was changed somewhere else after you opened it. Nothing was saved. Load the current version and apply your change again."
+msgstr "Alguien cambió esto en otro lugar después de que lo abrieras. No se guardó nada. Carga la versión actual y aplica tu cambio otra vez."
+
+#: src/Document/Store.php:86
+msgid "A component cannot contain itself."
+msgstr "Un componente no puede contenerse a sí mismo."
+
+#: src/Elements/Dynamic.php:26
+msgid "This entry"
+msgstr "Este contenido"
+
+#: src/Elements/Dynamic.php:27
+msgid "Author"
+msgstr "Autor"
+
+#: src/Elements/Dynamic.php:28
+msgid "Site"
+msgstr "Sitio"
+
+#: src/Elements/Dynamic.php:29
+msgid "Archive and search"
+msgstr "Archivo y búsqueda"
+
+#: src/Elements/Dynamic.php:30
+msgid "Custom fields"
+msgstr "Campos personalizados"
+
+#: src/Elements/Dynamic.php:31
+msgid "Field name"
+msgstr "Nombre del campo"
+
+#: src/Elements/Dynamic.php:38
+msgid "Categories or tags"
+msgstr "Categorías o etiquetas"
+
+#: src/Elements/Dynamic.php:38
+msgid "Taxonomy, for example category"
+msgstr "Taxonomía, por ejemplo category"
+
+#: src/Elements/Dynamic.php:40
+msgid "Link to the entry"
+msgstr "Enlace al contenido"
+
+#: src/Elements/Dynamic.php:43
+msgid "Biography"
+msgstr "Biografía"
+
+#: src/Elements/Dynamic.php:44
+msgid "Entries of the author"
+msgstr "Entradas del autor"
+
+#: src/Elements/Dynamic.php:45
+msgid "Picture"
+msgstr "Foto"
+
+#: src/Elements/Dynamic.php:47
+msgid "Tagline"
+msgstr "Descripción corta del sitio"
+
+#: src/Elements/Dynamic.php:48
+msgid "Home page"
+msgstr "Página de inicio"
+
+#: src/Elements/Dynamic.php:49
+msgid "Logo"
+msgstr "Logo"
+
+#: src/Elements/Dynamic.php:50
+msgid "Current year"
+msgstr "Año actual"
+
+#: src/Elements/Dynamic.php:51
+msgid "Name of the visitor, if signed in"
+msgstr "Nombre del visitante, si inició sesión"
+
+#: src/Elements/Dynamic.php:54
+msgid "Custom field"
+msgstr "Campo personalizado"
+
+#: src/Elements/Dynamic.php:55
+msgid "Custom field with an image"
+msgstr "Campo personalizado con una imagen"
+
+#: src/Elements/Element.php:267
+msgid "Open large"
+msgstr "Abrir en grande"
+
+#: src/Import/Divi.php:295
+msgid "Shape between sections"
+msgstr "Forma entre secciones"
+
+#: src/Import/Divi.php:450
+msgid "Circle around a number"
+msgstr "Círculo alrededor de un número"
+
+#: src/Import/Divi.php:466
+msgid "Email list: connect your provider in Settings and choose the list in the form"
+msgstr "Lista de email: conecta tu proveedor en Ajustes y elige la lista en el formulario"
+
+#: src/Import/Divi.php:472
+msgid "Subscribe"
+msgstr "Suscribirme"
+
+#: src/Import/Divi.php:493
+msgid "Gallery without images on this site"
+msgstr "Galería sin imágenes en este sitio"
+
+#: src/Import/Divi.php:512
+msgid "Map with several places: only the first one is shown"
+msgstr "Mapa con varios lugares: solo se muestra el primero"
+
+#: src/Import/Divi.php:523
+#: src/Import/Elementor.php:898
+msgid "Menu: choose which one to show"
+msgstr "Menú: elige cuál mostrar"
+
+#: src/Import/Divi.php:795
+msgid "Form: a field is shown only sometimes. Set its condition again"
+msgstr "Formulario: un campo se muestra solo a veces. Vuelve a poner su condición"
+
+#: src/Import/Divi.php:808
+#: src/Import/Elementor.php:993
+#: src/Import/Package.php:549
+msgid "Form: check where its messages are sent"
+msgstr "Formulario: comprueba a dónde se envían sus mensajes"
+
+#. translators: %s: type of content.
+#: src/Import/Divi.php:854
+#, php-format
+msgid "List of \"%s\": this site does not have that content now"
+msgstr "Listado de \"%s\": este sitio no tiene ese contenido ahora"
+
+#: src/Import/Divi.php:857
+#: src/Import/Elementor.php:955
+msgid "List of entries as a carousel"
+msgstr "Listado de entradas como carrusel"
+
+#: src/Import/Divi.php:868
+#: src/Import/Elementor.php:948
+msgid "Read more"
+msgstr "Leer más"
+
+#: src/Import/Divi.php:878
+msgid "Portfolio with filters: add a filter above the list"
+msgstr "Portafolio con filtros: agrega un filtro encima del listado"
+
+#. translators: 1: kind of value. 2: its name.
+#: src/Import/DiviValues.php:125
+#, php-format
+msgid "Global value %1$s %2$s"
+msgstr "Valor global %1$s %2$s"
+
+#: src/Import/DiviValues.php:287
+#: src/Import/ElementorValues.php:416
+msgid "Background video"
+msgstr "Video de fondo"
+
+#. translators: %s: part of a module.
+#: src/Import/DiviValues.php:426
+#, php-format
+msgid "CSS written for a part: %s"
+msgstr "CSS escrito para una parte: %s"
+
+#: src/Import/DiviValues.php:430
+#: src/Import/Elementor.php:162
+msgid "Display conditions"
+msgstr "Condiciones para mostrarse"
+
+#: src/Import/Elementor.php:162
+msgid "Mouse effects"
+msgstr "Efectos del ratón"
+
+#: src/Import/Elementor.php:586
+msgid "Buttons to share: add the address of the page to each link"
+msgstr "Botones para compartir: agrega la dirección de la página a cada enlace"
+
+#: src/Import/Elementor.php:617
+msgid "Audio of another site"
+msgstr "Audio de otro sitio"
+
+#: src/Import/Elementor.php:618
+msgid "Listen"
+msgstr "Escuchar"
+
+#: src/Import/Elementor.php:666
+msgid "Words that change in a title"
+msgstr "Palabras que cambian en un título"
+
+#: src/Import/Elementor.php:685
+msgid "Price list"
+msgstr "Lista de precios"
+
+#: src/Import/Elementor.php:702
+msgid "Box that turns around: both sides are one below the other"
+msgstr "Caja que se da vuelta: los dos lados quedan uno debajo del otro"
+
+#. translators: %s: score, for example 4.5.
+#: src/Import/Elementor.php:869
+#, php-format
+msgid "%s out of 5 stars"
+msgstr "%s de 5 estrellas"
+
+#: src/Import/Elementor.php:952
+msgid "List with its own design"
+msgstr "Listado con su propio diseño"
+
+#. translators: %s: type of field.
+#: src/Import/Elementor.php:975
+#, php-format
+msgid "Form field: %s"
+msgstr "Campo del formulario: %s"
+
+#. translators: %s: name of a color.
+#: src/Import/ElementorValues.php:358
+#, php-format
+msgid "Global color %s"
+msgstr "Color global %s"
+
+#. translators: %s: name of a text style.
+#: src/Import/ElementorValues.php:384
+#, php-format
+msgid "Global text %s"
+msgstr "Texto global %s"
+
+#: src/Import/ElementorValues.php:416
+msgid "Background with several images"
+msgstr "Fondo con varias imágenes"
+
+#: src/Import/Import.php:101
+msgid "Scripts, which only stay in files made by you"
+msgstr "Scripts, que solo se conservan en archivos hechos por ti"
+
+#: src/Import/Import.php:172
+msgid "This entry was not made with Elementor or Divi."
+msgstr "Este contenido no se hizo con Elementor o Divi."
+
+#: src/Import/Import.php:206
+#: src/Import/Import.php:218
+msgid "Imported page"
+msgstr "Página importada"
+
+#: src/Import/Import.php:234
+msgid "This file is not a page or a template exported from Elementor or Divi."
+msgstr "Este archivo no es una página o plantilla exportada de Elementor o Divi."
+
+#: src/Import/Import.php:261
+msgid "Choose where it is shown. It is off until then"
+msgstr "Elige dónde se muestra. Hasta entonces está apagado"
+
+#: src/Import/Package.php:188
+msgid "There is nothing made with Open Builder to export."
+msgstr "No hay nada hecho con Open Builder para exportar."
+
+#: src/Import/Package.php:238
+#: src/Import/Package.php:266
+#: src/Import/Package.php:986
+msgid "The uploads folder cannot be written."
+msgstr "No se puede escribir en la carpeta de archivos subidos."
+
+#: src/Import/Package.php:338
+msgid "This file is not a package of Open Builder, or it is damaged."
+msgstr "Este archivo no es un paquete de Open Builder, o está dañado."
+
+#: src/Import/Package.php:350
+msgid "This package is too big."
+msgstr "Este paquete es demasiado grande."
+
+#: src/Import/Package.php:357
+msgid "This package was made with a newer version of Open Builder. Update the plugin first."
+msgstr "Este paquete se hizo con una versión más nueva de Open Builder. Actualiza primero el plugin."
+
+#. translators: %s: type of content.
+#: src/Import/Package.php:490
+#, php-format
+msgid "Entry of the type \"%s\", which does not exist on this site"
+msgstr "Contenido del tipo \"%s\", que no existe en este sitio"
+
+#: src/Import/Package.php:917
+msgid "The server needs the \"zip\" extension of PHP. Ask your hosting to turn it on."
+msgstr "El servidor necesita la extensión \"zip\" de PHP. Pide a tu hosting que la active."
+
+#: src/Import/Package.php:955
+msgid "This file is no longer here. Make the package again."
+msgstr "Este archivo ya no está aquí. Vuelve a crear el paquete."
+
+#. translators: %s: size, like 64 MB.
+#: src/Import/Package.php:982
+#, php-format
+msgid "The file did not arrive. This hosting accepts files of up to %s."
+msgstr "El archivo no llegó. Este hosting acepta archivos de hasta %s."
+
+#. translators: %s: name of an icon.
+#: src/Import/Pieces.php:131
+#, php-format
+msgid "Icon %s"
+msgstr "Ícono %s"
+
+#: src/Import/Pieces.php:212
+msgid "Social networks"
+msgstr "Redes sociales"
+
+#. translators: %s: name of an element of another builder.
+#: src/Import/Pieces.php:284
+#, php-format
+msgid "Not converted: %s"
+msgstr "Sin convertir: %s"
+
+#: src/Import/Report.php:61
+msgid "It has no equivalent here. An empty box marks its place."
+msgstr "No tiene equivalente aquí. Una caja vacía marca su lugar."
+
+#: src/Import/Report.php:62
+msgid "Only its texts, images and links were kept."
+msgstr "Solo se conservaron sus textos, imágenes y enlaces."
+
+#: src/Import/Report.php:63
+msgid "This part of the design was not kept."
+msgstr "Esta parte del diseño no se conservó."
+
+#: src/Import/Report.php:64
+msgid "It took its content from another place. Connect it again in the editor."
+msgstr "Tomaba su contenido de otro lugar. Conéctalo de nuevo en el editor."
+
+#: src/Import/Report.php:65
+msgid "It needs you to finish its settings."
+msgstr "Falta que completes sus ajustes."
+
+#: src/Import/Report.php:66
+msgid "The image could not be copied to this site."
+msgstr "La imagen no se pudo copiar a este sitio."
+
+#: src/Net.php:28
+msgid "The server needs the cURL extension of PHP to open other addresses safely. Ask your hosting to turn it on."
+msgstr "El servidor necesita la extensión cURL de PHP para abrir otras direcciones de forma segura. Pide a tu hosting que la active."
+
+#: src/Net.php:33
+msgid "That address is not on the public internet."
+msgstr "Esa dirección no está en el internet público."
+
+#: src/Net.php:49
+msgid "That address redirects too many times."
+msgstr "Esa dirección redirige demasiadas veces."
+
+#: src/Operations/Activity.php:90
+#: src/Operations/Undo.php:307
+msgid "This change has no way back."
+msgstr "Este cambio no se puede deshacer."
+
+#: src/Operations/Activity.php:93
+msgid "It was already undone."
+msgstr "Ya se había deshecho."
+
+#: src/Operations/Assistants.php:31
+#: src/Operations/Assistants.php:111
+#: src/Operations/Command.php:51
+#: src/Operations/Runner.php:199
+msgid "That operation does not exist."
+msgstr "Esa operación no existe."
+
+#: src/Operations/Assistants.php:73
+msgid "Find operations"
+msgstr "Buscar operaciones"
+
+#: src/Operations/Assistants.php:94
+msgid "Run an operation"
+msgstr "Ejecutar una operación"
+
+#. translators: 1: number of the change, 2: what it did.
+#: src/Operations/Assistants.php:160
+#, php-format
+msgid "Undo change %1$d: %2$s"
+msgstr "Deshacer el cambio %1$d: %2$s"
+
+#: src/Operations/Assistants.php:166
+msgid "State of a request"
+msgstr "Estado de una petición"
+
+#: src/Operations/Assistants.php:179
+msgid "Requests waiting for a person"
+msgstr "Peticiones que esperan a una persona"
+
+#: src/Operations/Assistants.php:190
+msgid "Approve or reject a request"
+msgstr "Aprobar o rechazar una petición"
+
+#. translators: %d: number of the request.
+#: src/Operations/Assistants.php:202
+#, php-format
+msgid "Reject request %d"
+msgstr "Rechazar la petición %d"
+
+#: src/Operations/Assistants.php:202
+#, php-format
+msgid "Approve request %d"
+msgstr "Aprobar la petición %d"
+
+#: src/Operations/Assistants.php:208
+msgid "AI connections"
+msgstr "Conexiones de IA"
+
+#: src/Operations/Assistants.php:223
+msgid "Pause, resume or revoke a connection"
+msgstr "Pausar, reanudar o revocar una conexión"
+
+#: src/Operations/Assistants.php:239
+msgid "A revoked connection cannot come back. Connect again."
+msgstr "Una conexión revocada no puede volver. Conecta otra vez."
+
+#: src/Operations/Assistants.php:253
+msgid "Password for a local tool"
+msgstr "Contraseña para una herramienta local"
+
+#: src/Operations/Assistants.php:279
+msgid "WordPress only allows these passwords on sites with HTTPS, and a security plugin can also turn them off."
+msgstr "WordPress solo permite estas contraseñas en sitios con HTTPS, y un plugin de seguridad también puede apagarlas."
+
+#: src/Operations/Assistants.php:301
+msgid "Turn on the AI control"
+msgstr "Encender el control con IA"
+
+#: src/Operations/Assistants.php:329
+msgid "Check the AI connection"
+msgstr "Comprobar la conexión con IA"
+
+#: src/Operations/Assistants.php:341
+msgid "Pause every AI"
+msgstr "Pausar todas las IA"
+
+#: src/Operations/Assistants.php:357
+msgid "Forget a destination"
+msgstr "Olvidar un destino"
+
+#: src/Operations/Assistants.php:373
+msgid "Abilities of other plugins"
+msgstr "Acciones de otros plugins"
+
+#: src/Operations/Assistants.php:385
+msgid "Allow abilities of other plugins"
+msgstr "Permitir acciones de otros plugins"
+
+#: src/Operations/Code.php:45
+msgid "Save a piece of code"
+msgstr "Guardar un fragmento de código"
+
+#. translators: %s: name of the piece of code.
+#: src/Operations/Code.php:67
+#, php-format
+msgid "Save the code \"%s\""
+msgstr "Guardar el código \"%s\""
+
+#: src/Operations/Code.php:73
+msgid "Delete a piece of code"
+msgstr "Borrar un fragmento de código"
+
+#: src/Operations/Code.php:83
+#: src/Operations/Code.php:167
+msgid "That piece of code does not exist."
+msgstr "Ese fragmento de código no existe."
+
+#. translators: %s: name of the piece of code.
+#: src/Operations/Code.php:96
+#, php-format
+msgid "Delete the code \"%s\""
+msgstr "Borrar el código \"%s\""
+
+#: src/Operations/Code.php:115
+msgid "Read a file"
+msgstr "Leer un archivo"
+
+#: src/Operations/Code.php:128
+msgid "Change a file"
+msgstr "Cambiar un archivo"
+
+#. translators: %s: path of a file.
+#: src/Operations/Code.php:150
+#, php-format
+msgid "Change the file %s"
+msgstr "Cambiar el archivo %s"
+
+#: src/Operations/Command.php:47
+msgid "The input is not valid JSON."
+msgstr "Los datos no son un JSON válido."
+
+#: src/Operations/Content.php:49
+msgid "Entries and pages"
+msgstr "Entradas y páginas"
+
+#: src/Operations/Content.php:75
+msgid "Read an entry"
+msgstr "Leer un contenido"
+
+#: src/Operations/Content.php:88
+msgid "Write an entry"
+msgstr "Escribir un contenido"
+
+#: src/Operations/Content.php:127
+#, php-format
+msgid "Create the entry \"%s\""
+msgstr "Crear \"%s\""
+
+#: src/Operations/Content.php:129
+#, php-format
+msgid "Change the entry \"%s\""
+msgstr "Cambiar \"%s\""
+
+#: src/Operations/Content.php:135
+msgid "Move to the trash"
+msgstr "Mover a la papelera"
+
+#: src/Operations/Content.php:145
+msgid "This site has the trash turned off, so this would delete it for ever. A person can do it from WordPress."
+msgstr "Este sitio tiene la papelera apagada, así que esto lo borraría para siempre. Una persona puede hacerlo desde WordPress."
+
+#: src/Operations/Content.php:167
+msgid "Images and files"
+msgstr "Imágenes y archivos"
+
+#: src/Operations/Content.php:201
+msgid "Add an image or file"
+msgstr "Agregar una imagen o un archivo"
+
+#. translators: %s: name or address of a file.
+#: src/Operations/Content.php:221
+#, php-format
+msgid "Add the file \"%s\""
+msgstr "Agregar el archivo \"%s\""
+
+#: src/Operations/Content.php:227
+msgid "Describe an image"
+msgstr "Describir una imagen"
+
+#: src/Operations/Content.php:252
+msgid "Categories and tags"
+msgstr "Categorías y etiquetas"
+
+#: src/Operations/Content.php:280
+msgid "Write a category or tag"
+msgstr "Escribir una categoría o etiqueta"
+
+#. translators: %s: name of a category or tag.
+#: src/Operations/Content.php:299
+#, php-format
+msgid "Save the category or tag \"%s\""
+msgstr "Guardar la categoría o etiqueta \"%s\""
+
+#: src/Operations/Content.php:305
+msgid "Menus"
+msgstr "Menús"
+
+#: src/Operations/Content.php:319
+msgid "Write a menu"
+msgstr "Escribir un menú"
+
+#. translators: %s: name of a menu.
+#: src/Operations/Content.php:335
+#, php-format
+msgid "Save the menu \"%s\""
+msgstr "Guardar el menú \"%s\""
+
+#: src/Operations/Content.php:381
+msgid "Approve or reject comments"
+msgstr "Aprobar o rechazar comentarios"
+
+#: src/Operations/Content.php:413
+msgid "Answer a comment"
+msgstr "Responder un comentario"
+
+#: src/Operations/Content.php:578
+msgid "Choose a date in the future."
+msgstr "Elige una fecha futura."
+
+#. translators: %d: HTTP code.
+#: src/Operations/Content.php:748
+#, php-format
+msgid "That address answered with the code %d."
+msgstr "Esa dirección respondió con el código %d."
+
+#: src/Operations/Content.php:760
+msgid "The file is empty, is damaged or is larger than 20 MB."
+msgstr "El archivo está vacío, está dañado o pesa más de 20 MB."
+
+#: src/Operations/Content.php:791
+msgid "WordPress does not allow this type of file, or its name does not match what is inside."
+msgstr "WordPress no permite este tipo de archivo, o su nombre no corresponde con lo que contiene."
+
+#: src/Operations/Content.php:838
+msgid "That category or tag does not exist."
+msgstr "Esa categoría o etiqueta no existe."
+
+#: src/Operations/Content.php:841
+msgid "It needs a name."
+msgstr "Necesita un nombre."
+
+#: src/Operations/Content.php:880
+msgid "That menu does not exist."
+msgstr "Ese menú no existe."
+
+#: src/Operations/Design.php:34
+msgid "Read the global design"
+msgstr "Leer el diseño global"
+
+#: src/Operations/Design.php:45
+msgid "Change colors, fonts or sizes"
+msgstr "Cambiar colores, fuentes o tamaños"
+
+#. translators: %s: names.
+#: src/Operations/Design.php:76
+#, php-format
+msgid "Change the global design: %s"
+msgstr "Cambiar el diseño global: %s"
+
+#: src/Operations/Design.php:82
+msgid "Save a shared class"
+msgstr "Guardar una clase compartida"
+
+#. translators: %s: name of the class.
+#: src/Operations/Design.php:98
+#, php-format
+msgid "Save the class \"%s\""
+msgstr "Guardar la clase \"%s\""
+
+#: src/Operations/Design.php:104
+msgid "Delete a shared class"
+msgstr "Borrar una clase compartida"
+
+#: src/Operations/Design.php:114
+msgid "That class does not exist."
+msgstr "Esa clase no existe."
+
+#. translators: %s: name of the class.
+#: src/Operations/Design.php:128
+#, php-format
+msgid "Delete the class \"%s\""
+msgstr "Borrar la clase \"%s\""
+
+#: src/Operations/Design.php:134
+msgid "Where a class or component is used"
+msgstr "Dónde se usa una clase o un componente"
+
+#: src/Operations/Design.php:171
+msgid "Install a font"
+msgstr "Instalar una fuente"
+
+#. translators: %s: name of the font.
+#: src/Operations/Design.php:194
+#, php-format
+msgid "Install the font \"%s\""
+msgstr "Instalar la fuente \"%s\""
+
+#: src/Operations/Design.php:200
+msgid "Take colors and fonts from the theme"
+msgstr "Tomar los colores y las fuentes del tema"
+
+#: src/Operations/Documents.php:75
+msgid "Read a document"
+msgstr "Leer un documento"
+
+#: src/Operations/Documents.php:100
+msgid "Save a document"
+msgstr "Guardar un documento"
+
+#. translators: %s: title of a page.
+#: src/Operations/Documents.php:113
+#, php-format
+msgid "Save \"%s\""
+msgstr "Guardar \"%s\""
+
+#: src/Operations/Documents.php:119
+msgid "Change some elements"
+msgstr "Cambiar algunos elementos"
+
+#. translators: %s: title of a page.
+#: src/Operations/Documents.php:171
+#, php-format
+msgid "Change elements of \"%s\""
+msgstr "Cambiar elementos de \"%s\""
+
+#: src/Operations/Documents.php:177
+msgid "Create a document"
+msgstr "Crear un documento"
+
+#. translators: %s: title of a page.
+#: src/Operations/Documents.php:199
+#, php-format
+msgid "Create \"%s\""
+msgstr "Crear \"%s\""
+
+#: src/Operations/Documents.php:205
+msgid "Write a whole document from HTML"
+msgstr "Escribir un documento entero a partir de HTML"
+
+#. translators: %s: title of a page.
+#: src/Operations/Documents.php:220
+#, php-format
+msgid "Write \"%s\" again"
+msgstr "Volver a escribir \"%s\""
+
+#: src/Operations/Documents.php:226
+msgid "Open an entry with the builder"
+msgstr "Abrir un contenido con el constructor"
+
+#. translators: %s: title of a page.
+#: src/Operations/Documents.php:234
+#, php-format
+msgid "Open \"%s\" with the builder"
+msgstr "Abrir \"%s\" con el constructor"
+
+#: src/Operations/Documents.php:240
+msgid "Draw elements"
+msgstr "Dibujar elementos"
+
+#: src/Operations/Documents.php:257
+msgid "Keep a draft copy"
+msgstr "Guardar una copia del borrador"
+
+#: src/Operations/Documents.php:287
+msgid "Go back to an older version"
+msgstr "Volver a una versión anterior"
+
+#. translators: %s: title of a page.
+#: src/Operations/Documents.php:300
+#, php-format
+msgid "Go back to an older version of \"%s\""
+msgstr "Volver a una versión anterior de \"%s\""
+
+#: src/Operations/Documents.php:306
+msgid "Available elements"
+msgstr "Elementos disponibles"
+
+#: src/Operations/Documents.php:398
+msgid "That version does not exist."
+msgstr "Esa versión no existe."
+
+#: src/Operations/Extensions.php:29
+msgid "Only a person can turn this plugin off, from the WordPress dashboard."
+msgstr "Solo una persona puede apagar este plugin, desde la administración de WordPress."
+
+#: src/Operations/Extensions.php:36
+msgid "It is not installed."
+msgstr "No está instalado."
+
+#: src/Operations/Extensions.php:90
+msgid "WordPress could not do it. There may be no update, or the server may not let WordPress write files."
+msgstr "WordPress no pudo hacerlo. Puede que no haya actualización, o que el servidor no deje que WordPress escriba archivos."
+
+#: src/Operations/Library.php:30
+msgid "Ready-made designs"
+msgstr "Diseños listos"
+
+#: src/Operations/Library.php:41
+msgid "Read a design"
+msgstr "Leer un diseño"
+
+#: src/Operations/Library.php:54
+msgid "Save a design"
+msgstr "Guardar un diseño"
+
+#. translators: %s: name of a design.
+#: src/Operations/Library.php:75
+#, php-format
+msgid "Save the design \"%s\""
+msgstr "Guardar el diseño \"%s\""
+
+#: src/Operations/Library.php:81
+msgid "Delete a design"
+msgstr "Borrar un diseño"
+
+#: src/Operations/Library.php:111
+msgid "Yours"
+msgstr "Tuyos"
+
+#: src/Operations/Library.php:217
+msgid "That design does not exist."
+msgstr "Ese diseño no existe."
+
+#: src/Operations/Products.php:59
+msgid "Write a product"
+msgstr "Escribir un producto"
+
+#. translators: %s: name of a product.
+#: src/Operations/Products.php:88
+#, php-format
+msgid "Save the product \"%s\""
+msgstr "Guardar el producto \"%s\""
+
+#: src/Operations/Products.php:124
+msgid "That product does not exist."
+msgstr "Ese producto no existe."
+
+#: src/Operations/Runner.php:102
+msgid "Pages, design and content of the site."
+msgstr "Páginas, diseño y contenido del sitio."
+
+#: src/Operations/Runner.php:206
+msgid "Your WordPress user does not have permission for this."
+msgstr "Tu usuario de WordPress no tiene permiso para esto."
+
+#: src/Operations/Runner.php:270
+msgid "This ability belongs to another plugin and cannot be tried without doing it."
+msgstr "Esta acción es de otro plugin y no se puede ensayar sin hacerla."
+
+#: src/Operations/Site.php:57
+msgid "About the site"
+msgstr "Sobre el sitio"
+
+#: src/Operations/Site.php:81
+msgid "Change settings"
+msgstr "Cambiar ajustes"
+
+#. translators: %s: list of settings.
+#: src/Operations/Site.php:151
+#, php-format
+msgid "Change settings: %s"
+msgstr "Cambiar ajustes: %s"
+
+#: src/Operations/Site.php:157
+msgid "Users"
+msgstr "Usuarios"
+
+#: src/Operations/Site.php:196
+msgid "Add a user or change a role"
+msgstr "Agregar un usuario o cambiar un rol"
+
+#: src/Operations/Site.php:215
+#, php-format
+msgid "Create the user %1$s with the role \"%2$s\""
+msgstr "Crear el usuario %1$s con el rol \"%2$s\""
+
+#: src/Operations/Site.php:217
+#, php-format
+msgid "Give %1$s the role \"%2$s\""
+msgstr "Darle a %1$s el rol \"%2$s\""
+
+#: src/Operations/Site.php:223
+msgid "Plugins and themes"
+msgstr "Plugins y temas"
+
+#: src/Operations/Site.php:233
+msgid "Install, activate or update a plugin or theme"
+msgstr "Instalar, activar o actualizar un plugin o tema"
+
+#. translators: %s: name.
+#: src/Operations/Site.php:273
+#, php-format
+msgid "Install the plugin \"%s\""
+msgstr "Instalar el plugin \"%s\""
+
+#: src/Operations/Site.php:273
+#, php-format
+msgid "Install the theme \"%s\""
+msgstr "Instalar el tema \"%s\""
+
+#. translators: %s: name.
+#: src/Operations/Site.php:275
+#, php-format
+msgid "Activate the plugin \"%s\""
+msgstr "Activar el plugin \"%s\""
+
+#: src/Operations/Site.php:275
+#, php-format
+msgid "Activate the theme \"%s\""
+msgstr "Activar el tema \"%s\""
+
+#. translators: %s: name.
+#: src/Operations/Site.php:277
+#, php-format
+msgid "Update the plugin \"%s\""
+msgstr "Actualizar el plugin \"%s\""
+
+#: src/Operations/Site.php:277
+#, php-format
+msgid "Update the theme \"%s\""
+msgstr "Actualizar el tema \"%s\""
+
+#. translators: %s: name.
+#: src/Operations/Site.php:279
+#, php-format
+msgid "Deactivate the plugin \"%s\""
+msgstr "Desactivar el plugin \"%s\""
+
+#: src/Operations/Site.php:288
+#: src/Site/Forms.php:57
+#: src/Site/Forms.php:66
+#: src/Site/Forms.php:696
+msgid "Form submissions"
+msgstr "Envíos de formularios"
+
+#: src/Operations/Site.php:320
+msgid "Mark or delete submissions"
+msgstr "Marcar o borrar envíos"
+
+#: src/Operations/Site.php:342
+msgid "Results of A/B tests"
+msgstr "Resultados de las pruebas A/B"
+
+#: src/Operations/Site.php:362
+msgid "Connect an email service"
+msgstr "Conectar un servicio de email"
+
+#: src/Operations/Site.php:464
+msgid "That page does not exist."
+msgstr "Esa página no existe."
+
+#: src/Operations/Site.php:467
+msgid "That time zone does not exist. Use one such as America/Bogota."
+msgstr "Esa zona horaria no existe. Usa una como America/Bogota."
+
+#: src/Operations/Site.php:476
+msgid "Roles, code, AI and privacy settings can only be changed by a person, from the WordPress dashboard."
+msgstr "Los ajustes de roles, código, IA y privacidad solo los puede cambiar una persona, desde la administración de WordPress."
+
+#: src/Operations/Site.php:482
+msgid "Write the width with its unit, for example 1200px."
+msgstr "Escribe el ancho con su unidad, por ejemplo 1200px."
+
+#: src/Operations/Site.php:487
+msgid "The width of the phone must be smaller than the one of the tablet."
+msgstr "El ancho del teléfono tiene que ser menor que el de la tableta."
+
+#: src/Operations/Site.php:540
+msgid "Roles that manage the site are only given or taken away by a person, from the Users screen of WordPress."
+msgstr "Los roles que administran el sitio solo los da o los quita una persona, desde la pantalla Usuarios de WordPress."
+
+#: src/Operations/Site.php:543
+msgid "That user does not exist."
+msgstr "Ese usuario no existe."
+
+#: src/Operations/Site.php:546
+msgid "A new user needs a user name and an email."
+msgstr "Un usuario nuevo necesita un nombre de usuario y un email."
+
+#: src/Operations/Tools.php:45
+msgid "Pages of other builders"
+msgstr "Páginas de otros constructores"
+
+#: src/Operations/Tools.php:55
+msgid "Convert a page of another builder"
+msgstr "Convertir una página de otro constructor"
+
+#: src/Operations/Tools.php:71
+msgid "a file"
+msgstr "un archivo"
+
+#: src/Operations/Tools.php:78
+msgid "Export the site or some pages"
+msgstr "Exportar el sitio o algunas páginas"
+
+#: src/Operations/Tools.php:98
+msgid "See what a package has"
+msgstr "Ver lo que tiene un paquete"
+
+#: src/Operations/Tools.php:112
+msgid "Install a package"
+msgstr "Instalar un paquete"
+
+#. translators: %s: name of the package.
+#: src/Operations/Tools.php:133
+#, php-format
+msgid "Install the package \"%s\""
+msgstr "Instalar el paquete \"%s\""
+
+#: src/Operations/Tools.php:141
+msgid "Replace an address"
+msgstr "Reemplazar una dirección"
+
+#. translators: 1: address, 2: address.
+#: src/Operations/Tools.php:159
+#, php-format
+msgid "Replace %1$s with %2$s"
+msgstr "Reemplazar %1$s por %2$s"
+
+#: src/Operations/Tools.php:176
+msgid "Make the styles again"
+msgstr "Volver a crear los estilos"
+
+#: src/Operations/Tools.php:203
+msgid "Write two different addresses, both starting with https:// or http://."
+msgstr "Escribe dos direcciones distintas, las dos empezando con https:// o http://."
+
+#: src/Operations/Tools.php:296
+msgid "Database"
+msgstr "Base de datos"
+
+#: src/Operations/Tools.php:296
+msgid "Your hosting did not let the plugin create its tables. Forms, activity and connections will not work. Ask your hosting to allow the user of the database to create tables."
+msgstr "Tu hosting no dejó que el plugin creara sus tablas. Los formularios, la actividad y las conexiones no funcionarán. Pide a tu hosting que el usuario de la base de datos pueda crear tablas."
+
+#: src/Operations/Tools.php:297
+msgid "Memory"
+msgstr "Memoria"
+
+#: src/Operations/Tools.php:297
+msgid "Large pages can fail with less than 128 MB. Your hosting can raise it."
+msgstr "Las páginas grandes pueden fallar con menos de 128 MB. Tu hosting puede subirla."
+
+#: src/Operations/Tools.php:298
+msgid "Largest file you can upload"
+msgstr "Archivo más grande que puedes subir"
+
+#: src/Operations/Tools.php:298
+msgid "Large packages and videos will not fit. Your hosting can raise it."
+msgstr "Los paquetes y videos grandes no cabrán. Tu hosting puede subirlo."
+
+#: src/Operations/Tools.php:299
+msgid "Uploads folder"
+msgstr "Carpeta de archivos subidos"
+
+#: src/Operations/Tools.php:299
+msgid "Can be written"
+msgstr "Se puede escribir"
+
+#: src/Operations/Tools.php:299
+msgid "Cannot be written"
+msgstr "No se puede escribir"
+
+#: src/Operations/Tools.php:299
+msgid "Without it the styles go inside each page, which loads slower."
+msgstr "Sin ella los estilos van dentro de cada página, que carga más lento."
+
+#: src/Operations/Tools.php:300
+msgid "ZIP files"
+msgstr "Archivos ZIP"
+
+#: src/Operations/Tools.php:300
+msgid "Without the \"zip\" extension of PHP you cannot export or install packages."
+msgstr "Sin la extensión \"zip\" de PHP no puedes exportar ni instalar paquetes."
+
+#: src/Operations/Tools.php:301
+msgid "Friendly addresses"
+msgstr "Direcciones legibles"
+
+#: src/Operations/Tools.php:301
+msgid "Turn them on in Settings, Permalinks. The connection with an AI needs them."
+msgstr "Actívalas en Ajustes, Enlaces permanentes. La conexión con una IA las necesita."
+
+#: src/Operations/Tools.php:302
+msgid "Claude and ChatGPT only connect to sites with HTTPS."
+msgstr "Claude y ChatGPT solo se conectan a sitios con HTTPS."
+
+#. translators: %s: title.
+#: src/Operations/Undo.php:150
+#, php-format
+msgid "There were later changes on \"%s\". If you undo this, you will lose them too."
+msgstr "Hubo cambios posteriores en \"%s\". Si deshaces esto, también los perderás."
+
+#: src/Operations/Undo.php:163
+msgid "The entry no longer exists."
+msgstr "El contenido ya no existe."
+
+#: src/Operations/Undo.php:166
+msgid "There were later changes on this entry. If you undo this, you will lose them too."
+msgstr "Hubo cambios posteriores en este contenido. Si deshaces esto, también los perderás."
+
+#. translators: %s: title.
+#: src/Operations/Undo.php:200
+#, php-format
+msgid "\"%s\" was changed after installing the package. If you undo it, you will lose those changes too."
+msgstr "\"%s\" cambió después de instalar el paquete. Si lo deshaces, también perderás esos cambios."
+
+#: src/Site/Forms.php:133
+msgid "Leave this empty"
+msgstr "Deja esto vacío"
+
+#: src/Site/Forms.php:246
+msgid "Fill in the required fields."
+msgstr "Completa los campos obligatorios."
+
+#: src/Site/Forms.php:247
+msgid "Check the email address."
+msgstr "Revisa la dirección de email."
+
+#: src/Site/Forms.php:248
+msgid "Choose one of the options."
+msgstr "Elige una de las opciones."
+
+#: src/Site/Forms.php:249
+msgid "That file cannot be sent. Check its type and that it is under 10 MB."
+msgstr "Ese archivo no se puede enviar. Revisa su tipo y que pese menos de 10 MB."
+
+#: src/Site/Forms.php:250
+msgid "You sent this several times. Wait a few minutes and try again."
+msgstr "Lo enviaste varias veces. Espera unos minutos y prueba de nuevo."
+
+#: src/Site/Forms.php:251
+msgid "This form is no longer available. Reload the page."
+msgstr "Este formulario ya no está disponible. Recarga la página."
+
+#: src/Site/Forms.php:252
+msgid "It could not be sent. Try again in a moment."
+msgstr "No se pudo enviar. Prueba de nuevo en un momento."
+
+#: src/Site/Forms.php:538
+msgid "(file, in Submissions)"
+msgstr "(archivo, en Envíos)"
+
+#. translators: %s: name of the form.
+#: src/Site/Forms.php:543
+#, php-format
+msgid "New message: %s"
+msgstr "Mensaje nuevo: %s"
+
+#: src/Site/Forms.php:545
+msgid "The email could not be sent."
+msgstr "No se pudo enviar el email."
+
+#: src/Site/Forms.php:566
+msgid "The other service did not accept the data."
+msgstr "El otro servicio no aceptó los datos."
+
+#: src/Site/Listing.php:89
+msgid "Load more"
+msgstr "Cargar más"
+
+#: src/Site/Marketing.php:24
+msgid "API key"
+msgstr "Clave de API"
+
+#: src/Site/Marketing.php:96
+msgid "Address of your account"
+msgstr "Dirección de tu cuenta"
+
+#. translators: %s: name of the service.
+#: src/Site/Marketing.php:183
+#, php-format
+msgid "%s is not connected."
+msgstr "%s no está conectado."
+
+#. translators: 1: name of the service, 2: number of the error.
+#: src/Site/Marketing.php:205
+#, php-format
+msgid "%1$s did not accept the contact (%2$s)."
+msgstr "%1$s no aceptó el contacto (%2$s)."
+
+#: src/Site/Navigation.php:73
+msgid "Open the menu"
+msgstr "Abrir el menú"
+
+#: src/Site/Navigation.php:74
+msgid "Close the menu"
+msgstr "Cerrar el menú"
+
+#: src/Site/Navigation.php:78
+msgid "Main"
+msgstr "Principal"
+
+#. translators: %s: words that the visitor searched.
+#: src/Site/Navigation.php:114
+#, php-format
+msgid "Search: %s"
+msgstr "Búsqueda: %s"
+
+#: src/Site/Navigation.php:116
+msgid "Not found"
+msgstr "No encontrada"
+
+#: src/Site/Shop.php:145
+msgid "Here goes the cart"
+msgstr "Aquí va el carrito"
+
+#: src/Site/Shop.php:146
+msgid "Here goes the checkout"
+msgstr "Aquí va el pago"
+
+#: src/Site/Shop.php:147
+msgid "Here goes the customer account"
+msgstr "Aquí va la cuenta del cliente"
+
+#: src/Site/Templates.php:254
+msgid "Here goes the content of each entry."
+msgstr "Aquí va el contenido de cada entrada."
+
+#: src/Site/Types.php:26
+msgid "Saved designs"
+msgstr "Diseños guardados"
+
+#: src/Updater.php:93
+msgid "This copy cannot check updates."
+msgstr "Esta copia no puede buscar actualizaciones."
+
+#: src/Updater.php:107
+msgid "The update of WP Open Builder does not have a valid signature, so it was not installed. Your site stays as it was."
+msgstr "La actualización de WP Open Builder no tiene una firma válida, así que no se instaló. Tu sitio quedó como estaba."
+
+#: src/Updater.php:158
+msgid "The update changed while it was being installed. Look for updates again."
+msgstr "La actualización cambió mientras se instalaba. Busca actualizaciones otra vez."
+
+#: src/Updater.php:166
+msgid "The downloaded file of WP Open Builder was altered, so it was not installed. Your site stays as it was."
+msgstr "El archivo descargado de WP Open Builder estaba alterado, así que no se instaló. Tu sitio quedó como estaba."
+
 #. translators: 1: required WordPress version, 2: required PHP version, 3: current WordPress version, 4: current PHP version.
 #: wp-open-builder.php:42
 #, php-format
 msgid "WP Open Builder is paused. It needs WordPress %1$s and PHP %2$s or newer, and this site has WordPress %3$s and PHP %4$s. You can update WordPress from the dashboard and change the PHP version in your hosting panel. Your pages are still there."
-msgstr "WP Open Builder está en pausa. Necesita WordPress %1$s y PHP %2$s o superior, y este sitio tiene WordPress %3$s y PHP %4$s. Puedes actualizar WordPress desde el escritorio y cambiar la versión de PHP en el panel de tu hosting. Tus páginas siguen ahí."
+msgstr "WP Open Builder está en pausa. Necesita WordPress %1$s y PHP %2$s o más nuevos, y este sitio tiene WordPress %3$s y PHP %4$s. Puedes actualizar WordPress desde la administración y cambiar la versión de PHP en el panel de tu hosting. Tus páginas siguen ahí."
 
 #: wp-open-builder.php:50
 msgid "WP Open Builder is paused because this copy is source code, not an installable version. There is no installable version yet."
 msgstr "WP Open Builder está en pausa porque esta copia es código fuente, no una versión instalable. Todavía no hay una versión instalable."
+
+#: elements/accordion-item/block.json
+msgctxt "block title"
+msgid "Question"
+msgstr "Pregunta"
+
+#: elements/accordion-item/block.json
+msgctxt "block description"
+msgid "One question of an accordion."
+msgstr "Una pregunta de un acordeón."
+
+#: elements/accordion/block.json
+msgctxt "block title"
+msgid "Accordion"
+msgstr "Acordeón"
+
+#: elements/accordion/block.json
+msgctxt "block description"
+msgid "Questions that open to show their answer."
+msgstr "Preguntas que se abren para mostrar su respuesta."
+
+#: elements/breadcrumbs/block.json
+msgctxt "block title"
+msgid "Breadcrumbs"
+msgstr "Ruta de navegación"
+
+#: elements/breadcrumbs/block.json
+msgctxt "block description"
+msgid "Where the visitor is inside the site."
+msgstr "En qué parte del sitio está el visitante."
+
+#: elements/button/block.json
+msgctxt "block title"
+msgid "Button"
+msgstr "Botón"
+
+#: elements/button/block.json
+msgctxt "block description"
+msgid "A link that looks like a button, or a real button."
+msgstr "Un enlace con aspecto de botón, o un botón de verdad."
+
+#: elements/carousel/block.json
+msgctxt "block title"
+msgid "Carousel"
+msgstr "Carrusel"
+
+#: elements/carousel/block.json
+msgctxt "block description"
+msgid "Slides that move sideways. Each element inside is a slide."
+msgstr "Diapositivas que se mueven hacia los lados. Cada elemento de dentro es una diapositiva."
+
+#: elements/comments/block.json
+msgctxt "block title"
+msgid "Comments"
+msgstr "Comentarios"
+
+#: elements/comments/block.json
+msgctxt "block description"
+msgid "The comments of the entry and the form to write one."
+msgstr "Los comentarios de la entrada y el formulario para escribir uno."
+
+#: elements/component/block.json
+msgctxt "block title"
+msgid "Component"
+msgstr "Componente"
+
+#: elements/component/block.json
+msgctxt "block description"
+msgid "A design that you use in several places and change once."
+msgstr "Un diseño que usas en varios lugares y cambias una sola vez."
+
+#: elements/container/block.json
+msgctxt "block title"
+msgid "Container"
+msgstr "Contenedor"
+
+#: elements/container/block.json
+msgctxt "block description"
+msgid "A box that holds and orders other elements."
+msgstr "Una caja que contiene y ordena otros elementos."
+
+#: elements/countdown/block.json
+msgctxt "block title"
+msgid "Countdown"
+msgstr "Cuenta regresiva"
+
+#: elements/countdown/block.json
+msgctxt "block description"
+msgid "Time left until a date."
+msgstr "Tiempo que falta para una fecha."
+
+#: elements/counter/block.json
+msgctxt "block title"
+msgid "Counter"
+msgstr "Contador"
+
+#: elements/counter/block.json
+msgctxt "block description"
+msgid "A number that counts up when it appears."
+msgstr "Un número que sube contando cuando aparece."
+
+#: elements/divider/block.json
+msgctxt "block title"
+msgid "Divider"
+msgstr "Separador"
+
+#: elements/divider/block.json
+msgctxt "block description"
+msgid "A line that separates two parts."
+msgstr "Una línea que separa dos partes."
+
+#: elements/filter/block.json
+msgctxt "block title"
+msgid "Filter"
+msgstr "Filtro"
+
+#: elements/filter/block.json
+msgctxt "block description"
+msgid "Lets visitors choose what a listing shows."
+msgstr "Permite a los visitantes elegir qué muestra un listado."
+
+#: elements/form/block.json
+msgctxt "block title"
+msgid "Form"
+msgstr "Formulario"
+
+#: elements/form/block.json
+msgctxt "block description"
+msgid "A form that saves what people send and warns you."
+msgstr "Un formulario que guarda lo que envía la gente y te avisa."
+
+#: elements/gallery/block.json
+msgctxt "block title"
+msgid "Gallery"
+msgstr "Galería"
+
+#: elements/gallery/block.json
+msgctxt "block description"
+msgid "Several pictures in a grid."
+msgstr "Varias imágenes en cuadrícula."
+
+#: elements/heading/block.json
+msgctxt "block title"
+msgid "Heading"
+msgstr "Título"
+
+#: elements/heading/block.json
+msgctxt "block description"
+msgid "A title or subtitle."
+msgstr "Un título o subtítulo."
+
+#: elements/html/block.json
+msgctxt "block title"
+msgid "HTML"
+msgstr "HTML"
+
+#: elements/html/block.json
+msgctxt "block description"
+msgid "Your own HTML code."
+msgstr "Tu propio código HTML."
+
+#: elements/icon/block.json
+msgctxt "block title"
+msgid "Icon"
+msgstr "Ícono"
+
+#: elements/icon/block.json
+msgctxt "block description"
+msgid "A drawing from the icon library."
+msgstr "Un dibujo de la biblioteca de íconos."
+
+#: elements/image/block.json
+msgctxt "block title"
+msgid "Image"
+msgstr "Imagen"
+
+#: elements/image/block.json
+msgctxt "block description"
+msgid "A picture, with an optional caption and link."
+msgstr "Una imagen, con pie de foto y enlace opcionales."
+
+#: elements/list/block.json
+msgctxt "block title"
+msgid "List"
+msgstr "Lista"
+
+#: elements/list/block.json
+msgctxt "block description"
+msgid "Points with an icon or a number."
+msgstr "Puntos con un ícono o un número."
+
+#: elements/listing/block.json
+msgctxt "block title"
+msgid "Listing"
+msgstr "Listado"
+
+#: elements/listing/block.json
+msgctxt "block description"
+msgid "Repeats a design for each entry, product or result."
+msgstr "Repite un diseño para cada entrada, producto o resultado."
+
+#: elements/map/block.json
+msgctxt "block title"
+msgid "Map"
+msgstr "Mapa"
+
+#: elements/map/block.json
+msgctxt "block description"
+msgid "A map of an address."
+msgstr "El mapa de una dirección."
+
+#: elements/menu/block.json
+msgctxt "block title"
+msgid "Menu"
+msgstr "Menú"
+
+#: elements/menu/block.json
+msgctxt "block description"
+msgid "The menu of your site. On phones it opens from a button."
+msgstr "El menú de tu sitio. En teléfonos se abre con un botón."
+
+#: elements/post-content/block.json
+msgctxt "block title"
+msgid "Entry content"
+msgstr "Contenido de la entrada"
+
+#: elements/post-content/block.json
+msgctxt "block description"
+msgid "The content of the entry, inside a template."
+msgstr "El contenido de la entrada, dentro de una plantilla."
+
+#: elements/product/block.json
+msgctxt "block title"
+msgid "Product"
+msgstr "Producto"
+
+#: elements/product/block.json
+msgctxt "block description"
+msgid "A part of a WooCommerce product."
+msgstr "Una parte de un producto de WooCommerce."
+
+#: elements/progress/block.json
+msgctxt "block title"
+msgid "Progress bar"
+msgstr "Barra de progreso"
+
+#: elements/progress/block.json
+msgctxt "block description"
+msgid "A bar with a percentage."
+msgstr "Una barra con un porcentaje."
+
+#: elements/search/block.json
+msgctxt "block title"
+msgid "Search"
+msgstr "Buscar"
+
+#: elements/search/block.json
+msgctxt "block description"
+msgid "A box to search the site."
+msgstr "Un cuadro para buscar en el sitio."
+
+#: elements/shop/block.json
+msgctxt "block title"
+msgid "Shop"
+msgstr "Tienda"
+
+#: elements/shop/block.json
+msgctxt "block description"
+msgid "The pages of WooCommerce: cart, checkout and account."
+msgstr "Las páginas de WooCommerce: carrito, pago y cuenta."
+
+#: elements/shortcode/block.json
+msgctxt "block title"
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: elements/shortcode/block.json
+msgctxt "block description"
+msgid "Shows what another plugin offers with a [shortcode]."
+msgstr "Muestra lo que ofrece otro plugin con un [shortcode]."
+
+#: elements/tab/block.json
+msgctxt "block title"
+msgid "Tab"
+msgstr "Pestaña"
+
+#: elements/tab/block.json
+msgctxt "block description"
+msgid "One tab and its content."
+msgstr "Una pestaña y su contenido."
+
+#: elements/tabs/block.json
+msgctxt "block title"
+msgid "Tabs"
+msgstr "Pestañas"
+
+#: elements/tabs/block.json
+msgctxt "block description"
+msgid "Content in several tabs."
+msgstr "Contenido en varias pestañas."
+
+#: elements/text/block.json
+msgctxt "block title"
+msgid "Text"
+msgstr "Texto"
+
+#: elements/text/block.json
+msgctxt "block description"
+msgid "One or more paragraphs with format, lists and links."
+msgstr "Uno o más párrafos con formato, listas y enlaces."
+
+#: elements/video/block.json
+msgctxt "block title"
+msgid "Video"
+msgstr "Video"
+
+#: elements/video/block.json
+msgctxt "block description"
+msgid "A video from YouTube, Vimeo or your media library."
+msgstr "Un video de YouTube, Vimeo o tu biblioteca de medios."

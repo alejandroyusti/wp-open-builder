@@ -1,0 +1,1 @@
+:where(.wob-icon) { display: inline-flex; width: fit-content; height: fit-content; font-size: 2rem; line-height: 1; color: var(--wob-color-primary); }

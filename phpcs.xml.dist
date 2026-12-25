@@ -1,16 +1,57 @@
 <?xml version="1.0"?>
 <ruleset name="WP Open Builder">
 	<file>.</file>
-	<exclude-pattern>/(vendor|vendor-prefixed|node_modules|languages)/</exclude-pattern>
+	<exclude-pattern>/(vendor|vendor-prefixed|node_modules|languages|dist)/</exclude-pattern>
 	<arg name="extensions" value="php"/>
 	<arg value="sp"/>
 	<rule ref="WordPress-Extra">
 		<!-- Classes use one PSR-4 file each. -->
 		<exclude name="WordPress.Files.FileName"/>
+		<!-- Named arguments and long calls read better in one line than what this asks for. -->
+		<exclude name="PEAR.Functions.FunctionCallSignature.ContentAfterOpenParenthesis"/>
+		<exclude name="PEAR.Functions.FunctionCallSignature.MultipleArguments"/>
+		<exclude name="PEAR.Functions.FunctionCallSignature.CloseBracketLine"/>
+		<!-- Layout of comments and assignments that adds nothing. -->
+		<exclude name="Generic.Formatting.MultipleStatementAlignment"/>
+		<exclude name="WordPress.Arrays.MultipleStatementAlignment"/>
+		<exclude name="WordPress.Arrays.ArrayDeclarationSpacing"/>
+		<exclude name="Generic.CodeAnalysis.UnusedFunctionParameter"/>
+		<exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames"/>
+		<!-- "?:" is part of the language. -->
+		<exclude name="Universal.Operators.DisallowShortTernary"/>
+	</rule>
+	<rule ref="WordPress.Security.EscapeOutput">
+		<!-- These templates only print what Element already escaped. ElementsTest attacks every one of them. -->
+		<exclude-pattern>/elements/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<!-- They run inside a function, so their variables are not global. -->
+		<exclude-pattern>/(elements|templates)/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.GlobalVariablesOverride">
+		<exclude-pattern>/(elements|templates)/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<!-- The tests make their own files. -->
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<!-- WooCommerce. -->
+			<property name="custom_capabilities" type="array">
+				<element value="edit_products" />
+				<element value="edit_product" />
+				<element value="publish_products" />
+			</property>
+		</properties>
 	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array"><element value="wp-open-builder"/></property>
+			<property name="text_domain" type="array"><element value="wp-open-builder"/>
+				<element value="wob-example"/></property>
 		</properties>
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">

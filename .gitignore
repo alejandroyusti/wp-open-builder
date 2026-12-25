@@ -2,6 +2,7 @@
 /vendor/
 /vendor-prefixed/
 /test-results/
+/tests/browser/.session.json
 /.phpunit.result.cache
 .env*
 !.env.example
@@ -9,3 +10,5 @@
 *.pem
 *.zip
 .wp-env.override.json
+/dist/
+/release/

@@ -34,8 +34,12 @@ test( 'the plugin activates and deactivates from the dashboard', async ( { page 
 	await page.goto( '/wp-admin/plugins.php' );
 	await deactivate.click();
 	await expect( activate ).toBeVisible();
+	await activate.click();
+	await expect( deactivate ).toBeVisible();
 
 	const messages = ( await phpLog( page ) ).slice( logBefore ).split( '\n' );
 	expect( messages.filter( ( line ) => line.includes( 'wp-open-builder' ) ) ).toEqual( [] );
 	expect( pageErrors ).toEqual( [] );
+	// The other tests start signed in and with the plugin on.
+	await page.context().storageState( { path: 'tests/browser/.session.json' } );
 } );

@@ -1,0 +1,4 @@
+:where(.wob-video) { display: block; position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: var(--wob-radius); background: #14171f; color: #fff; }
+:where(.wob-video img, .wob-video iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+:where(.wob-video .wob-play) { position: absolute; inset: 0; margin: auto; width: 4.5rem; height: 4.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--wob-color-primary); color: var(--wob-color-on-primary); font-size: 1.75rem; transition: scale .2s; }
+:where(.wob-video:hover .wob-play) { scale: 1.08; }

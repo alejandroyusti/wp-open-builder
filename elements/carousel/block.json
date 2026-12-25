@@ -1,0 +1,159 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/carousel",
+	"title": "Carousel",
+	"description": "Slides that move sideways. Each element inside is a slide.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"arrows": {
+			"type": "boolean",
+			"default": true
+		},
+		"dots": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplay": {
+			"type": "integer",
+			"default": 0
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "gallery-horizontal",
+		"container": true,
+		"design": [
+			{
+				"property": "--wob-show",
+				"type": "number",
+				"label": "Slides at a time",
+				"min": 1,
+				"max": 8
+			}
+		],
+		"children": [
+			{
+				"type": "wob/container",
+				"attrs": {
+					"styles": {
+						"base": {
+							"default": {
+								"padding": "var(--wob-space-l)",
+								"background": "var(--wob-color-surface)",
+								"border-radius": "var(--wob-radius)"
+							}
+						}
+					}
+				},
+				"children": [
+					{
+						"type": "wob/heading",
+						"attrs": {
+							"text": "First slide",
+							"level": 3
+						}
+					},
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write here.</p>"
+						}
+					}
+				]
+			},
+			{
+				"type": "wob/container",
+				"attrs": {
+					"styles": {
+						"base": {
+							"default": {
+								"padding": "var(--wob-space-l)",
+								"background": "var(--wob-color-surface)",
+								"border-radius": "var(--wob-radius)"
+							}
+						}
+					}
+				},
+				"children": [
+					{
+						"type": "wob/heading",
+						"attrs": {
+							"text": "Second slide",
+							"level": 3
+						}
+					},
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write here.</p>"
+						}
+					}
+				]
+			},
+			{
+				"type": "wob/container",
+				"attrs": {
+					"styles": {
+						"base": {
+							"default": {
+								"padding": "var(--wob-space-l)",
+								"background": "var(--wob-color-surface)",
+								"border-radius": "var(--wob-radius)"
+							}
+						}
+					}
+				},
+				"children": [
+					{
+						"type": "wob/heading",
+						"attrs": {
+							"text": "Third slide",
+							"level": 3
+						}
+					},
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write here.</p>"
+						}
+					}
+				]
+			}
+		],
+		"parts": {
+			"slide": ".wob-track > *",
+			"arrow": ".wob-arrow",
+			"dot": ".wob-dot"
+		},
+		"controls": [
+			{
+				"name": "arrows",
+				"type": "toggle",
+				"label": "Show arrows"
+			},
+			{
+				"name": "dots",
+				"type": "toggle",
+				"label": "Show dots"
+			},
+			{
+				"name": "autoplay",
+				"type": "number",
+				"label": "Seconds between slides. 0 does not move alone",
+				"min": 0,
+				"max": 60
+			}
+		]
+	}
+}

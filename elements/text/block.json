@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/text",
+	"title": "Text",
+	"description": "One or more paragraphs with format, lists and links.",
+	"category": "text",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"text": { "type": "string", "default": "" }
+	},
+	"supports": { "inserter": false, "html": false },
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "text-align-start",
+		"controls": [
+			{ "name": "text", "type": "richtext", "block": true, "label": "Text" }
+		],
+		"parts": { "links": "a" },
+		"template": { "text": "<p>Write here. Select some words to give them format.</p>" }
+	}
+}

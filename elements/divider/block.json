@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/divider",
+	"title": "Divider",
+	"description": "A line that separates two parts.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "minus",
+		"design": [
+			{
+				"property": "border-top",
+				"type": "text",
+				"label": "Line"
+			}
+		],
+		"controls": []
+	}
+}

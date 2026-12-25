@@ -1,0 +1,121 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/product",
+	"title": "Product",
+	"description": "A part of a WooCommerce product.",
+	"category": "woocommerce",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"part": {
+			"type": "string",
+			"default": "price"
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "shop",
+		"icon": "package",
+		"requires": "WooCommerce",
+		"dynamic": true,
+		"variants": [
+			{
+				"title": "Name",
+				"icon": "letter-h",
+				"attrs": {
+					"part": "title"
+				}
+			},
+			{
+				"title": "Price",
+				"icon": "tag",
+				"attrs": {
+					"part": "price"
+				}
+			},
+			{
+				"title": "Add to cart",
+				"icon": "shopping-cart",
+				"attrs": {
+					"part": "add"
+				}
+			},
+			{
+				"title": "Pictures",
+				"icon": "images",
+				"attrs": {
+					"part": "gallery"
+				}
+			},
+			{
+				"title": "Rating",
+				"icon": "star",
+				"attrs": {
+					"part": "rating"
+				}
+			},
+			{
+				"title": "Short description",
+				"icon": "text-align-start",
+				"attrs": {
+					"part": "excerpt"
+				}
+			},
+			{
+				"title": "SKU and categories",
+				"icon": "hash",
+				"attrs": {
+					"part": "meta"
+				}
+			},
+			{
+				"title": "Availability",
+				"icon": "package-check",
+				"attrs": {
+					"part": "stock"
+				}
+			},
+			{
+				"title": "Description and reviews",
+				"icon": "app-window",
+				"attrs": {
+					"part": "tabs"
+				}
+			},
+			{
+				"title": "Related products",
+				"icon": "layout-grid",
+				"attrs": {
+					"part": "related"
+				}
+			}
+		],
+		"parts": {
+			"button": ".button",
+			"price": ".price, .amount"
+		},
+		"controls": [
+			{
+				"name": "part",
+				"type": "select",
+				"label": "What to show",
+				"options": {
+					"title": "Name",
+					"price": "Price",
+					"add": "Add to cart",
+					"gallery": "Pictures",
+					"rating": "Rating",
+					"excerpt": "Short description",
+					"meta": "SKU and categories",
+					"stock": "Availability",
+					"tabs": "Description and reviews",
+					"related": "Related products"
+				}
+			}
+		]
+	}
+}

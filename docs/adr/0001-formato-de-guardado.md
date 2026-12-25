@@ -19,6 +19,7 @@ El formato es lo más difícil de cambiar una vez que hay sitios creados. Debe r
 Opción A, con estas reglas:
 
 - Los datos del bloque son la única fuente. El HTML se genera a partir de ellos y nunca se lee de vuelta.
+- Lo que solo ven algunas personas no lleva HTML de respaldo, ni lo que tiene dentro. El respaldo lo puede leer cualquiera.
 - Cada elemento tiene un `id` estable. Contenido, estilos y comportamiento van separados.
 - Dispositivo y estado son niveles de la estructura, no sufijos del nombre.
 - Un número entero de versión por documento. Las migraciones convierten el documento completo una vez y lo guardan, con copia previa.

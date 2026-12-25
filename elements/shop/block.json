@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/shop",
+	"title": "Shop",
+	"description": "The pages of WooCommerce: cart, checkout and account.",
+	"category": "woocommerce",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"part": {
+			"type": "string",
+			"default": "cart"
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "shop",
+		"icon": "store",
+		"requires": "WooCommerce",
+		"dynamic": true,
+		"variants": [
+			{
+				"title": "Cart",
+				"icon": "shopping-cart",
+				"attrs": {
+					"part": "cart"
+				}
+			},
+			{
+				"title": "Checkout",
+				"icon": "credit-card",
+				"attrs": {
+					"part": "checkout"
+				}
+			},
+			{
+				"title": "Customer account",
+				"icon": "circle-user",
+				"attrs": {
+					"part": "account"
+				}
+			},
+			{
+				"title": "Shop messages",
+				"icon": "bell",
+				"attrs": {
+					"part": "notices"
+				}
+			},
+			{
+				"title": "Cart icon",
+				"icon": "shopping-basket",
+				"attrs": {
+					"part": "cart-link"
+				}
+			}
+		],
+		"parts": {
+			"button": ".button, .wc-block-components-button",
+			"count": ".wob-cart-count"
+		},
+		"controls": [
+			{
+				"name": "part",
+				"type": "select",
+				"label": "What to show",
+				"options": {
+					"cart": "Cart",
+					"checkout": "Checkout",
+					"account": "Customer account",
+					"notices": "Shop messages",
+					"cart-link": "Cart icon"
+				}
+			}
+		]
+	}
+}

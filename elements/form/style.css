@@ -1,0 +1,16 @@
+:where(.wob-form form) { display: flex; flex-wrap: wrap; gap: var(--wob-space-m) 1rem; align-items: start; }
+:where(.wob-form .wob-step) { display: contents; }
+.wob-form [hidden] { display: none !important; }
+:where(.wob-field) { display: flex; flex-direction: column; gap: .4em; flex: 1 1 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+:where(.wob-field.is-50) { flex-basis: calc(50% - 1rem); }
+:where(.wob-field.is-33) { flex-basis: calc(33.3% - 1rem); }
+:where(.wob-field > label, .wob-field > legend) { padding: 0; font-weight: 600; }
+:where(.wob-field input:not([type=checkbox], [type=radio]), .wob-field textarea, .wob-field select) { width: 100%; padding: .7em .9em; border: 1px solid var(--wob-color-border); border-radius: var(--wob-radius); background: var(--wob-color-background); color: var(--wob-color-text); font: inherit; }
+:where(.wob-field :is(input, textarea, select):focus-visible) { outline: 2px solid var(--wob-color-primary); outline-offset: 1px; }
+:where(.wob-field .wob-choice) { display: flex; gap: .6em; align-items: baseline; font-weight: 400; }
+:where(.wob-field small) { color: var(--wob-color-muted); }
+:where(.wob-form button) { padding: .75em 1.5em; border: 0; border-radius: var(--wob-radius); background: var(--wob-color-primary); color: var(--wob-color-on-primary); font: inherit; font-weight: 600; cursor: pointer; }
+:where(.wob-form button.is-back) { background: none; color: inherit; }
+:where(.wob-form-message) { flex-basis: 100%; padding: 1em; border-radius: var(--wob-radius); background: var(--wob-color-surface); }
+:where(.wob-form-message.is-error) { border-left: 4px solid #c62828; }
+.wob-form .wob-trap { position: absolute; left: -9999px; }

@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/heading",
+	"title": "Heading",
+	"description": "A title or subtitle.",
+	"category": "text",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"text": { "type": "string", "default": "" },
+		"level": { "type": "integer", "default": 2 },
+		"link": { "type": "object" }
+	},
+	"supports": { "inserter": false, "html": false },
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "letter-h",
+		"controls": [
+			{ "name": "text", "type": "richtext", "label": "Text" },
+			{
+				"name": "level",
+				"type": "select",
+				"label": "Importance",
+				"options": {
+					"1": "H1, main title of the page",
+					"2": "H2, title of a section",
+					"3": "H3",
+					"4": "H4",
+					"5": "H5",
+					"6": "H6",
+					"7": "Text that only looks like a title"
+				}
+			},
+			{ "name": "link", "type": "link", "label": "Link" }
+		],
+		"template": { "text": "Write your title here" }
+	}
+}

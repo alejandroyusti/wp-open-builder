@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/button",
+	"title": "Button",
+	"description": "A link that looks like a button, or a real button.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"text": { "type": "string", "default": "" },
+		"link": { "type": "object" },
+		"icon": { "type": "string", "default": "" },
+		"iconAfter": { "type": "boolean", "default": false },
+		"plain": { "type": "boolean", "default": false }
+	},
+	"supports": { "inserter": false, "html": false },
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "square-mouse-pointer",
+		"controls": [
+			{ "name": "text", "type": "richtext", "label": "Text" },
+			{ "name": "link", "type": "link", "label": "Link" },
+			{ "name": "icon", "type": "icon", "label": "Icon" },
+			{ "name": "iconAfter", "type": "toggle", "label": "Icon after the text" },
+			{ "name": "plain", "type": "toggle", "label": "Plain link, without the look of a button" }
+		],
+		"parts": { "icon": ".wob-svg" },
+		"template": { "text": "Button" }
+	}
+}

@@ -4,3 +4,29 @@ parameters:
 	level: 8
 	paths:
 		- wp-open-builder.php
+		- src
+	scanDirectories:
+		- vendor-prefixed
+	excludePaths:
+		analyse:
+			- vendor-prefixed
+	ignoreErrors:
+		# The trees of elements have free depth. Their shape is checked when they are cleaned.
+		- identifier: missingType.iterableValue
+		# WordPress accepts any id, and answers that it does not exist.
+		- message: '#expects int<1, max>, int given#'
+		- message: '#expects lowercase-string&non-falsy-string, non-falsy-string given#'
+		# WooCommerce is optional and is not installed with the development tools.
+		-
+			message: '#(WC_|wc_|woocommerce|WC\b)#'
+			paths:
+				- src/Site/Shop.php
+				- src/Operations/Products.php
+				- src/Operations/Undo.php
+			reportUnmatched: false
+		# The connector of WordPress is another plugin. Only this class touches it.
+		-
+			message: '#WP\\MCP|WP_CLI::get_runner#'
+			path: src/Ai/Server.php
+	bootstrapFiles:
+		- tests/wp-cli.stub

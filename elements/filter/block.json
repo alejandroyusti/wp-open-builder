@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/filter",
+	"title": "Filter",
+	"description": "Lets visitors choose what a listing shows.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"listing": {
+			"type": "string",
+			"default": ""
+		},
+		"taxonomy": {
+			"type": "string",
+			"default": "category"
+		},
+		"as": {
+			"type": "string",
+			"default": "links"
+		},
+		"all": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "site",
+		"icon": "list-filter",
+		"dynamic": true,
+		"parts": {
+			"option": "a, label",
+			"current": "[aria-current]"
+		},
+		"template": {
+			"all": "All"
+		},
+		"controls": [
+			{
+				"name": "listing",
+				"type": "element",
+				"label": "Listing to filter",
+				"only": "wob/listing"
+			},
+			{
+				"name": "taxonomy",
+				"type": "taxonomy",
+				"label": "Choose by"
+			},
+			{
+				"name": "as",
+				"type": "select",
+				"label": "Look",
+				"options": {
+					"links": "Buttons",
+					"select": "List",
+					"checkboxes": "Boxes, several at a time"
+				}
+			},
+			{
+				"name": "all",
+				"type": "text",
+				"label": "Text to show everything"
+			},
+			{
+				"name": "label",
+				"type": "text",
+				"label": "Label"
+			}
+		]
+	}
+}

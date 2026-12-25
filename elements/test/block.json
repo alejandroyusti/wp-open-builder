@@ -1,0 +1,96 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/test",
+	"title": "A/B test",
+	"description": "Shows each version to a part of the visitors and counts which works better.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"name": {
+			"type": "string",
+			"default": ""
+		},
+		"goal": {
+			"type": "string",
+			"default": "click"
+		},
+		"page": {
+			"type": "string",
+			"default": ""
+		},
+		"running": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "split",
+		"container": true,
+		"dynamic": true,
+		"ai": "Each element inside is one version. The first one is the original.",
+		"children": [
+			{
+				"type": "wob/container",
+				"attrs": {
+					"label": "Version A"
+				},
+				"children": [
+					{
+						"type": "wob/button",
+						"attrs": {
+							"text": "Buy now"
+						}
+					}
+				]
+			},
+			{
+				"type": "wob/container",
+				"attrs": {
+					"label": "Version B"
+				},
+				"children": [
+					{
+						"type": "wob/button",
+						"attrs": {
+							"text": "Try it free"
+						}
+					}
+				]
+			}
+		],
+		"controls": [
+			{
+				"name": "name",
+				"type": "text",
+				"label": "Name of the test"
+			},
+			{
+				"name": "goal",
+				"type": "select",
+				"label": "What counts as success",
+				"options": {
+					"click": "A click on a link or button inside",
+					"form": "Sending a form on the page",
+					"page": "Reaching another page"
+				}
+			},
+			{
+				"name": "page",
+				"type": "url",
+				"label": "Page to reach"
+			},
+			{
+				"name": "running",
+				"type": "toggle",
+				"label": "The test is running"
+			}
+		]
+	}
+}

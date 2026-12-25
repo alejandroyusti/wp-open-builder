@@ -1,0 +1,68 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/gallery",
+	"title": "Gallery",
+	"description": "Several pictures in a grid.",
+	"category": "media",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"images": {
+			"type": "array"
+		},
+		"ratio": {
+			"type": "string",
+			"default": "1/1"
+		},
+		"lightbox": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "media",
+		"icon": "images",
+		"design": [
+			{
+				"property": "--wob-columns",
+				"type": "number",
+				"label": "Columns",
+				"min": 1,
+				"max": 12
+			}
+		],
+		"parts": {
+			"image": "img"
+		},
+		"controls": [
+			{
+				"name": "images",
+				"type": "gallery",
+				"label": "Images"
+			},
+			{
+				"name": "ratio",
+				"type": "select",
+				"label": "Shape",
+				"options": {
+					"auto": "Original",
+					"1/1": "Square",
+					"4/3": "4:3",
+					"3/2": "3:2",
+					"16/9": "16:9",
+					"3/4": "Portrait"
+				}
+			},
+			{
+				"name": "lightbox",
+				"type": "toggle",
+				"label": "Open large when clicked"
+			}
+		]
+	}
+}

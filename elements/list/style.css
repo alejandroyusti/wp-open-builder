@@ -1,0 +1,7 @@
+:where(.wob-list) { display: flex; flex-direction: column; gap: .6em; margin: 0; padding: 0; list-style: none; }
+:where(ol.wob-list, ul.wob-list.is-plain) { padding-left: 1.4em; }
+:where(ol.wob-list) { list-style: decimal; }
+:where(ul.wob-list.is-plain) { list-style: disc; }
+:where(ol.wob-list > li, ul.wob-list.is-plain > li) { display: list-item; }
+:where(.wob-list > li) { display: flex; gap: .6em; align-items: start; }
+:where(.wob-list .wob-svg) { margin-top: .25em; color: var(--wob-color-primary); }

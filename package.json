@@ -8,18 +8,30 @@
 	},
 	"scripts": {
 		"env": "wp-env",
+		"build": "node scripts/build.mjs",
 		"composer": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder composer",
 		"typecheck": "tsc",
+		"test:shop": "wp-env run cli php -d memory_limit=512M /usr/local/bin/wp eval-file wp-content/plugins/wp-open-builder/tests/shop.php && playwright test --project=plugin shop.spec",
+		"test:js": "node --test tests/js/*.test.ts",
 		"test:php": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder vendor/bin/phpunit",
 		"test:browser": "playwright test",
 		"test:old": "wp-env run cli wp eval-file wp-content/plugins/wp-open-builder/tests/old-versions.php",
 		"check:privacy": "node scripts/check-privacy.mjs",
+		"release": "node scripts/release.mjs version",
+		"release:keys": "node scripts/release.mjs keys",
 		"i18n": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder sh scripts/i18n.sh"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.66.1",
 		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
 		"@wordpress/env": "^12.4.1",
+		"esbuild": "^0.28.2",
+		"lucide-static": "^1.96.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"simple-icons": "^16.41.0",
 		"typescript": "^7.1.2"
 	}
 }

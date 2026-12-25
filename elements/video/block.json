@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/video",
+	"title": "Video",
+	"description": "A video from YouTube, Vimeo or your media library.",
+	"category": "media",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"poster": {
+			"type": "object"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"controls": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": false
+		},
+		"loop": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "media",
+		"icon": "play",
+		"ai": "YouTube and Vimeo only connect after the visitor presses play.",
+		"controls": [
+			{
+				"name": "url",
+				"type": "url",
+				"label": "Address of the video",
+				"media": "video"
+			},
+			{
+				"name": "poster",
+				"type": "image",
+				"label": "Cover"
+			},
+			{
+				"name": "title",
+				"type": "text",
+				"label": "Title"
+			},
+			{
+				"name": "controls",
+				"type": "toggle",
+				"label": "Show controls"
+			},
+			{
+				"name": "autoplay",
+				"type": "toggle",
+				"label": "Play alone, without sound"
+			},
+			{
+				"name": "loop",
+				"type": "toggle",
+				"label": "Repeat"
+			}
+		]
+	}
+}

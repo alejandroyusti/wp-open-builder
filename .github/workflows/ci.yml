@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'phases-*']
   pull_request:
 
 permissions:
@@ -11,6 +11,9 @@ permissions:
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
 
 jobs:
   code:
@@ -27,7 +30,15 @@ jobs:
           cache: npm
       - run: node scripts/check-privacy.mjs
       - run: npm ci
+      - run: npm run build
       - run: npm run typecheck
+      - run: npm run test:js
+      # Every job asks for the same files at once, and GitHub refuses some of them.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
       - run: composer install --no-interaction --no-progress
       - run: composer lint
       - run: composer analyse
@@ -52,10 +63,41 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run build
+      # Every job asks for the same files at once, and GitHub refuses some of them.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
       - run: composer install --no-interaction --no-progress
       - run: npm run env start
       - run: npm run test:php
       - run: npm run test:browser
+
+  shop:
+    name: Buys something in WooCommerce
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Every job asks for the same files at once, and GitHub refuses some of them.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+      - run: composer install --no-interaction --no-progress
+      - run: npm run env start
+      - run: npm run env run cli -- wp plugin install woocommerce --activate
+      - run: npm run test:shop
 
   unsupported:
     name: Refuses WordPress ${{ matrix.wp }}, PHP ${{ matrix.php }}
@@ -79,6 +121,13 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run build
+      # Every job asks for the same files at once, and GitHub refuses some of them.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
       - run: composer install --no-interaction --no-progress
       - run: npm run env start
       - run: npm run test:old

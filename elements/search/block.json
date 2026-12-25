@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/search",
+	"title": "Search",
+	"description": "A box to search the site.",
+	"category": "widgets",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"placeholder": {
+			"type": "string",
+			"default": ""
+		},
+		"button": {
+			"type": "string",
+			"default": ""
+		},
+		"type": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "site",
+		"icon": "search",
+		"parts": {
+			"input": "input",
+			"button": "button"
+		},
+		"dynamic": true,
+		"controls": [
+			{
+				"name": "placeholder",
+				"type": "text",
+				"label": "Example inside the box"
+			},
+			{
+				"name": "button",
+				"type": "text",
+				"label": "Text of the button. Empty shows an icon"
+			},
+			{
+				"name": "type",
+				"type": "post_type",
+				"label": "Search only in"
+			}
+		]
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/map",
+	"title": "Map",
+	"description": "A map of an address.",
+	"category": "embed",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"address": {
+			"type": "string",
+			"default": ""
+		},
+		"zoom": {
+			"type": "integer",
+			"default": 14
+		},
+		"ask": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "media",
+		"icon": "map-pin",
+		"controls": [
+			{
+				"name": "address",
+				"type": "text",
+				"label": "Address"
+			},
+			{
+				"name": "zoom",
+				"type": "number",
+				"label": "Closeness",
+				"min": 1,
+				"max": 20
+			},
+			{
+				"name": "ask",
+				"type": "toggle",
+				"label": "Ask before connecting to Google"
+			}
+		]
+	}
+}

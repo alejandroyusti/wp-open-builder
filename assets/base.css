@@ -1,0 +1,20 @@
+/* Minimum that every document needs. No weight, so the theme and the user always win. */
+:where(.wob) { font-family: var(--wob-font-body); color: var(--wob-color-text); font-size: var(--wob-text-m); line-height: 1.6; }
+:where(.wob, .wob *) { box-sizing: border-box; }
+:where(.wob img, .wob video, .wob iframe) { max-width: 100%; }
+:where(.wob img, .wob video) { height: auto; }
+:where(.wob .wob-svg) { display: block; flex: none; }
+/* The theme must not narrow the sections of a page. */
+.wob { max-width: none; margin-block: 0; }
+.wob > * { margin-block: 0; }
+.wob-popup { width: min(94vw, 40rem); max-width: none; max-height: 92dvh; padding: 0; border: 0; border-radius: var(--wob-radius); background: var(--wob-color-background); color: var(--wob-color-text); overflow: auto; }
+.wob-popup::backdrop { background: rgb(0 0 0 / .55); }
+.wob-popup.is-left, .wob-popup.is-right { width: min(94vw, 26rem); height: 100dvh; max-height: none; margin: 0 auto 0 0; border-radius: 0; }
+.wob-popup.is-right { margin: 0 0 0 auto; }
+.wob-popup.is-top, .wob-popup.is-bottom { width: 100%; margin: 0 0 auto; border-radius: 0; }
+.wob-popup.is-bottom { margin: auto 0 0; }
+.wob-popup:not(:modal) { position: fixed; z-index: 9990; }
+.wob-popup:not(:modal).is-bottom { inset: auto 0 0; }
+.wob-popup-close { position: sticky; top: .5rem; z-index: 2; height: 0; margin: 0; text-align: right; }
+.wob-popup-close button { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0 .5rem; padding: 0; border: 0; border-radius: 50%; background: var(--wob-color-surface); color: inherit; font-size: 1.25rem; cursor: pointer; }
+.wob-hide-title .entry-title, .wob-hide-title .wp-block-post-title, .wob-hide-title .page-title { display: none; }

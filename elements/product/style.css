@@ -1,0 +1,3 @@
+:where(.wob-product .price) { margin: 0; font-size: var(--wob-text-l); font-weight: 600; }
+:where(.wob-product del) { opacity: .55; font-weight: 400; }
+:where(.wob-product .button) { display: inline-flex; padding: .75em 1.5em; border: 0; border-radius: var(--wob-radius); background: var(--wob-color-primary); color: var(--wob-color-on-primary); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }

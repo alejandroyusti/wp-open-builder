@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/accordion-item",
+	"title": "Question",
+	"description": "One question of an accordion.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"open": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "chevron-down",
+		"container": true,
+		"parent": [
+			"wob/accordion"
+		],
+		"parts": {
+			"title": "summary",
+			"content": ".wob-answer"
+		},
+		"template": {
+			"title": "New question"
+		},
+		"children": [
+			{
+				"type": "wob/text",
+				"attrs": {
+					"text": "<p>Write the answer here.</p>"
+				}
+			}
+		],
+		"controls": [
+			{
+				"name": "title",
+				"type": "richtext",
+				"label": "Question"
+			},
+			{
+				"name": "open",
+				"type": "toggle",
+				"label": "Open from the start"
+			}
+		]
+	}
+}

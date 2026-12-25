@@ -32,7 +32,7 @@ const MIN_PHP = '8.2';
  * WordPress already refuses to activate the plugin on old versions. This covers
  * a site that changes version, or moves to another server, with it active.
  *
- * @param bool $built Whether the bundled libraries are present.
+ * @param  bool $built Whether the bundled libraries are present.
  * @return string
  */
 function startup_problem( $built ) {
@@ -52,6 +52,15 @@ function startup_problem( $built ) {
 	return '';
 }
 
+/**
+ * Whether the generated files are present: libraries and editor.
+ *
+ * @return bool
+ */
+function is_built() {
+	return is_readable( __DIR__ . '/vendor-prefixed/autoload.php' ) && is_readable( __DIR__ . '/dist/editor.js' );
+}
+
 // One Spanish translation serves every Spanish-speaking country.
 add_action(
 	'init',
@@ -65,7 +74,7 @@ add_action(
 add_action(
 	'admin_notices',
 	function () {
-		$problem = startup_problem( is_readable( __DIR__ . '/vendor-prefixed/autoload.php' ) );
+		$problem = startup_problem( is_built() );
 		if ( $problem && current_user_can( 'activate_plugins' ) ) {
 			echo '<div class="notice notice-error"><p>' . esc_html( $problem ) . '</p></div>';
 		}
@@ -75,9 +84,24 @@ add_action(
 if (
 	! is_wp_version_compatible( MIN_WP )
 	|| ! is_php_version_compatible( MIN_PHP )
-	|| ! is_readable( __DIR__ . '/vendor-prefixed/autoload.php' )
+	|| ! is_built()
 ) {
 	return;
 }
 
+const FILE = __FILE__;
+
 require_once __DIR__ . '/vendor-prefixed/autoload.php';
+
+spl_autoload_register(
+	function ( $class_name ) {
+		if ( 0 === strpos( $class_name, __NAMESPACE__ . '\\' ) ) {
+			$file = __DIR__ . '/src/' . str_replace( '\\', '/', substr( $class_name, strlen( __NAMESPACE__ ) + 1 ) ) . '.php';
+			if ( is_readable( $file ) ) {
+				require $file;
+			}
+		}
+	}
+);
+
+Plugin::boot();

@@ -1,0 +1,122 @@
+/* The screens of the dashboard. WordPress gives the look of buttons, tables and tabs; this only adds what it lacks. */
+#wob-admin {
+	max-width: 1200px;
+	--wob-line: #dcdcde;
+	--wob-soft: #50575e;
+	--wob-accent: var(--wp-admin-theme-color, #2271b1);
+
+	h1 { margin-bottom: 1rem; }
+	h2 { margin: 1.75em 0 0.75em; font-size: 1.25em; }
+	.wob-box > h2:first-child { margin-top: 0; }
+	svg { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
+	.notice { margin: 1rem 0; }
+	small { color: var(--wob-soft); }
+	pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 20rem; overflow: auto; }
+	details summary { cursor: pointer; padding: 0.35rem 0; }
+	.nav-tab-wrapper { margin-bottom: 1.25rem; }
+	input[type="color"] { width: 2.5rem; height: 2rem; padding: 2px; flex: none; }
+}
+
+.wob-notice.notice { display: flex; align-items: center; gap: 0.75rem; }
+.wob-notice p { flex: 1; }
+.wob-messages { position: sticky; top: 40px; z-index: 20; }
+
+.wob-box { margin: 1.25rem 0; padding: 1.25rem 1.5rem; background: #fff; border: 1px solid var(--wob-line); border-radius: 8px; }
+.wob-box.is-narrow { max-width: 640px; }
+.wob-lead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: 14px; }
+.wob-empty { padding: 2rem; text-align: center; color: var(--wob-soft); background: #fff; border: 1px dashed var(--wob-line); border-radius: 8px; }
+.wob-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.wob-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 1.25rem; align-items: start; }
+.wob-columns .wob-box { margin: 0; }
+.wob-columns .regular-text { width: 100%; }
+.wob-good { color: #00691c; }
+.wob-good svg { margin-inline-end: 0.3rem; }
+.wob-bad { color: #b32d2e; }
+
+/* Home */
+.wob-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.wob-step { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem; background: #fff; border: 1px solid var(--wob-line); border-radius: 8px; color: inherit; text-decoration: none; }
+.wob-step:is(:hover, :focus-visible) { border-color: var(--wob-accent); color: inherit; }
+.wob-step svg { color: var(--wob-accent); font-size: 1.25rem; }
+.wob-step span { color: var(--wob-soft); }
+
+/* Designs */
+.wob-pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.wob-pictures li { margin: 0; }
+.wob-picture-button { display: block; width: 100%; padding: 0; overflow: hidden; text-align: start; background: #fff; border: 1px solid var(--wob-line); border-radius: 8px; cursor: pointer; font: inherit; color: inherit; }
+.wob-picture-button:is(:hover, :focus-visible) { border-color: var(--wob-accent); box-shadow: 0 0 0 1px var(--wob-accent); outline: 0; }
+.wob-picture-button[aria-busy="true"] { opacity: 0.5; cursor: progress; }
+.wob-picture-button :is(img, .wob-no-picture) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; background: #f6f7f7; border-bottom: 1px solid var(--wob-line); }
+.wob-picture-button.is-part img { object-fit: contain; object-position: center; }
+.wob-picture-button .wob-no-picture { display: grid; place-items: center; font-size: 2rem; color: #a7aaad; }
+.wob-picture-button > span:last-child { display: block; padding: 0.65rem 0.85rem; font-weight: 600; }
+.wob-pictures .wob-actions { justify-content: flex-start; padding: 0.35rem 0.25rem; }
+
+/* Tables */
+.wob-table { overflow-x: auto; }
+.wob-table :is(td, th) { vertical-align: top; }
+.wob-actions { white-space: nowrap; text-align: end; }
+#wob-admin .wob-actions > * + * { margin-inline-start: 0.85rem; }
+.wob-new td { background: #f0f6fc; }
+.wob-badge { display: inline-block; padding: 0 0.5em; border-radius: 1em; background: var(--wob-accent); color: #fff; font-size: 11px; line-height: 1.7; }
+.wob-sent { margin: 0; }
+.wob-sent div { display: flex; gap: 0.5rem; }
+.wob-sent dt { flex: 0 0 9rem; color: var(--wob-soft); }
+.wob-sent dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+
+/* Global design */
+.wob-values { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 1.5rem; align-items: start; }
+.wob-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 0.85rem 1.25rem; margin: 0 0 1rem; }
+.wob-tokens li { margin: 0; }
+.wob-tokens label { font-weight: 600; }
+.wob-tokens .wob-line { flex-wrap: nowrap; margin-top: 0.25rem; }
+.wob-tokens input[type="text"] { width: 100%; min-width: 0; }
+.wob-sample { position: sticky; top: 60px; margin-top: 1.25rem; padding: 1.5rem; border: 1px solid var(--wob-line); border-radius: 8px; overflow: hidden; }
+.wob-save { position: sticky; bottom: 0; display: flex; gap: 0.5rem; padding: 0.85rem 1rem; background: #fff; border: 1px solid var(--wob-line); border-radius: 8px 8px 0 0; box-shadow: 0 -4px 16px rgb(0 0 0 / 0.08); }
+.wob-fonts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-height: 50vh; overflow: auto; }
+.wob-fonts .button { width: 100%; height: 3rem; text-align: start; overflow: hidden; }
+.wob-fonts img { max-height: 1.5rem; max-width: 100%; vertical-align: middle; }
+
+/* AI */
+.wob-points { display: grid; gap: 0.75rem; margin: 1.25rem 0; }
+.wob-points li { display: flex; gap: 0.65rem; margin: 0; }
+.wob-points svg { color: var(--wob-accent); }
+.wob-copy { display: flex; gap: 0.5rem; max-width: 640px; margin: 0.5rem 0; }
+.wob-copy input { flex: 1; min-width: 0; }
+.wob-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.wob-tags li { margin: 0; padding: 0.35rem 0.75rem; background: #fff; border: 1px solid var(--wob-line); border-radius: 2em; }
+.wob-approval { border-inline-start: 4px solid #dba617; }
+.wob-asked { margin: 0.5rem 0; }
+.wob-asked div { padding: 0.5rem 0; border-top: 1px solid var(--wob-line); }
+.wob-asked dd { margin: 0.25rem 0 0; }
+
+/* Code */
+.wob-code { font: 13px/1.6 Consolas, Monaco, monospace; tab-size: 4; white-space: pre; overflow: auto; }
+.wob-files { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.wob-files ul { max-height: 70vh; margin: 0; padding: 0.75rem; overflow: auto; background: #fff; border: 1px solid var(--wob-line); border-radius: 8px; }
+.wob-files [aria-current="true"] { font-weight: 700; }
+
+/* Dialogs */
+#wob-admin .wob-dialog { width: min(720px, calc(100vw - 2rem)); max-height: 85vh; padding: 0; overflow: auto; border: 0; border-radius: 10px; box-shadow: 0 24px 80px rgb(0 0 0 / 0.35); }
+#wob-admin .wob-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+#wob-admin .wob-dialog-box { padding: 0 1.25rem 1.25rem; }
+#wob-admin .wob-dialog header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -1.25rem; padding: 0.75rem 1.25rem; background: #fff; border-bottom: 1px solid var(--wob-line); }
+#wob-admin .wob-dialog h2 { margin: 0; }
+#wob-admin .wob-ib { padding: 0.35rem; background: none; border: 0; border-radius: 4px; cursor: pointer; }
+
+@media (max-width: 960px) {
+	.wob-values, .wob-files { grid-template-columns: minmax(0, 1fr); }
+	.wob-sample { position: static; }
+}
+@media (max-width: 782px) {
+	/* On a phone each row is a block, and its data goes one under the other. */
+	.wob-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+	.wob-table :is(table, tbody, tr, td) { display: block; }
+	.wob-table tr { padding: 0.6rem 0; }
+	.wob-table td { padding: 0.15rem 0.85rem; }
+	.wob-table .wob-actions { text-align: start; }
+}
+@media (max-width: 600px) {
+	.wob-sent div { display: block; }
+	.wob-actions { white-space: normal; }
+}

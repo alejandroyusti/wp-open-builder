@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/comments",
+	"title": "Comments",
+	"description": "The comments of the entry and the form to write one.",
+	"category": "theme",
+	"textdomain": "wp-open-builder",
+	"attributes": {},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "site",
+		"icon": "message-square",
+		"dynamic": true,
+		"parts": {
+			"button": "[type=submit]",
+			"comment": ".comment-body"
+		},
+		"controls": []
+	}
+}

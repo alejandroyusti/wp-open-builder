@@ -1,0 +1,1 @@
+:where(.wob-counter) { font-family: var(--wob-font-heading); font-size: var(--wob-text-2xl); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }

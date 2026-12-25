@@ -1,0 +1,30 @@
+[
+	{
+		"name": "own styles by device and state",
+		"nodes": [
+			{ "type": "wob/heading", "id": "h1", "attrs": { "text": "A", "styles": { "base": { "default": { "color": "red", "font-size": "40px" }, "hover": { "color": "var(--wob-color-primary)" } }, "mobile": { "default": { "font-size": "28px" } } } }, "children": [] }
+		],
+		"css": ".wob .wob-h1{color:red;font-size:40px}.wob .wob-h1:hover{color:var(--wob-color-primary)}@media (max-width:767px){.wob .wob-h1{font-size:28px}}"
+	},
+	{
+		"name": "parts, hidden devices and custom CSS",
+		"nodes": [
+			{ "type": "wob/button", "id": "b1", "attrs": { "text": "B", "parts": { "icon": { "base": { "default": { "color": "blue" } } } }, "hide": [ "tablet" ], "css": "selector:hover{opacity:.5}" }, "children": [] }
+		],
+		"css": ".wob .wob-b1 .wob-svg{color:blue}@media (min-width:768px) and (max-width:1024px){.wob .wob-b1{display:none!important}}.wob .wob-b1:hover{opacity:.5}"
+	},
+	{
+		"name": "values that try to leave their rule are ignored",
+		"nodes": [
+			{ "type": "wob/heading", "id": "h2", "attrs": { "styles": { "base": { "default": { "color": "red}body{display:none", "margin": "0" } } } }, "children": [] }
+		],
+		"css": ".wob .wob-h2{margin:0}"
+	},
+	{
+		"name": "entrance",
+		"nodes": [
+			{ "type": "wob/heading", "id": "h3", "attrs": { "animation": { "name": "fade", "delay": 10 } }, "children": [] }
+		],
+		"css": "@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){@keyframes wobwob-h3-in{from{opacity:0}}.wob .wob-h3{animation:wobwob-h3-in linear both;animation-timeline:view();animation-range:entry 10% cover 40%}}}"
+	}
+]

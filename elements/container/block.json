@@ -1,0 +1,208 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/container",
+	"title": "Container",
+	"description": "A box that holds and orders other elements.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"tag": {
+			"type": "string",
+			"default": "div"
+		},
+		"link": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "layout",
+		"icon": "square-dashed",
+		"container": true,
+		"controls": [
+			{
+				"name": "tag",
+				"type": "select",
+				"label": "HTML tag",
+				"options": {
+					"div": "Box (div)",
+					"section": "Section (section)",
+					"article": "Article (article)",
+					"header": "Header (header)",
+					"footer": "Footer (footer)",
+					"main": "Main content (main)",
+					"aside": "Side content (aside)",
+					"nav": "Navigation (nav)",
+					"ul": "List (ul)",
+					"ol": "Numbered list (ol)",
+					"li": "List item (li)",
+					"figure": "Figure (figure)",
+					"blockquote": "Quote (blockquote)"
+				}
+			},
+			{
+				"name": "link",
+				"type": "link",
+				"label": "Link of the whole box"
+			}
+		],
+		"ai": "Any box: section, row, column, card or grid. Its layout is set with CSS (display flex or grid).",
+		"variants": [
+			{
+				"title": "Section",
+				"icon": "rectangle-horizontal",
+				"attrs": {
+					"tag": "section",
+					"label": "Section",
+					"styles": {
+						"base": {
+							"default": {
+								"padding": "var(--wob-space-xl) var(--wob-space-m)",
+								"align-items": "center"
+							}
+						}
+					}
+				},
+				"children": [
+					{
+						"type": "wob/container",
+						"attrs": {
+							"label": "Content",
+							"styles": {
+								"base": {
+									"default": {
+										"width": "100%",
+										"max-width": "var(--wob-content-width)"
+									}
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				"title": "Row",
+				"icon": "columns-3",
+				"attrs": {
+					"styles": {
+						"base": {
+							"default": {
+								"flex-direction": "row",
+								"flex-wrap": "wrap",
+								"align-items": "center"
+							}
+						}
+					}
+				}
+			},
+			{
+				"title": "Two columns",
+				"icon": "columns-2",
+				"attrs": {
+					"styles": {
+						"base": {
+							"default": {
+								"display": "grid",
+								"grid-template-columns": "repeat(2, minmax(0, 1fr))",
+								"gap": "var(--wob-space-m)"
+							}
+						},
+						"mobile": {
+							"default": {
+								"grid-template-columns": "minmax(0, 1fr)"
+							}
+						}
+					}
+				},
+				"children": [
+					{
+						"type": "wob/container"
+					},
+					{
+						"type": "wob/container"
+					}
+				]
+			},
+			{
+				"title": "Three columns",
+				"icon": "columns-3",
+				"attrs": {
+					"styles": {
+						"base": {
+							"default": {
+								"display": "grid",
+								"grid-template-columns": "repeat(3, minmax(0, 1fr))",
+								"gap": "var(--wob-space-m)"
+							}
+						},
+						"tablet": {
+							"default": {
+								"grid-template-columns": "repeat(2, minmax(0, 1fr))"
+							}
+						},
+						"mobile": {
+							"default": {
+								"grid-template-columns": "minmax(0, 1fr)"
+							}
+						}
+					}
+				},
+				"children": [
+					{
+						"type": "wob/container"
+					},
+					{
+						"type": "wob/container"
+					},
+					{
+						"type": "wob/container"
+					}
+				]
+			},
+			{
+				"title": "Four columns",
+				"icon": "columns-4",
+				"attrs": {
+					"styles": {
+						"base": {
+							"default": {
+								"display": "grid",
+								"grid-template-columns": "repeat(4, minmax(0, 1fr))",
+								"gap": "var(--wob-space-m)"
+							}
+						},
+						"tablet": {
+							"default": {
+								"grid-template-columns": "repeat(2, minmax(0, 1fr))"
+							}
+						},
+						"mobile": {
+							"default": {
+								"grid-template-columns": "minmax(0, 1fr)"
+							}
+						}
+					}
+				},
+				"children": [
+					{
+						"type": "wob/container"
+					},
+					{
+						"type": "wob/container"
+					},
+					{
+						"type": "wob/container"
+					},
+					{
+						"type": "wob/container"
+					}
+				]
+			}
+		]
+	}
+}

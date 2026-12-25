@@ -1,0 +1,14 @@
+<!-- { "title": "Figures", "group": "Content", "order": 23 } -->
+<style>
+.figures { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--wob-space-m); }
+.figure { padding-left: 1.25rem; border-left: 1px solid var(--wob-color-border); }
+.figure-value { font-size: var(--wob-text-xl); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.figure-text { margin-top: 0.35rem; color: var(--wob-color-muted); }
+@media (max-width: 1024px) { .figures { grid-template-columns: 1fr 1fr; } }
+</style>
+<section class="section"><div class="inner figures">
+<div class="figure"><wob-counter class="figure-value" number="12"></wob-counter><p class="figure-text">{{years working}}</p></div>
+<div class="figure"><wob-counter class="figure-value" number="840"></wob-counter><p class="figure-text">{{projects finished}}</p></div>
+<div class="figure"><wob-counter class="figure-value" number="96" after="%"></wob-counter><p class="figure-text">{{customers who come back}}</p></div>
+<div class="figure"><wob-counter class="figure-value" number="24" after=" h"></wob-counter><p class="figure-text">{{to answer you}}</p></div>
+</div></section>

@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/icon",
+	"title": "Icon",
+	"description": "A drawing from the icon library.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"icon": {
+			"type": "string",
+			"default": "star"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"link": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "star",
+		"parts": {
+			"drawing": ".wob-svg"
+		},
+		"controls": [
+			{
+				"name": "icon",
+				"type": "icon",
+				"label": "Icon"
+			},
+			{
+				"name": "label",
+				"type": "text",
+				"label": "Description for screen readers"
+			},
+			{
+				"name": "link",
+				"type": "link",
+				"label": "Link"
+			}
+		]
+	}
+}
