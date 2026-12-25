@@ -1,0 +1,16 @@
+<!-- { "title": "Three benefits", "group": "Content", "order": 20 } -->
+<style>
+.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--wob-space-l); }
+.benefit { padding-top: 1.25rem; border-top: 2px solid var(--wob-color-text); }
+.benefit-icon { font-size: 1.75rem; color: var(--wob-color-primary); }
+.benefit-title { margin-top: 1rem; font-size: 1.25rem; line-height: 1.3; }
+.benefit-text { margin-top: 0.5rem; color: var(--wob-color-muted); }
+@media (max-width: 767px) { .benefits { grid-template-columns: 1fr; } }
+</style>
+<section class="section"><div class="inner">
+<div class="intro"><h2 class="title">{{Why people choose us}}</h2></div>
+<div class="benefits">
+<div class="benefit"><i class="benefit-icon" data-lucide="clock"></i><h3 class="benefit-title">{{Ready in 48 hours}}</h3><p class="benefit-text">{{Give a fact instead of an adjective. A number is easier to believe.}}</p></div>
+<div class="benefit"><i class="benefit-icon" data-lucide="shield-check"></i><h3 class="benefit-title">{{One year of guarantee}}</h3><p class="benefit-text">{{Explain what happens if something goes wrong.}}</p></div>
+<div class="benefit"><i class="benefit-icon" data-lucide="message-circle"></i><h3 class="benefit-title">{{You talk to a person}}</h3><p class="benefit-text">{{Tell how to reach you and how long you take to answer.}}</p></div>
+</div></div></section>

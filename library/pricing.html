@@ -1,0 +1,17 @@
+<!-- { "title": "Prices", "group": "Sales", "order": 30 } -->
+<style>
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--wob-space-m); align-items: start; }
+.plan { display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem; border: 1px solid var(--wob-color-border); border-radius: var(--wob-radius); }
+.plan-featured { display: flex; flex-direction: column; gap: 1.25rem; padding: 2rem; border: 2px solid var(--wob-color-primary); border-radius: var(--wob-radius); box-shadow: 0 20px 45px -25px rgba(29, 36, 51, 0.45); }
+.plan-name { font-size: 1.125rem; }
+.price { font-size: 2.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan-text { color: var(--wob-color-muted); }
+@media (max-width: 1024px) { .plans { grid-template-columns: 1fr; } }
+</style>
+<section class="section"><div class="inner">
+<div class="intro"><h2 class="title">{{Clear prices}}</h2><p class="lead">{{Without permanence. Change plan whenever you want.}}</p></div>
+<div class="plans">
+<div class="plan"><h3 class="plan-name">{{Start}}</h3><p class="price">$19</p><p class="plan-text">{{For one person who is starting.}}</p><ul><li><i data-lucide="check"></i>{{One project}}</li><li><i data-lucide="check"></i>{{Help by email}}</li></ul><a class="button-line" href="#contact">{{Choose Start}}</a></div>
+<div class="plan-featured"><h3 class="plan-name">{{Business}}</h3><p class="price">$49</p><p class="plan-text">{{For a team that works every day.}}</p><ul><li><i data-lucide="check"></i>{{Unlimited projects}}</li><li><i data-lucide="check"></i>{{Up to ten people}}</li><li><i data-lucide="check"></i>{{Help the same day}}</li></ul><a class="button" href="#contact">{{Choose Business}}</a></div>
+<div class="plan"><h3 class="plan-name">{{Company}}</h3><p class="price">$129</p><p class="plan-text">{{For several teams at once.}}</p><ul><li><i data-lucide="check"></i>{{Everything in Business}}</li><li><i data-lucide="check"></i>{{Unlimited people}}</li><li><i data-lucide="check"></i>{{A person assigned to you}}</li></ul><a class="button-line" href="#contact">{{Choose Company}}</a></div>
+</div></div></section>

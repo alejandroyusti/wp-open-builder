@@ -11,6 +11,7 @@ use WPOpenBuilder\Document\Store;
 use WPOpenBuilder\Document\Tree;
 use WPOpenBuilder\Elements\Element;
 use WPOpenBuilder\Install;
+use WPOpenBuilder\Net;
 
 /**
  * Where the data goes is read from the stored document, never from the browser.
@@ -533,11 +534,11 @@ final class Forms {
 			}
 		}
 		if ( ! empty( $form['webhook'] ) ) {
-			$answer = wp_safe_remote_post(
+			$answer = Net::request(
 				$form['webhook'],
 				array(
+					'method'      => 'POST',
 					'timeout'     => 8,
-					'redirection' => 0,
 					'headers'     => array( 'Content-Type' => 'application/json' ),
 					'body'        => (string) wp_json_encode(
 						array(

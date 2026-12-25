@@ -1,0 +1,13 @@
+<!-- { "title": "Image and text", "group": "Content", "order": 21 } -->
+<style>
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--wob-space-l); align-items: center; }
+.pair-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--wob-radius); }
+.pair-list { margin-top: 1.5rem; }
+@media (max-width: 767px) { .pair { grid-template-columns: 1fr; } }
+</style>
+<section class="section"><div class="inner pair">
+<img class="pair-photo" src="" alt="">
+<div class="words"><h2 class="title">{{How we work}}</h2>
+<p class="lead">{{Tell one idea per section. If there are two, use two sections.}}</p>
+<ul class="pair-list"><li><i data-lucide="check"></i>{{We visit you and measure}}</li><li><i data-lucide="check"></i>{{You receive a fixed price}}</li><li><i data-lucide="check"></i>{{We finish on the agreed date}}</li></ul>
+</div></div></section>

@@ -21,6 +21,8 @@ parameters:
 			message: '#(WC_|wc_|woocommerce|WC\b)#'
 			paths:
 				- src/Site/Shop.php
+				- src/Operations/Products.php
+				- src/Operations/Undo.php
 			reportUnmatched: false
 	bootstrapFiles:
 		- tests/wp-cli.stub

@@ -62,7 +62,7 @@ class SiteTest extends WP_UnitTestCase {
 				'success' => 'Thanks',
 				'email'   => 'owner@example.org',
 				'subject' => 'From {name}',
-				'webhook' => 'https://hooks.example.org/a',
+				'webhook' => 'https://1.1.1.1/hook',
 				'fields'  => array(
 					array( 'type' => 'text', 'label' => 'Name', 'required' => true ), // phpcs:ignore WordPress.Arrays
 					array( 'type' => 'email', 'label' => 'Email', 'required' => true ), // phpcs:ignore WordPress.Arrays
@@ -113,7 +113,7 @@ class SiteTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $mail->bcc );
 		$this->assertStringStartsWith( 'From Ana', $mail->subject );
 		$this->assertCount( 1, $sent );
-		$this->assertSame( 'https://hooks.example.org/a', $sent[0][0] );
+		$this->assertSame( 'https://1.1.1.1/hook', $sent[0][0] );
 
 		// The tools of WordPress for personal data.
 		$this->assertCount( 1, Forms::export( 'ana@example.org' )['data'] );

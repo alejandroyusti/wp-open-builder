@@ -1,0 +1,12 @@
+<!-- { "title": "Contact with form", "group": "Contact", "order": 50 } -->
+<style>
+.contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--wob-space-l); align-items: start; }
+.contact-data { margin-top: 1.75rem; }
+.contact-form { padding: 2rem; border: 1px solid var(--wob-color-border); border-radius: var(--wob-radius); background-color: var(--wob-color-background); }
+@media (max-width: 1024px) { .contact { grid-template-columns: 1fr; } }
+</style>
+<section class="section" id="contact"><div class="inner contact">
+<div class="words"><h2 class="title">{{Write to us}}</h2><p class="lead">{{We answer the same day, from Monday to Friday.}}</p>
+<ul class="contact-data"><li><i data-lucide="mail"></i>{{Your email}}</li><li><i data-lucide="phone"></i>{{Your phone}}</li><li><i data-lucide="map-pin"></i>{{Your address}}</li></ul></div>
+<form class="contact-form"><label>{{Name}}<input type="text" name="name" required></label><label>{{Email}}<input type="email" name="email" required></label><label>{{How can we help you?}}<textarea name="message" required></textarea></label><button>{{Send}}</button></form>
+</div></section>

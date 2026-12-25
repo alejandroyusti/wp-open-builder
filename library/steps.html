@@ -1,0 +1,15 @@
+<!-- { "title": "Steps", "group": "Content", "order": 22 } -->
+<style>
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--wob-space-l); }
+.step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: var(--wob-color-surface); font-weight: 700; color: var(--wob-color-primary); }
+.step-title { margin-top: 1rem; font-size: 1.25rem; line-height: 1.3; }
+.step-text { margin-top: 0.5rem; color: var(--wob-color-muted); }
+@media (max-width: 767px) { .steps { grid-template-columns: 1fr; } }
+</style>
+<section class="section"><div class="inner">
+<div class="intro"><h2 class="title">{{Three steps and it is done}}</h2></div>
+<div class="steps">
+<div class="step"><p class="step-number">1</p><h3 class="step-title">{{Tell us what you need}}</h3><p class="step-text">{{A message or a ten-minute call.}}</p></div>
+<div class="step"><p class="step-number">2</p><h3 class="step-title">{{Approve the proposal}}</h3><p class="step-text">{{With price and date in writing.}}</p></div>
+<div class="step"><p class="step-number">3</p><h3 class="step-title">{{Receive it at home}}</h3><p class="step-text">{{We install it and show you how it works.}}</p></div>
+</div></div></section>

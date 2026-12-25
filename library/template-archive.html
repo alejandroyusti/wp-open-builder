@@ -1,0 +1,12 @@
+<!-- { "title": "Archive of entries", "group": "Parts of the site", "order": 63, "kind": "content", "template": { "include": [ "blog", "archive", "search" ] } } -->
+<style>
+.entry { display: flex; flex-direction: column; gap: 0.75rem; }
+.entry-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--wob-radius); }
+.entry-title { font-size: 1.25rem; line-height: 1.3; }
+</style>
+<section class="section"><div class="inner">
+<div class="intro"><h1 class="title" data-wob='{"dynamic":{"text":{"source":"archive.title","empty":"Blog"}}}'>{{Archive}}</h1><p class="lead" data-wob='{"dynamic":{"text":{"source":"archive.text"}}}'>{{Description}}</p></div>
+<wob-listing query='{"source":"current","perPage":12}' pages="numbers" empty="{{There is nothing here yet.}}">
+<article class="entry"><img class="entry-photo" src="" alt="" data-wob='{"dynamic":{"image":{"source":"post.image"},"link":{"source":"post.url"}}}'><h2 class="entry-title" data-wob='{"dynamic":{"text":{"source":"post.title"},"link":{"source":"post.url"}}}'>{{Title}}</h2><p data-wob='{"dynamic":{"text":{"source":"post.excerpt"}}}'>{{Excerpt}}</p></article>
+</wob-listing>
+</div></section>

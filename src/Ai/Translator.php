@@ -237,6 +237,14 @@ final class Translator {
 		if ( '' !== $first && ! preg_match( '/^(is|has|js)-|\d{3,}/', $first ) ) {
 			$attrs['label'] = ucfirst( trim( str_replace( array( '-', '_' ), ' ', $first ) ) );
 		}
+		// What HTML has no words for: dynamic data, conditions, interactions, effects.
+		if ( isset( $tag['attrs']['data-wob'] ) ) {
+			$more = json_decode( $tag['attrs']['data-wob'], true );
+			if ( ! is_array( $more ) ) {
+				$this->issue( 'invalid_json', 'data-wob' );
+			}
+			$attrs = array_merge( $attrs, (array) $more );
+		}
 		foreach ( $tag['attrs'] as $name => $value ) {
 			if ( Sanitizer::is_attribute( $name ) && 'data-lucide' !== $name ) {
 				$attrs['attributes'][ $name ] = $value;
@@ -651,7 +659,7 @@ final class Translator {
 			if ( $control ) {
 				$decoded        = preg_match( '/^\s*[\[{]/', $value ) ? json_decode( $value, true ) : null;
 				$attrs[ $name ] = $decoded ?? ( 'toggle' === $control['type'] && '' === $value ? true : $value );
-			} elseif ( ! in_array( $given, array( 'class', 'style' ), true ) && ! Sanitizer::is_attribute( $given ) ) {
+			} elseif ( ! in_array( $given, array( 'class', 'style', 'data-wob' ), true ) && ! Sanitizer::is_attribute( $given ) ) {
 				$this->issue( 'unknown_attribute', $tag['tag'] . ' ' . $given );
 			}
 		}

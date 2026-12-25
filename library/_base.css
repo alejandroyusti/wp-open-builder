@@ -1,0 +1,12 @@
+/* Shared by every design of this folder. Each element keeps its own copy of the rules when it is added to a page. */
+.section { padding: var(--wob-space-xl) var(--wob-space-m); }
+.inner { max-width: var(--wob-content-width); margin: 0 auto; }
+.intro { max-width: 42rem; margin-bottom: var(--wob-space-l); }
+.title { font-size: var(--wob-text-xl); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.lead { margin-top: 1rem; font-size: var(--wob-text-l); line-height: 1.5; color: var(--wob-color-muted); text-wrap: pretty; }
+.small { font-size: var(--wob-text-s); color: var(--wob-color-muted); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.5rem; border-radius: var(--wob-radius); background-color: var(--wob-color-primary); color: var(--wob-color-on-primary); font-weight: 600; text-decoration: none; }
+.button:hover { filter: brightness(0.92); }
+.button-line { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.75rem 1.5rem; border: 1px solid var(--wob-color-border); border-radius: var(--wob-radius); color: var(--wob-color-text); font-weight: 600; text-decoration: none; background-color: transparent; }
+.button-line:hover { border-color: var(--wob-color-text); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--wob-space-l); }

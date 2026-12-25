@@ -168,3 +168,14 @@ test( 'every element can be added and opened in every tab', async ( { page } ) =
 		await page.screenshot( { path: `${ SHOTS }/all.png`, fullPage: true } );
 	}
 } );
+
+test( 'the library adds a ready-made section', async ( { page } ) => {
+	const made = await run( page, 'document-create', { title: 'From the library' } );
+	const frame = await openEditor( page, made.id );
+	await page.getByRole( 'tab', { name: 'Ready-made' } ).click();
+	await expect( page.getByRole( 'button', { name: 'Header', exact: true } ) ).toHaveCount( 0 );
+	await page.getByRole( 'button', { name: 'Prices', exact: true } ).click();
+	await expect( frame.getByRole( 'heading', { name: 'Clear prices' } ) ).toBeVisible();
+	await expect( frame.getByText( 'Choose Business' ) ).toBeVisible();
+	await run( page, 'content-trash', { id: made.id } );
+} );

@@ -23,6 +23,7 @@ final class Types {
 					'wob_template'  => __( 'Templates', 'wp-open-builder' ),
 					'wob_component' => __( 'Components', 'wp-open-builder' ),
 					'wob_popup'     => __( 'Popups', 'wp-open-builder' ),
+					'wob_design'    => __( 'Saved designs', 'wp-open-builder' ),
 				);
 				foreach ( $labels as $type => $label ) {
 					register_post_type(

@@ -180,6 +180,18 @@ final class Undo {
 				switch_theme( $undo['stylesheet'] );
 				return true;
 
+			case 'product':
+				$product = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : false;
+				if ( ! $product ) {
+					break;
+				}
+				$problem = Products::apply( $product, $undo['props'] );
+				if ( $problem ) {
+					return $problem;
+				}
+				$product->save();
+				return true;
+
 			case 'menu':
 				return Menus::restore( $undo );
 		}

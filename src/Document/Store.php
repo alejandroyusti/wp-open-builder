@@ -19,7 +19,7 @@ final class Store {
 	public const FORMAT = 1;
 
 	/** Types of the plugin that are documents too. */
-	public const OWN_TYPES = array( 'wob_template', 'wob_component', 'wob_popup' );
+	public const OWN_TYPES = array( 'wob_template', 'wob_component', 'wob_popup', 'wob_design' );
 
 	/** Whether this class is the one writing. */
 	private static bool $saving = false;

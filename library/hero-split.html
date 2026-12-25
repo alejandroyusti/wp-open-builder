@@ -1,0 +1,18 @@
+<!-- { "title": "Opening with an image", "group": "Openings", "order": 10 } -->
+<style>
+.hero { padding: var(--wob-space-xl) var(--wob-space-m); }
+.hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--wob-space-l); align-items: center; max-width: var(--wob-content-width); margin: 0 auto; }
+.hero-title { font-size: var(--wob-text-2xl); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+.photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--wob-radius); }
+.proof { margin-top: 1.25rem; font-size: var(--wob-text-s); color: var(--wob-color-muted); }
+@media (max-width: 1024px) { .hero-inner { grid-template-columns: 1fr; } .photo { aspect-ratio: 16 / 10; } }
+</style>
+<section class="hero"><div class="hero-inner">
+<div class="words">
+<h1 class="hero-title">{{Say in one sentence what people get}}</h1>
+<p class="lead">{{Explain who it is for and what changes for them. Two lines are enough.}}</p>
+<div class="actions"><a class="button" href="#contact">{{Start now}}</a><a class="button-line" href="#more">{{See how it works}}</a></div>
+<p class="proof">{{Answer here the doubt that stops people: price, time or commitment.}}</p>
+</div>
+<img class="photo" src="" alt="">
+</div></section>

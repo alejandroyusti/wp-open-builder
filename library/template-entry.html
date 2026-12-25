@@ -1,0 +1,9 @@
+<!-- { "title": "Entry", "group": "Parts of the site", "order": 62, "kind": "content", "template": { "include": [ "singular:post" ] } } -->
+<style>
+.entry { max-width: 46rem; margin: 0 auto; padding: var(--wob-space-l) var(--wob-space-m) var(--wob-space-xl); }
+.entry-title { margin-top: 0.75rem; font-size: var(--wob-text-2xl); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+.entry-photo { width: 100%; margin: var(--wob-space-l) 0; border-radius: var(--wob-radius); }
+.entry-body { margin-top: var(--wob-space-l); font-size: var(--wob-text-m); line-height: 1.7; }
+.entry-comments { margin-top: var(--wob-space-xl); }
+</style>
+<article class="entry"><wob-breadcrumbs></wob-breadcrumbs><h1 class="entry-title" data-wob='{"dynamic":{"text":{"source":"post.title"}}}'>{{Title}}</h1><p class="small" data-wob='{"dynamic":{"text":{"source":"post.date"}}}'>{{Date}}</p><img class="entry-photo" src="" alt="" data-wob='{"dynamic":{"image":{"source":"post.image"}}}'><wob-post-content class="entry-body"></wob-post-content><wob-comments class="entry-comments"></wob-comments></article>

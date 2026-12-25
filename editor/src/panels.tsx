@@ -44,7 +44,7 @@ function Tiles( { list }: { list: Tile[] } ) {
 	);
 }
 
-type Design = { id: string; title: string; group: string; own: boolean; image?: string };
+type Design = { id: string; title: string; group: string; kind: string; own: boolean; image?: string };
 export function AddPanel() {
 	const [ search, setSearch ] = useState( '' );
 	const [ tab, setTab ] = useState< 'elements' | 'library' >( 'elements' );
@@ -89,7 +89,9 @@ function Library( { search }: { search: string } ) {
 		setBusy( '' );
 	};
 	const remove = ( design: Design ) => run( 'library-delete', { id: design.id } ).then( () => setReload( reload + 1 ), ( problem: Error ) => set( { notice: { kind: 'error', text: problem.message } } ) );
-	const found = designs.filter( ( design ) => `${ design.title } ${ design.group }`.toLowerCase().includes( search ) );
+	// Headers, footers and popups only make sense in their own documents.
+	const fits = ( design: Design ) => design.own || data.own || [ 'section', 'page' ].includes( design.kind );
+	const found = designs.filter( ( design ) => fits( design ) && `${ design.title } ${ design.group }`.toLowerCase().includes( search ) );
 	return (
 		<>
 			{ error && <p className="wob-error">{ error }</p> }

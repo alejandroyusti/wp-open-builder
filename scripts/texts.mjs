@@ -34,5 +34,12 @@ for ( const name of readdirSync( 'elements' ) ) {
 	const { title, description, wob } = JSON.parse( readFileSync( `elements/${ name }/block.json`, 'utf8' ) );
 	walk( { title, description, ...wob }, '', false );
 }
-writeFileSync( 'languages/element-texts.php', `${ HEAD( 'Texts of block.json. Nobody loads this file: it is only for the translation tools.' ) }return array(\n${ [ ...elements ].filter( Boolean ).sort().map( ( text ) => `\t${ call( text ) },` ).join( '\n' ) }\n);\n` );
+for ( const name of readdirSync( 'library' ).filter( ( file ) => file.endsWith( '.html' ) ) ) {
+	const html = readFileSync( `library/${ name }`, 'utf8' );
+	const { title, group } = JSON.parse( html.match( /^<!--\s*(\{[\s\S]*?\})\s*-->/ )[ 1 ] );
+	for ( const text of [ title, group, ...[ ...html.matchAll( /\{\{([\s\S]+?)\}\}/g ) ].map( ( found ) => found[ 1 ] ) ] ) {
+		elements.add( text );
+	}
+}
+writeFileSync( 'languages/element-texts.php', `${ HEAD( 'Texts of the elements and of the library. Nobody loads this file: it is only for the translation tools.' ) }return array(\n${ [ ...elements ].filter( Boolean ).sort().map( ( text ) => `\t${ call( text ) },` ).join( '\n' ) }\n);\n` );
 console.log( `Texts: ${ editor.size } of the editor, ${ elements.size } of the elements` );

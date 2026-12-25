@@ -31,6 +31,16 @@
 	<rule ref="WordPress.WP.GlobalVariablesOverride">
 		<exclude-pattern>/(elements|templates)/*</exclude-pattern>
 	</rule>
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<!-- WooCommerce. -->
+			<property name="custom_capabilities" type="array">
+				<element value="edit_products" />
+				<element value="edit_product" />
+				<element value="publish_products" />
+			</property>
+		</properties>
+	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array"><element value="wp-open-builder"/></property>

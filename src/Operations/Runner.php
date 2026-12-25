@@ -65,6 +65,9 @@ final class Runner {
 		if ( ! self::$operations ) {
 			Documents::register();
 			Design::register();
+			Library::register();
+			Content::register();
+			Site::register();
 			Assistants::register();
 			/**
 			 * Lets other plugins add operations with WPOpenBuilder\Operations\Runner::add().
@@ -152,10 +155,8 @@ final class Runner {
 				'description' => 'Checks everything and answers what would happen, without saving.',
 			);
 		}
-		return array(
-			'type'                 => 'object',
-			// An object with no properties would become a list in JSON.
-			'properties'           => $properties ? $properties : (object) array(),
+		// An object with no properties would become a list in JSON, so it is left out.
+		return array( 'type' => 'object' ) + ( $properties ? array( 'properties' => $properties ) : array() ) + array(
 			'required'             => $definition['required'],
 			'additionalProperties' => false,
 			'default'              => array(),
@@ -217,9 +218,7 @@ final class Runner {
 				return Approvals::request( $name, $input, $connection, $reason );
 			}
 		}
-		// WordPress checks the types but does not convert them: "1" is a valid number for it.
-		$typed  = rest_sanitize_value_from_schema( $input, array( 'default' => null ) + self::schema( $definition ) );
-		$result = is_wp_error( $typed ) ? $typed : self::execute( $name, (array) $typed, new Context( $connection, $dry_run ) );
+		$result = self::execute( $name, $input, new Context( $connection, $dry_run ) );
 		return is_wp_error( $result ) ? self::explain( $result ) : $result;
 	}
 
@@ -235,7 +234,19 @@ final class Runner {
 	 */
 	public static function execute( string $name, array $input, Context $context ): array|\WP_Error {
 		$definition = self::all()[ $name ];
-		$result     = $definition['run']( $input, $context );
+		$schema     = array( 'default' => null ) + self::schema( $definition );
+		$valid      = rest_validate_value_from_schema( $input, $schema, 'input' );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+		// WordPress checks the types but does not convert them: "1" is a valid number for it.
+		$input = (array) rest_sanitize_value_from_schema( $input, $schema );
+		foreach ( $definition['input'] as $key => $property ) {
+			if ( isset( $property['default'] ) ) {
+				$input[ $key ] ??= $property['default'];
+			}
+		}
+		$result = $definition['run']( $input, $context );
 		if ( ! is_wp_error( $result ) && $context->issues ) {
 			$result['warnings'] = $context->issues;
 		}
