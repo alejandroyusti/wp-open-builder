@@ -5,6 +5,7 @@
  * @package WPOpenBuilder
  */
 
+use WPOpenBuilder\Ai\Connection;
 use WPOpenBuilder\Net;
 use WPOpenBuilder\Operations\Activity;
 use WPOpenBuilder\Operations\Runner;
@@ -227,5 +228,32 @@ class OperationsTest extends WP_UnitTestCase {
 			)
 		);
 		$this->assertStringNotContainsString( 'sk-123456', wp_json_encode( Activity::latest( 0, 1 ) ) );
+	}
+
+	/**
+	 * An AI that writes a rule that does not exist finds out.
+	 */
+	public function test_an_ai_knows_when_a_design_will_not_show(): void {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		Connection::set_current( Connection::find( Connection::create( get_current_user_id(), 'test', 'AI', 'oauth', 'publish', 0 ) ) );
+		$make = static fn( array $rules ): array => array_column(
+			Runner::run(
+				'document-create',
+				array(
+					'type'     => 'wob_template',
+					'title'    => 'Header',
+					'html'     => '<p>x</p>',
+					'settings' => array( 'template' => array( 'kind' => 'header' ) + $rules ),
+				)
+			)['warnings'] ?? array(),
+			'code'
+		);
+		$this->assertSame( array( 'unknown_condition' ), $make( array( 'include' => array( array( 'type' => 'all' ) ) ) ) );
+		$this->assertSame( array( 'unknown_condition' ), $make( array( 'include' => array( 'everywhere' ) ) ) );
+		$this->assertSame( array( 'shown_nowhere' ), $make( array() ) );
+		$this->assertSame( array(), $make( array( 'include' => array( 'all', 'singular:post' ), 'exclude' => array( '404' ) ) ) ); // phpcs:ignore WordPress.Arrays
+		Connection::set_current( null );
+		$this->assertSame( array(), $make( array() ), 'A person sees it in the editor' );
+		$this->assertStringContainsString( '"include"', stripslashes( (string) wp_json_encode( wp_get_ability( 'wob/document-create' )->get_input_schema() ) ) );
 	}
 }

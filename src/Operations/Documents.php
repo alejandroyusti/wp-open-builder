@@ -17,6 +17,7 @@ use WPOpenBuilder\Document\Tree;
 use WPOpenBuilder\Elements\Registry;
 use WPOpenBuilder\Elements\Renderer;
 use WPOpenBuilder\Elements\Sanitizer;
+use WPOpenBuilder\Site\Templates;
 use WPOpenBuilder\Styles\Compiler;
 
 /**
@@ -45,7 +46,11 @@ final class Documents {
 		);
 		$settings = array(
 			'type'        => 'object',
-			'description' => 'Page settings: layout (full: header, whole width and footer, the one of new pages; theme: as the theme draws it, with its title; canvas: nothing around), hideTitle, background, css, conditions, popup, template.',
+			'description' => 'Page settings: layout (full: header, whole width and footer, the one of new pages; theme: as the theme draws it, with its title; canvas: nothing around), hideTitle, background, css, conditions, popup, template.
+template: {"kind": "header" | "content" | "footer", "include": [...], "exclude": [...], "priority": 0}.
+popup: {"kind": "modal" | "left" | "right" | "top" | "bottom", "trigger": "click" (a link to #popup-SLUG opens it) | "load" | "scroll" | "exit" | "idle", "value": seconds or percentage, "frequency": "always" | "session" | "days", "days": 7, "include": [...], "exclude": [...]}.
+include and exclude are lists of texts, for example ["all"], ["singular:post", "term:category:news"] or ["post:12"]. Kinds: ' . implode( ', ', Templates::CONDITIONS ) . '.
+conditions: {"match": "all" | "any", "rules": [{"type": "logged_in", "value": "yes", "not": false}]}.',
 		);
 		$fields   = array(
 			'title'     => array( 'type' => 'string' ),
@@ -551,6 +556,19 @@ final class Documents {
 			Destinations::trust( Destinations::in( $nodes ) );
 		}
 		$context->undo = Undo::sealed( $undo );
+		if ( $context->connection && isset( $input['settings'] ) ) {
+			// A rule that does not exist would leave the design without showing, and nobody would know why.
+			$settings = Store::load( $id )['settings'];
+			$rules    = (array) ( $settings['template'] ?? $settings['popup'] ?? array() );
+			foreach ( array_merge( (array) ( $rules['include'] ?? array() ), (array) ( $rules['exclude'] ?? array() ) ) as $rule ) {
+				if ( ! is_scalar( $rule ) || ! in_array( strtok( (string) $rule, ':' ), Templates::CONDITIONS, true ) ) {
+					$context->issues[] = Sanitizer::issue( 'unknown_condition', '', is_scalar( $rule ) ? (string) $rule : (string) wp_json_encode( $rule ) );
+				}
+			}
+			if ( empty( $rules['include'] ) && ( isset( $settings['template'] ) || 'click' !== ( $rules['trigger'] ?? 'click' ) ) ) {
+				$context->issues[] = Sanitizer::issue( 'shown_nowhere', '', 'include' );
+			}
+		}
 		return self::about( $id ) + $saved;
 	}
 

@@ -36,6 +36,9 @@ final class Templates {
 		add_filter( 'pre_render_block', array( self::class, 'replace_block' ), 10, 2 );
 	}
 
+	/** Kinds of condition. Some take more after a colon: "singular:post", "taxonomy:category:news". */
+	public const CONDITIONS = array( 'all', 'front_page', 'blog', 'singular', 'post', 'term', 'archive', 'taxonomy', 'author', 'date', 'search', '404' );
+
 	/**
 	 * How well a condition fits the current page. Zero if it does not.
 	 *
@@ -74,7 +77,7 @@ final class Templates {
 	 * @param array $rules Rules with include and exclude.
 	 */
 	public static function fits( array $rules ): int {
-		$score = static fn( mixed $list ): int => max( array( 0, ...array_map( static fn( $condition ): int => self::score( (string) $condition ), array_values( is_array( $list ) ? $list : array() ) ) ) );
+		$score = static fn( mixed $list ): int => max( array( 0, ...array_map( static fn( $condition ): int => self::score( (string) $condition ), array_filter( array_values( is_array( $list ) ? $list : array() ), 'is_scalar' ) ) ) );
 		return $score( $rules['exclude'] ?? array() ) ? 0 : $score( $rules['include'] ?? array() );
 	}
 
