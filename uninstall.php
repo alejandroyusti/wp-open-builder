@@ -13,6 +13,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 	global $wpdb;
 	$settings = get_option( 'wob_settings' );
 	wp_clear_scheduled_hook( 'wob_daily' );
+	wp_unschedule_hook( 'wob_forget_files' );
 
 	// Without the plugin nobody can use or revoke these, so they always go.
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'wob_tokens' ) ); // phpcs:ignore WordPress.DB

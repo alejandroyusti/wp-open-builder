@@ -155,6 +155,18 @@ final class Tree {
 	}
 
 	/**
+	 * HTML that anyone can read, without what only some people see nor the data of the blocks.
+	 *
+	 * @param string $content Stored content.
+	 */
+	public static function readable( string $content ): string {
+		if ( str_contains( $content, '"conditions"' ) ) {
+			$content = self::serialize( self::map( self::parse( $content ), static fn( array $node ): ?array => empty( $node['attrs']['conditions'] ) ? $node : null ) );
+		}
+		return (string) preg_replace( '/<!--.*?-->/s', ' ', $content );
+	}
+
+	/**
 	 * Drops empty objects and lists: PHP and JavaScript do not tell them apart.
 	 *
 	 * @param array $attrs Attributes.

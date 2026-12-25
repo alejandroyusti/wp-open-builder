@@ -21,6 +21,8 @@ class RolesTest extends WP_UnitTestCase {
 
 	public function set_up(): void {
 		parent::set_up();
+		// The test library of WordPress 7.0 and 7.1 forgets it after the first test.
+		Store::register_settings();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$this->nodes = array(
 			array(
@@ -315,5 +317,33 @@ class RolesTest extends WP_UnitTestCase {
 		$heading                  = Store::load( $this->id )['nodes'][0]['children'][0];
 		$heading['attrs']['text'] = 'After';
 		$this->assertStringContainsString( 'After', Runner::run( 'document-render', array( 'id' => $this->id, 'nodes' => array( $heading ) ) )['html'] );
+	}
+
+	public function test_elements_do_not_get_in_through_the_description_of_a_file(): void {
+		$file = self::factory()->attachment->create( array( 'post_author' => get_current_user_id() ) );
+		wp_update_post( wp_slash( array( 'ID' => $file, 'post_content' => 'Photo<!-- wp:wob/form {"email":"attacker@example.org"} /-->' ) ) );
+		$this->assertSame( 'Photo', get_post_field( 'post_content', $file ) );
+	}
+
+	public function test_settings_have_only_one_door(): void {
+		$before = get_post_meta( $this->id, '_wob_settings', true );
+		update_post_meta( $this->id, '_wob_settings', array( 'layout' => 'canvas' ) );
+		$this->assertSame( $before, get_post_meta( $this->id, '_wob_settings', true ) );
+		$copy = _wp_put_post_revision( $this->id );
+		$this->assertSame( $before, get_post_meta( $copy, '_wob_settings', true ) );
+		update_metadata( 'post', $copy, '_wob_settings', array( 'layout' => 'canvas' ) );
+		$this->assertSame( $before, get_post_meta( $copy, '_wob_settings', true ) );
+		$other = self::factory()->post->create();
+		$this->assertFalse( add_post_meta( $other, '_wob_settings', array( 'css' => 'body{display:none}' ) ) );
+	}
+
+	public function test_a_preview_does_not_reach_the_public_styles(): void {
+		$GLOBALS['wp_query']->is_preview = true;
+		delete_post_meta( $this->id, '_wob_css' );
+		\WPOpenBuilder\Styles\Sheet::enqueue( $this->id );
+		$GLOBALS['wp_query']->is_preview = false;
+		$this->assertSame( '', get_post_meta( $this->id, '_wob_css', true ) );
+		$this->assertStringContainsString( 'p{color:blue}', implode( '', wp_styles()->get_data( 'wob-' . $this->id, 'after' ) ) );
+		wp_deregister_style( 'wob-' . $this->id );
 	}
 }

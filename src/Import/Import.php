@@ -112,10 +112,10 @@ final class Import {
 			$saved = Documents::create(
 				array(
 					'type'     => $page['type'],
-					'title'    => $page['title'],
+					'title'    => $strict ? sanitize_text_field( $page['title'] ) : $page['title'],
 					'nodes'    => $nodes,
 					'settings' => $page['settings'],
-				) + ( in_array( $page['type'], array( 'wob_template', 'wob_popup' ), true ) ? array( 'status' => 'draft' ) : array() ) + ( $page['excerpt'] ? array( 'excerpt' => $page['excerpt'] ) : array() ),
+				) + ( in_array( $page['type'], array( 'wob_template', 'wob_popup' ), true ) ? array( 'status' => 'draft' ) : array() ) + ( $page['excerpt'] ? array( 'excerpt' => $strict ? sanitize_textarea_field( $page['excerpt'] ) : $page['excerpt'] ) : array() ),
 				$one
 			);
 			if ( is_wp_error( $saved ) ) {

@@ -10,6 +10,10 @@ const load = async ( url, id, more ) => {
 	old.setAttribute( 'aria-busy', 'true' );
 	try {
 		const response = await fetch( url );
+		// A redirect or an uploaded file is not a page of this site.
+		if ( new URL( response.url ).origin !== location.origin || ! response.headers.get( 'content-type' )?.startsWith( 'text/html' ) ) {
+			throw new Error( 'not a page' );
+		}
 		const page = new DOMParser().parseFromString( await response.text(), 'text/html' );
 		const fresh = find( page );
 		if ( ! response.ok || ! fresh ) {

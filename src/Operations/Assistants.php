@@ -143,8 +143,8 @@ final class Assistants {
 					'force' => array( 'type' => 'boolean' ),
 				),
 				'required'    => array( 'id' ),
-				// What a person approved is not taken back alone: undoing can turn on some code, a plugin or a setting.
-				'sensitive'   => static fn( array $input ): bool => ! empty( $input['force'] ) || in_array( Activity::row( (int) $input['id'] )['operation'] ?? '', array( 'snippet-save', 'snippet-delete', 'file-write', 'settings-save', 'extension-change' ), true ),
+				// What needed a person to do it also needs one to take it back: it can turn on some code, a plugin or a setting.
+				'sensitive'   => static fn( array $input ): bool => ! empty( $input['force'] ) || true === ( Runner::get( Activity::row( (int) $input['id'] )['operation'] ?? '' )['sensitive'] ?? true ),
 				'destinations' => static fn( array $input ): array => Undo::destinations( (array) json_decode( Activity::row( (int) $input['id'] )['undo_data'] ?? '', true ) ),
 				'can'         => static function ( array $input ): bool {
 					$row   = Activity::row( (int) $input['id'] );

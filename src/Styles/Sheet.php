@@ -42,8 +42,9 @@ final class Sheet {
 		if ( wp_style_is( $handle, 'enqueued' ) ) {
 			return;
 		}
-		if ( is_preview() && null !== $nodes ) {
-			self::inline( $handle, Compiler::document( $nodes ) );
+		if ( is_preview() ) {
+			// What is not published yet, content or settings, never reaches the file that everyone receives.
+			self::inline( $handle, self::compile( $id, $nodes ) );
 			return;
 		}
 		$name = (string) get_post_meta( $id, self::META, true );
@@ -82,12 +83,13 @@ final class Sheet {
 	/**
 	 * CSS of a document, including that of its settings.
 	 *
-	 * @param int $id Document id.
+	 * @param int        $id    Document id.
+	 * @param array|null $nodes Nodes, when they are not the stored ones.
 	 */
-	public static function compile( int $id ): string {
+	public static function compile( int $id, ?array $nodes = null ): string {
 		$document = Store::load( $id );
 		$settings = $document['settings'];
-		$css      = Compiler::document( $document['nodes'] );
+		$css      = Compiler::document( $nodes ?? $document['nodes'] );
 		if ( ! empty( $settings['background'] ) ) {
 			$css .= 'body{background:' . $settings['background'] . '}';
 		}

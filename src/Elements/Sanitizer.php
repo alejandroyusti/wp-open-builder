@@ -67,13 +67,13 @@ final class Sanitizer {
 
 			if ( Tree::FOREIGN === $node['type'] ) {
 				$raw = (string) ( $attrs['raw'] ?? '' );
+				if ( $strict || ! current_user_can( 'unfiltered_html' ) ) {
+					$raw = self::html( $raw );
+				}
 				if ( $strict && str_contains( $raw, 'wp:wob/' ) ) {
-					// Our own elements have to come in as such, where every value is checked.
+					// Our own elements have to come in as such, where every value is checked. Cleaning can join the name of one, so it goes first.
 					$issues[] = self::issue( 'hidden_element', $id );
 					continue;
-				}
-				if ( $strict || ! current_user_can( 'unfiltered_html' ) ) {
-					$raw = wp_kses_post( $raw );
 				}
 				$out[] = array(
 					'type'     => Tree::FOREIGN,
@@ -103,6 +103,15 @@ final class Sanitizer {
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * HTML that cannot do anything. The code goes too, not only its tags, or it would be read as text.
+	 *
+	 * @param string $html HTML.
+	 */
+	public static function html( string $html ): string {
+		return wp_kses_post( (string) preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $html ) );
 	}
 
 	/**
@@ -162,12 +171,12 @@ final class Sanitizer {
 				if ( null === $text ) {
 					return null;
 				}
-				return empty( $control['block'] ) ? wp_kses( $text, self::INLINE ) : wp_kses_post( $text );
+				return empty( $control['block'] ) ? wp_kses( $text, self::INLINE ) : self::html( $text );
 			case 'html':
 				if ( null === $text ) {
 					return null;
 				}
-				return ! $strict && current_user_can( 'unfiltered_html' ) ? $text : wp_kses_post( $text );
+				return ! $strict && current_user_can( 'unfiltered_html' ) ? $text : self::html( $text );
 			case 'textarea':
 				return null === $text ? null : sanitize_textarea_field( $text );
 			case 'number':

@@ -126,27 +126,37 @@ final class Access {
 	 * Closes the other doors: the block editor, REST and XML-RPC also reach the content of an entry.
 	 */
 	public static function boot(): void {
-		add_filter(
-			'wp_insert_post_data',
-			static function ( array $data, array $given ): array {
-				if ( Store::is_saving() || ! is_user_logged_in() || 'full' === self::mode() ) {
-					return $data;
-				}
-				// A copy of the history follows the rules of its entry.
-				$id     = (int) ( 'revision' === $data['post_type'] ? $data['post_parent'] : $given['ID'] ?? 0 );
-				$stored = $id ? wp_slash( (string) get_post_field( 'post_content', $id, 'raw' ) ) : '';
-
-				$data['post_content'] = $id && Store::is_document( $id ) ? $stored : self::without_new_elements( $data['post_content'], $stored );
+		$limited = static fn(): bool => ! Store::is_saving() && is_user_logged_in() && 'full' !== self::mode();
+		$content = static function ( array $data, array $given ) use ( $limited ): array {
+			if ( ! $limited() ) {
 				return $data;
-			},
-			99,
-			2
-		);
+			}
+			// A copy of the history follows the rules of its entry.
+			$id     = (int) ( 'revision' === $data['post_type'] ? $data['post_parent'] : $given['ID'] ?? 0 );
+			$stored = $id ? wp_slash( (string) get_post_field( 'post_content', $id, 'raw' ) ) : '';
+
+			$data['post_content'] = $id && Store::is_document( $id ) ? $stored : self::without_new_elements( $data['post_content'], $stored );
+			return $data;
+		};
+		add_filter( 'wp_insert_post_data', $content, 99, 2 );
+		// The description of a file is content too, and WordPress has another name for it.
+		add_filter( 'wp_insert_attachment_data', $content, 99, 2 );
+		// The settings of a page have their own operation. Here they can only be copied to its history.
+		$settings = static function ( mixed $check, int $id, string $key, mixed $value ) use ( $limited ): mixed {
+			if ( '_wob_settings' !== $key || ! $limited() ) {
+				return $check;
+			}
+			$parent = wp_is_post_revision( $id );
+			$stored = get_post_meta( $parent ? $parent : $id, $key, true );
+			return ( $stored ? $stored : array() ) === $value ? $check : false;
+		};
+		add_filter( 'add_post_metadata', $settings, 99, 4 );
+		add_filter( 'update_post_metadata', $settings, 99, 4 );
 		// WordPress also takes the settings of the page from the browser when it keeps a draft, and from there to the page.
 		add_action(
 			'wp_creating_autosave',
-			static function ( array $copy ): void {
-				if ( 'full' !== self::mode() ) {
+			static function ( array $copy ) use ( $limited ): void {
+				if ( $limited() ) {
 					$settings = get_post_meta( (int) $copy['post_parent'], '_wob_settings', true );
 					update_metadata( 'post', (int) $copy['ID'], '_wob_settings', wp_slash( $settings ? $settings : array() ) );
 				}

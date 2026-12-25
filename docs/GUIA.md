@@ -68,7 +68,7 @@ Para abrirlo desde un botón, elígelo en el enlace del botón.
 
 ## Formularios
 
-Agrega el elemento **Formulario** y sus campos. Puedes recibir un email, enviar los datos a otro servicio y agregar el contacto a tu lista de email marketing. Lo que llega también queda en **Envíos y pruebas**, donde se puede descargar.
+Agrega el elemento **Formulario** y sus campos. Puedes recibir un email, enviar los datos a otro servicio y agregar el contacto a tu lista de email marketing. Lo que llega también queda en **Envíos y pruebas**, donde se puede descargar. Puedes apagar esa copia. Si el formulario recibe un archivo y no lo envía por email, se guarda igual, para que no se pierda.
 
 En **Ajustes** eliges cuántos días se conservan los envíos. Después se borran solos.
 
@@ -124,7 +124,7 @@ En **Ajustes** eliges qué puede hacer cada rol: **todo**, **solo el contenido**
 |---|---|
 | El editor no muestra la página | Pulsa **Abrir en modo seguro**. Muestra la página sin los extras del tema ni otros plugins |
 | Quieres volver atrás | **Versiones** en el editor, o **Deshacer** en la Actividad |
-| Un código rompió el sitio | Se apaga solo. Si no puedes entrar, agrega `define( 'WOB_NO_CODE', true );` al archivo `wp-config.php` |
+| Un código rompió el sitio | Se apaga solo si también falla la portada, o si lo abre quien administra. Un visitante no puede apagarlo a propósito con una dirección rara. Si no puedes entrar, agrega `define( 'WOB_NO_CODE', true );` al archivo `wp-config.php` |
 | La IA no se conecta | **Asistentes de IA**, **Comprobar de nuevo**. Dice qué falta y cómo pedírselo a tu hosting |
 | Vas a pedir ayuda | **Herramientas**, **Estado del sistema**, **Copiar para pedir ayuda**. No lleva claves ni datos personales |
 

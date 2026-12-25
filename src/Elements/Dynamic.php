@@ -173,7 +173,7 @@ final class Dynamic {
 		if ( '' === $key || ! $post_id || is_protected_meta( $key, 'post' ) || ( Renderer::$safe && Mask::is_secret( $key ) ) ) {
 			return '';
 		}
-		return function_exists( 'get_field' ) ? get_field( $key, $post_id ) : get_post_meta( $post_id, $key, true );
+		return function_exists( 'get_field' ) ? get_field( $key, $post_id, ! Renderer::$safe ) : get_post_meta( $post_id, $key, true );
 	}
 
 	/**

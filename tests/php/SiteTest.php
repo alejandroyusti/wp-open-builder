@@ -258,7 +258,16 @@ class SiteTest extends WP_UnitTestCase {
 						'type'     => 'wob/container',
 						'id'       => 'inner',
 						'attrs'    => array(),
-						'children' => array( $text( 'one', 'Only for members' ) ),
+						'children' => array(
+							$text( 'one', 'Only for members' ),
+							array(
+								'type'  => 'foreign',
+								'attrs' => array(
+									'name' => 'core/paragraph',
+									'raw'  => '<!-- wp:paragraph --><p>Only for members too</p><!-- /wp:paragraph -->',
+								),
+							),
+						),
 					),
 				),
 			),
@@ -267,6 +276,9 @@ class SiteTest extends WP_UnitTestCase {
 		$id    = self::factory()->post->create( array( 'post_type' => 'page', 'post_excerpt' => '' ) ); // phpcs:ignore WordPress.Arrays
 		Store::save( $id, Sanitizer::nodes( $nodes ) );
 		$this->assertNotEmpty( Store::load( $id )['nodes'][0]['attrs']['conditions'], 'The condition was saved' );
+		// Who edits the page does need to know everything that it says.
+		$read = \WPOpenBuilder\Operations\Runner::run( 'document-get', array( 'id' => $id, 'format' => 'text' ) ); // phpcs:ignore WordPress.Arrays
+		$this->assertSame( "Only for members\nOnly for members too\nFor everyone", $read['text'] );
 		wp_set_current_user( 0 );
 		$request = new WP_REST_Request( 'GET', "/wp/v2/pages/$id" );
 		$request->set_param( 'excerpt_length', 1000 );

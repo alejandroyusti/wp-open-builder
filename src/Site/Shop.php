@@ -8,6 +8,7 @@
 namespace WPOpenBuilder\Site;
 
 use WPOpenBuilder\Elements\Element;
+use WPOpenBuilder\Elements\Renderer;
 
 /**
  * WooCommerce draws its own parts, so its extensions and payment methods keep working.
@@ -139,7 +140,7 @@ final class Shop {
 			}
 			return '<div' . $el->attrs() . '><a class="wob-cart-link" href="' . esc_url( wc_get_cart_url() ) . '" aria-label="' . esc_attr__( 'Cart', 'wp-open-builder' ) . '">' . $el->icon( 'shopping-cart' ) . self::count() . '</a></div>';
 		}
-		if ( $el->editing() && 'notices' !== $part ) {
+		if ( ( $el->editing() || Renderer::$safe ) && 'notices' !== $part ) {
 			// These pages depend on the visitor. A sample is safer than the cart of who is editing.
 			$names = array(
 				'cart'     => __( 'Here goes the cart', 'wp-open-builder' ),

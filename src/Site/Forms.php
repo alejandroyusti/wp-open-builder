@@ -50,6 +50,7 @@ final class Forms {
 			}
 		);
 		add_action( 'admin_post_wob_file', array( self::class, 'download' ) );
+		add_action( 'wob_forget_files', array( self::class, 'forget_files' ) );
 		add_filter(
 			'wp_privacy_personal_data_exporters',
 			static fn( array $tools ): array => $tools + array(
@@ -415,14 +416,15 @@ final class Forms {
 			);
 		}
 		$title = (string) ( $form['name'] ?? '' );
-		$id    = ! isset( $form['save'] ) || $form['save'] ? self::save( $ref, $title, $email, $data ) : 0;
+		// A file that does not go with an email has no other place than Submissions.
+		$id    = ! isset( $form['save'] ) || $form['save'] || ( $kept && ! self::recipients( $form ) ) ? self::save( $ref, $title, $email, $data ) : 0;
 		$notes = self::send( $form, $title, $email, $data, $values, $id ? array() : array_map( array( self::class, 'path' ), $kept ) );
 		if ( $id && $notes ) {
 			self::note( $id, implode( "\n", $notes ) );
 		}
-		if ( ! $id ) {
-			// Nobody could find them later.
-			self::forget_files( $kept );
+		if ( ! $id && $kept ) {
+			// Nobody could find them later, but some plugins send the email a while after.
+			wp_schedule_single_event( time() + HOUR_IN_SECONDS, 'wob_forget_files', array( $kept ) );
 		}
 		/**
 		 * A form was received.
@@ -521,6 +523,16 @@ final class Forms {
 	}
 
 	/**
+	 * Addresses that receive a form.
+	 *
+	 * @param array $form Form.
+	 * @return string[]
+	 */
+	private static function recipients( array $form ): array {
+		return array_filter( preg_split( '/[\s,;]+/', (string) ( $form['email'] ?? '' ) ) ?: array(), static fn( string $address ): bool => (bool) is_email( $address ) );
+	}
+
+	/**
 	 * Sends a form to the places that a person chose. Returns the problems.
 	 *
 	 * @param array  $form   Form.
@@ -537,7 +549,7 @@ final class Forms {
 		foreach ( $data as $row ) {
 			$text .= $row['label'] . ': ' . ( str_starts_with( $row['value'], 'file:' ) ? ( $attach ? basename( $row['value'] ) : __( '(file, in Submissions)', 'wp-open-builder' ) ) : $row['value'] ) . "\n\n";
 		}
-		$to = array_filter( preg_split( '/[\s,;]+/', (string) ( $form['email'] ?? '' ) ) ?: array(), static fn( string $address ): bool => (bool) is_email( $address ) );
+		$to = self::recipients( $form );
 		if ( $to ) {
 			/* translators: %s: name of the form. */
 			$subject = empty( $form['subject'] ) ? sprintf( __( 'New message: %s', 'wp-open-builder' ), $title ) : (string) preg_replace_callback( '/\{([\w-]+)\}/', static fn( array $match ): string => sanitize_text_field( $values[ $match[1] ] ?? '' ), $form['subject'] );
@@ -635,7 +647,7 @@ final class Forms {
 	 *
 	 * @param string[] $files Relative paths.
 	 */
-	private static function forget_files( array $files ): void {
+	public static function forget_files( array $files ): void {
 		foreach ( array_filter( array_map( array( self::class, 'path' ), $files ) ) as $path ) {
 			wp_delete_file( $path );
 			rmdir( dirname( $path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions

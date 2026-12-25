@@ -174,22 +174,26 @@ final class Snippets {
 	 * Visits the site once, so an error appears now and not in front of a customer.
 	 *
 	 * @param string $place Where the code runs.
+	 * @return bool Whether the site answered, even if it was with an error.
 	 */
-	private static function visit( string $place ): void {
+	private static function visit( string $place ): bool {
+		$answered = true;
 		foreach ( array_filter(
 			array(
 				'admin' === $place ? '' : home_url( '/' ),
 				'site' === $place ? '' : admin_url( 'admin-ajax.php' ),
 			)
 		) as $url ) {
-			wp_remote_get(
+			$answer   = wp_remote_get(
 				add_query_arg( 'wob-check', self::token( $url ), $url ),
 				array(
 					'timeout'   => 15,
 					'sslverify' => false,
 				)
 			);
+			$answered = $answered && ! is_wp_error( $answer );
 		}
+		return $answered;
 	}
 
 	/**
@@ -212,22 +216,25 @@ final class Snippets {
 		$path  = '/' . ltrim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
 		$token = $_GET['wob-check'] ?? '';
 		// phpcs:enable
-		if ( current_user_can( 'manage_options' ) || ( is_string( $token ) && hash_equals( self::token( $path ), $token ) ) ) {
+		$sure = is_string( $token ) && hash_equals( self::token( $path ), $token );
+		try {
+			$sure = $sure || current_user_can( 'manage_options' );
+		} catch ( \Throwable ) {
+			// The same code can also break this question.
+			$sure = false;
+		}
+		if ( $sure ) {
 			self::stop( $ids, $error );
 			return;
 		}
-		// Anyone could make it fail on purpose with odd data. It only stops if it also fails with a clean visit.
+		// Anyone could make it fail on purpose with an odd address. It only stops if a clean visit to the home page fails too.
 		self::note( $ids, $error );
 		if ( ! get_transient( 'wob_code_check' ) ) {
 			set_transient( 'wob_code_check', 1, MINUTE_IN_SECONDS );
-			wp_remote_get(
-				add_query_arg( 'wob-check', self::token( $path ), \WP_Http::make_absolute_url( $path, home_url() ) ),
-				array(
-					'blocking'  => false,
-					'timeout'   => 1,
-					'sslverify' => false,
-				)
-			);
+			if ( ! self::visit( is_admin() ? 'admin' : 'site' ) ) {
+				// Some servers cannot visit themselves. A working site matters more than the code.
+				self::stop( $ids, $error );
+			}
 		}
 	}
 

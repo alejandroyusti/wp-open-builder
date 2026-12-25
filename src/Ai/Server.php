@@ -15,8 +15,8 @@ use WPOpenBuilder\Settings;
  */
 final class Server {
 
-	private const NAMESPACE = 'wob/v1';
-	private const ROUTE     = 'mcp';
+	private const SPACE = 'wob/v1';
+	private const ROUTE = 'mcp';
 
 	/** What the AI reads before anything else. */
 	private const INSTRUCTIONS = <<<'TEXT'
@@ -40,7 +40,7 @@ TEXT;
 	 * Address for the AI.
 	 */
 	public static function url(): string {
-		return rest_url( self::NAMESPACE . '/' . self::ROUTE );
+		return rest_url( self::SPACE . '/' . self::ROUTE );
 	}
 
 	/**
@@ -56,6 +56,14 @@ TEXT;
 	public static function boot(): void {
 		add_filter( 'determine_current_user', array( self::class, 'identify' ), 99 );
 		add_filter( 'rest_authentication_errors', array( self::class, 'confine' ), 1 );
+		// And if in the end it is not a request of the REST API, nobody is signed in.
+		add_action(
+			'parse_request',
+			static function (): void {
+				self::confine( null );
+			},
+			1
+		);
 		add_action( 'application_password_did_authenticate', array( self::class, 'identify_password' ), 10, 2 );
 		add_action( 'wp_authenticate_application_password_errors', array( self::class, 'confine_password' ), 10, 3 );
 		add_action( 'mcp_adapter_init', array( self::class, 'create' ) );
@@ -88,7 +96,8 @@ TEXT;
 		if ( isset( $_GET['rest_route'] ) ) {
 			// With this one WordPress ignores the path, but other files such as admin-ajax.php do not.
 			$route = is_string( $_GET['rest_route'] ) && in_array( $path, array( $home, $home . '/', $home . '/index.php' ), true ) ? sanitize_text_field( wp_unslash( $_GET['rest_route'] ) ) : '';
-		} else {
+		} elseif ( get_option( 'permalink_structure' ) ) {
+			// Without permalinks WordPress ignores this path and shows whatever the rest of the address asks for.
 			$rest = '/' . rest_get_url_prefix();
 			foreach ( array( $home . $rest, $home . '/index.php' . $rest ) as $prefix ) {
 				if ( str_starts_with( $path, $prefix . '/' ) ) {
@@ -106,7 +115,7 @@ TEXT;
 	 * @param string $route Route.
 	 */
 	private static function is_ours( string $route ): bool {
-		return untrailingslashit( $route ) === '/' . self::NAMESPACE . '/' . self::ROUTE;
+		return untrailingslashit( $route ) === '/' . self::SPACE . '/' . self::ROUTE;
 	}
 
 	/**
@@ -195,7 +204,7 @@ TEXT;
 				$tools[] = 'wob/' . $name;
 			}
 		}
-		$adapter->create_server( 'wob', self::NAMESPACE, self::ROUTE, 'WP Open Builder: ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), self::INSTRUCTIONS, \WPOpenBuilder\Plugin::version(), array( \WP\MCP\Transport\HttpTransport::class ), null, null, $tools, array(), array(), static fn(): bool => null !== Connection::current() && is_user_logged_in() );
+		$adapter->create_server( 'wob', self::SPACE, self::ROUTE, 'WP Open Builder: ' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), self::INSTRUCTIONS, \WPOpenBuilder\Plugin::version(), array( \WP\MCP\Transport\HttpTransport::class ), null, null, $tools, array(), array(), static fn(): bool => null !== Connection::current() && is_user_logged_in() );
 		// From the console it has no credential, so it can only read.
 		if ( defined( 'WP_CLI' ) && WP_CLI && 'mcp-adapter' === ( \WP_CLI::get_runner()->arguments[0] ?? '' ) ) {
 			Connection::set_current( Connection::unregistered( get_current_user_id() ) );
@@ -211,7 +220,7 @@ TEXT;
 	 * @return \WP_HTTP_Response
 	 */
 	public static function invite( $response, $server, $request ) {
-		if ( '/' . self::NAMESPACE . '/' . self::ROUTE === $request->get_route() && ! Connection::current() && in_array( $response->get_status(), array( 401, 403 ), true ) ) {
+		if ( '/' . self::SPACE . '/' . self::ROUTE === $request->get_route() && ! Connection::current() && in_array( $response->get_status(), array( 401, 403 ), true ) ) {
 			$response->set_status( 401 );
 			$response->header( 'WWW-Authenticate', sprintf( 'Bearer resource_metadata="%s", scope="%s"%s', OAuth::resource_url(), OAuthStore::SCOPE, '' === self::bearer() ? '' : ', error="invalid_token"' ) );
 		}

@@ -153,7 +153,7 @@ final class Runner {
 		// An entry that was a draft may be published by now.
 		$undo   = (array) json_decode( $row['undo_data'], true );
 		$public = array( 'publish', 'future', 'private' );
-		return in_array( get_post_status( (int) ( $undo['id'] ?? 0 ) ), $public, true ) || in_array( $undo['fields']['post_status'] ?? '', $public, true ) ? 'publish' : 'draft';
+		return array_intersect( array( get_post_status( (int) ( $undo['id'] ?? 0 ) ), $undo['fields']['post_status'] ?? '', $undo['status'] ?? '' ), $public ) ? 'publish' : 'draft';
 	}
 
 	/**

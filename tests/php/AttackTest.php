@@ -718,4 +718,89 @@ class AttackTest extends WP_UnitTestCase {
 		$this->refused( 'not_allowed', 'activity-undo', array( 'id' => $made['activity_id'] ) );
 		$this->assertSame( 'New name', get_option( 'blogname' ) );
 	}
+
+	public function test_cleaning_does_not_make_an_element(): void {
+		$this->connect( 'publish' );
+		// WordPress takes away the invisible character in the middle of the name.
+		$raw = "<!-- wp:w\x01ob/html" . ' {"id":"abc1234","html":"\u003cscript\u003esteal()\u003c/script\u003e"} /-->';
+		$this->assertStringContainsString( 'wp:wob/', wp_kses_post( $raw ) );
+		$made = Runner::run( 'document-create', array( 'title' => 'x', 'nodes' => array( array( 'type' => 'foreign', 'attrs' => array( 'name' => 'core/html', 'raw' => $raw ) ) ) ) );
+		$this->assertStringNotContainsString( 'steal', get_post_field( 'post_content', $made['id'] ) );
+		$this->refused( 'use_document_tools', 'content-save', array( 'type' => 'post', 'title' => 'x', 'content' => $raw ) );
+	}
+
+	public function test_a_new_title_does_not_touch_what_a_person_wrote(): void {
+		$content = '<iframe src="https://example.com/map"></iframe>';
+		$entry   = self::factory()->post->create( array( 'post_content' => $content ) );
+		$this->connect( 'publish' );
+		$this->assertIsArray( Runner::run( 'content-save', array( 'id' => $entry, 'title' => 'New' ) ) );
+		$this->assertSame( $content, get_post_field( 'post_content', $entry ) );
+		$rev = Runner::run( 'content-get', array( 'id' => $entry ) )['rev'];
+		Runner::run( 'content-save', array( 'id' => $entry, 'rev' => $rev, 'content' => '<p>Hi</p><script>steal()</script><iframe src="https://example.com"></iframe>' ) );
+		$this->assertSame( '<p>Hi</p>', get_post_field( 'post_content', $entry ) );
+	}
+
+	public function test_drawing_the_content_of_an_entry_runs_nothing(): void {
+		$ran   = 0;
+		$count = static function ( string $content ) use ( &$ran ): string {
+			++$ran;
+			return $content;
+		};
+		$entry    = self::factory()->post->create( array( 'post_content' => '<!-- wp:latest-comments /--><p>To read</p>', 'post_excerpt' => '' ) );
+		$template = Runner::run( 'document-create', array( 'type' => 'wob_template', 'title' => 'x', 'html' => '<p>x</p>', 'settings' => array( 'template' => array( 'kind' => 'content', 'include' => array( 'post_type:post' ), 'sample' => $entry ) ) ) )['id'];
+		$input    = array(
+			'id'    => $template,
+			'nodes' => array(
+				array( 'type' => 'wob/post-content', 'attrs' => array() ),
+				array( 'type' => 'wob/heading', 'attrs' => array( 'text' => '', 'dynamic' => array( 'text' => array( 'source' => 'post.excerpt' ) ) ) ),
+			),
+		);
+		$this->connect( 'read' );
+		add_filter( 'the_content', $count );
+		$html = Runner::run( 'document-render', $input )['html'];
+		$this->assertSame( 0, $ran );
+		$this->assertSame( 2, substr_count( $html, 'To read' ) );
+		$this->person();
+		Runner::run( 'document-render', $input );
+		$this->assertGreaterThan( 0, $ran );
+		remove_filter( 'the_content', $count );
+		$this->assertSame( 10, has_filter( 'get_the_excerpt', 'wp_trim_excerpt' ) );
+	}
+
+	public function test_what_needed_a_person_needs_one_to_go_back(): void {
+		$page       = $this->trashable();
+		$connection = $this->connect();
+		$asked      = $this->waits( 'content-trash', array( 'id' => $page ) );
+		$this->person();
+		$this->assertSame( 'done', Approvals::decide( $asked, true )['status'] );
+		$row = Activity::latest( $connection->id )[0]['id'];
+		// It was public, so it would be public again.
+		$this->assertSame( 'publish', Runner::level_of_row( $row ) );
+		Connection::set_current( $connection );
+		$this->waits( 'activity-undo', array( 'id' => $row ) );
+		$this->assertSame( 'trash', get_post_status( $page ) );
+	}
+
+	public function test_the_address_of_the_ai_depends_on_the_permalinks(): void {
+		$here   = new ReflectionMethod( \WPOpenBuilder\Ai\Server::class, 'is_here' );
+		$before = $_SERVER['REQUEST_URI'] ?? '/';
+		foreach ( array( '/%postname%/' => true, '' => false ) as $structure => $expected ) {
+			update_option( 'permalink_structure', $structure );
+			$_SERVER['REQUEST_URI'] = '/index.php/wp-json/wob/v1/mcp?p=1&preview=true';
+			$this->assertSame( $expected, $here->invoke( null ), $structure );
+		}
+		$_SERVER['REQUEST_URI'] = $before;
+	}
+
+	public function test_outside_the_rest_api_the_credential_is_nobody(): void {
+		$old = $GLOBALS['wp']->query_vars;
+		$this->connect();
+		$GLOBALS['wp']->query_vars = array( 'p' => 1 );
+		// Only ours: the others would answer the request and end.
+		foreach ( $GLOBALS['wp_filter']['parse_request'][1] ?? array() as $hook ) {
+			call_user_func( $hook['function'], $GLOBALS['wp'] );
+		}
+		$GLOBALS['wp']->query_vars = $old;
+		$this->assertSame( 0, get_current_user_id() );
+	}
 }

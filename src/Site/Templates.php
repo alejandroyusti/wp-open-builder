@@ -8,6 +8,7 @@
 namespace WPOpenBuilder\Site;
 
 use WPOpenBuilder\Document\Store;
+use WPOpenBuilder\Document\Tree;
 use WPOpenBuilder\Elements\Renderer;
 
 /**
@@ -258,6 +259,10 @@ final class Templates {
 		}
 		if ( post_password_required( $id ) ) {
 			return get_the_password_form( $id );
+		}
+		if ( Renderer::$safe ) {
+			// Other plugins, their blocks and the embedded pages would run. To read, the text is enough.
+			return wp_kses_post( wpautop( Tree::readable( (string) get_post_field( 'post_content', $id, 'raw' ) ) ) );
 		}
 		self::$open[ $id ]  = true;
 		$before             = Renderer::$editing;

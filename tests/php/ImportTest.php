@@ -293,6 +293,17 @@ class ImportTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Scripts', implode( ' ', self::lost( $mine ) ) );
 	}
 
+	public function test_the_title_of_a_file_brings_no_code(): void {
+		$file = array(
+			'type'    => 'page',
+			'version' => '0.4',
+			'title'   => 'Title<img src=x onerror=alert(1)>',
+			'content' => array( array( 'elType' => 'widget', 'widgetType' => 'heading', 'settings' => array( 'title' => 'Hi' ) ) ),
+		);
+		$made = Runner::run( 'import-run', array( 'data' => (string) wp_json_encode( $file ) ) );
+		$this->assertSame( 'Title', get_post_field( 'post_title', $made['pages'][0]['id'] ) );
+	}
+
 	public function test_a_file_does_not_create_objects(): void {
 		$file = array(
 			'context'          => 'et_builder',

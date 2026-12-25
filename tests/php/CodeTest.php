@@ -305,16 +305,31 @@ class CodeTest extends WP_UnitTestCase {
 		// The site visits itself without what the visitor sent, and only once in a while.
 		$this->visit();
 		$this->assertCount( 1, $asked );
-		$this->assertStringContainsString( '/some-page/?wob-check=', $asked[0] );
+		$this->assertStringContainsString( home_url( '/?wob-check=' ), $asked[0] );
 		$this->assertStringNotContainsString( 'odd', $asked[0] );
 
 		// If that visit fails too, it stops.
 		wp_parse_str( (string) wp_parse_url( $asked[0], PHP_URL_QUERY ), $own );
-		$_GET = $own + array( 'odd' => array( '1' ) );
+		$_GET                   = $own + array( 'odd' => array( '1' ) );
+		$_SERVER['REQUEST_URI'] = '/some-page/?wob-check=' . $own['wob-check'];
+		$this->visit();
+		$this->assertTrue( Snippets::read( $made['id'] )['active'] );
+		$_SERVER['REQUEST_URI'] = '/?wob-check=' . $own['wob-check'];
 		$this->visit();
 		$this->assertFalse( Snippets::read( $made['id'] )['active'] );
 		$_GET                   = array();
 		$_SERVER['REQUEST_URI'] = $uri;
+	}
+
+	public function test_it_stops_if_the_site_cannot_visit_itself(): void {
+		$this->turn_on();
+		$made = Runner::run( 'snippet-save', array( 'title' => 'Fragile', 'kind' => 'php', 'code' => "if ( isset( \$_GET['odd'] ) ) { trim( \$_GET['odd'] ); }", 'active' => true ) );
+		wp_set_current_user( 0 );
+		add_filter( 'pre_http_request', static fn(): WP_Error => new WP_Error( 'closed' ), 30 );
+		$_GET = array( 'odd' => array( '1' ) );
+		$this->visit();
+		$_GET = array();
+		$this->assertFalse( Snippets::read( $made['id'] )['active'] );
 	}
 
 	public function test_a_visitor_cannot_skip_the_code(): void {

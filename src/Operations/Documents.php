@@ -411,7 +411,12 @@ conditions: {"match": "all" | "any", "rules": [{"type": "logged_in", "value": "y
 			case 'outline':
 				return $about + array( 'outline' => self::outline( $document['nodes'] ) );
 			case 'text':
-				return $about + array( 'text' => trim( (string) preg_replace( '/\s*\n\s*/', "\n", wp_strip_all_tags( (string) preg_replace( array( '/<!--.*?-->/s', '#</(p|h\d|li|div|section)>#' ), array( '', "\n" ), Tree::serialize( $document['nodes'] ) ) ) ) ) );
+				// What only some people see is not in the readable part, but who edits the page has to know it.
+				$open = static function ( array $node ): array {
+					unset( $node['attrs']['conditions'] );
+					return $node;
+				};
+				return $about + array( 'text' => trim( (string) preg_replace( '/\s*\n\s*/', "\n", wp_strip_all_tags( (string) preg_replace( array( '/<!--.*?-->/s', '#</(p|h\d|li|div|section)>#' ), array( '', "\n" ), Tree::serialize( Tree::map( $document['nodes'], $open ) ) ) ) ) ) );
 			case 'element':
 				$node = Tree::find( $document['nodes'], (string) ( $input['element_id'] ?? '' ) );
 				return $node ? $about + array( 'element' => $node ) : new \WP_Error( 'element_not_found', 'There is no element with that id.', array( 'status' => 404 ) );
@@ -664,6 +669,8 @@ conditions: {"match": "all" | "any", "rules": [{"type": "logged_in", "value": "y
 			Renderer::$safe = true;
 			add_filter( 'comments_pre_query', $comments, 99, 2 );
 			add_filter( 'pre_do_shortcode_tag', $tags, 99, 2 );
+			// It draws the whole entry to make a summary. Ours only reads it.
+			remove_filter( 'get_the_excerpt', 'wp_trim_excerpt' );
 		}
 		try {
 			return array(
@@ -671,9 +678,12 @@ conditions: {"match": "all" | "any", "rules": [{"type": "logged_in", "value": "y
 				'css'  => Compiler::document( $nodes ),
 			);
 		} finally {
-			Renderer::$safe = false;
-			remove_filter( 'comments_pre_query', $comments, 99 );
-			remove_filter( 'pre_do_shortcode_tag', $tags, 99 );
+			if ( $context->connection ) {
+				Renderer::$safe = false;
+				remove_filter( 'comments_pre_query', $comments, 99 );
+				remove_filter( 'pre_do_shortcode_tag', $tags, 99 );
+				add_filter( 'get_the_excerpt', 'wp_trim_excerpt', 10, 2 );
+			}
 			Renderer::$editing = $editing;
 			$post              = $before; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		}

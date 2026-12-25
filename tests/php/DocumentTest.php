@@ -21,6 +21,8 @@ class DocumentTest extends WP_UnitTestCase {
 	 */
 	public function set_up() {
 		parent::set_up();
+		// The test library of WordPress 7.0 and 7.1 forgets it after the first test.
+		Store::register_settings();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 	}
 

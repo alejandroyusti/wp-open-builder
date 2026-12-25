@@ -153,10 +153,10 @@ final class Frontend {
 	 * @param \WP_Post|null $post    Entry.
 	 */
 	public static function excerpt( string $excerpt, ?\WP_Post $post = null ): string {
-		if ( '' !== $excerpt || ! $post || ! str_contains( $post->post_content, '<!-- wp:wob/' ) || post_password_required( $post ) ) {
+		if ( '' !== $excerpt || ! $post || ! ( Renderer::$safe || str_contains( $post->post_content, '<!-- wp:wob/' ) ) || post_password_required( $post ) ) {
 			return $excerpt;
 		}
-		$text = (string) preg_replace( array( '/<!--.*?-->/s', '/>/' ), array( ' ', '> ' ), $post->post_content );
+		$text = str_replace( '>', '> ', strip_shortcodes( Tree::readable( $post->post_content ) ) );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 		return wp_trim_words( $text, (int) apply_filters( 'excerpt_length', 55 ), (string) apply_filters( 'excerpt_more', ' […]' ) );
 	}

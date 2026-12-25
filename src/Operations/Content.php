@@ -11,6 +11,7 @@ use WPOpenBuilder\Ai\Connection;
 use WPOpenBuilder\Ai\Untrusted;
 use WPOpenBuilder\Document\Revision;
 use WPOpenBuilder\Document\Store;
+use WPOpenBuilder\Elements\Sanitizer;
 use WPOpenBuilder\Net;
 
 /**
@@ -566,8 +567,11 @@ final class Content {
 			if ( $id && Store::is_document( $id ) ) {
 				return new \WP_Error( 'use_document_tools', 'This entry was made with the builder. Change it with document-edit or document-write.', array( 'status' => 400 ) );
 			}
-			// The elements of the builder have their own door, with its own checks.
-			if ( preg_match( '#wp:wob/#', $input['content'] ) ) {
+			if ( $context->strict() ) {
+				$input['content'] = Sanitizer::html( $input['content'] );
+			}
+			// The elements of the builder have their own door, with its own checks. Cleaning can join the name of one, so it goes first.
+			if ( str_contains( $input['content'], 'wp:wob/' ) ) {
 				return new \WP_Error( 'use_document_tools', 'Elements of the builder are written with document-create, not as blocks in the content.', array( 'status' => 400 ) );
 			}
 			if ( $id && empty( $input['rev'] ) ) {
@@ -605,11 +609,9 @@ final class Content {
 				return $claimed;
 			}
 		}
-		if ( $context->strict() ) {
-			kses_init_filters();
-		}
-		$saved = wp_insert_post( wp_slash( $id ? array( 'ID' => $id ) + $data + get_post( $id, ARRAY_A ) : $data + array( 'post_type' => $type ) ), true );
-		kses_init();
+		$insert = static fn(): int|\WP_Error => wp_insert_post( wp_slash( $id ? array( 'ID' => $id ) + $data + get_post( $id, ARRAY_A ) : $data + array( 'post_type' => $type ) ), true );
+		// What the AI wrote is already clean, and what a person wrote before stays as it was.
+		$saved = $context->strict() ? Store::without_kses( $insert ) : $insert();
 		if ( is_wp_error( $saved ) ) {
 			return $saved;
 		}

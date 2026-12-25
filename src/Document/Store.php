@@ -246,29 +246,30 @@ final class Store {
 	}
 
 	/**
+	 * Tells WordPress about the settings of a page, so they are part of its history.
+	 */
+	public static function register_settings(): void {
+		foreach ( self::types() as $type ) {
+			register_post_meta(
+				$type,
+				'_wob_settings',
+				array(
+					'type'              => 'object',
+					'single'            => true,
+					'revisions_enabled' => post_type_supports( $type, 'revisions' ),
+					'auth_callback'     => '__return_false',
+					// WordPress also copies it from the browser when it keeps a draft on its own.
+					'sanitize_callback' => static fn( mixed $value ): array => is_array( $value ) ? self::clean_settings( $value ) : array(),
+				)
+			);
+		}
+	}
+
+	/**
 	 * Connects the storage with WordPress.
 	 */
 	public static function boot(): void {
-		add_action(
-			'init',
-			static function (): void {
-				foreach ( self::types() as $type ) {
-					register_post_meta(
-						$type,
-						'_wob_settings',
-						array(
-							'type'              => 'object',
-							'single'            => true,
-							'revisions_enabled' => post_type_supports( $type, 'revisions' ),
-							'auth_callback'     => '__return_false',
-							// WordPress also copies it from the browser when it keeps a draft on its own.
-							'sanitize_callback' => static fn( mixed $value ): array => is_array( $value ) ? self::clean_settings( $value ) : array(),
-						)
-					);
-				}
-			},
-			20
-		);
+		add_action( 'init', array( self::class, 'register_settings' ), 20 );
 		// A change made outside the builder also refreshes the record and the styles.
 		add_action(
 			'post_updated',

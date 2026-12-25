@@ -227,3 +227,16 @@ test( 'whoever only edits content sees no design', async ( { page, browser, base
 	await context.close();
 	await page.request.delete( `/?rest_route=/wp/v2/users/${ user.id }&force=true&reassign=1`, { headers: { 'X-WP-Nonce': nonce } } );
 } );
+
+test( 'a file that a visitor sends always has a place', async ( { page } ) => {
+	const form = { type: 'wob/form', id: 'files', attrs: { name: 'Files', save: false, fields: [ { type: 'file', label: 'Your file', id: 'cv', required: true } ] } };
+	const { url } = await run( page, 'document-create', { title: 'Files', status: 'publish', nodes: [ form ] } );
+	await page.goto( url );
+	await page.getByLabel( 'Your file' ).setInputFiles( { name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from( '%PDF-1.4\n%%EOF\n' ) } );
+	const answer = page.waitForResponse( ( response ) => response.request().method() === 'POST' );
+	await page.locator( '.wob form [type="submit"]' ).click();
+	expect( ( await answer ).ok() ).toBe( true );
+	// The owner does not keep the answers nor receives them by email, but the file is not lost.
+	const { submissions } = await run( page, 'submission-list', {}, true );
+	expect( JSON.stringify( submissions[ 0 ] ) ).toContain( 'cv.pdf' );
+} );
