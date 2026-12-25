@@ -31,7 +31,8 @@ export const data = window.wobData as unknown as AdminData;
 export const screen = ( page: string, tab = '' ) => `${ data.admin }admin.php?page=${ page }${ tab ? `&tab=${ tab }` : '' }`;
 const language = () => document.documentElement.lang || undefined;
 /** Dates arrive in UTC, except those of the entries. */
-export const date = ( text: string | null, local = false ) => ( text ? new Date( text.replace( ' ', 'T' ) + ( local ? '' : 'Z' ) ).toLocaleString( language(), { dateStyle: 'medium', timeStyle: 'short' } ) : '—' );
+/** Shows a date in the time of the person. Those of our tables come in UTC and without saying it. */
+export const date = ( text: string | null ) => ( text ? new Date( text.includes( 'T' ) ? text : `${ text.replace( ' ', 'T' ) }Z` ).toLocaleString( language(), { dateStyle: 'medium', timeStyle: 'short' } ) : '—' );
 export const number = ( value: number ) => value.toLocaleString( language() );
 
 /* Messages */
@@ -187,7 +188,7 @@ export function Table( { head, children, empty }: { head: string[]; children: Re
 	}
 	return (
 		<div className="wob-table">
-			<table className="wp-list-table widefat striped">
+			<table className="widefat striped">
 				<thead><tr>{ head.map( ( label, i ) => <th key={ i } scope="col">{ label || <span className="screen-reader-text">{ t( 'Actions' ) }</span> }</th> ) }</tr></thead>
 				<tbody>{ children }</tbody>
 			</table>

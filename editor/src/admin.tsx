@@ -26,7 +26,7 @@ function Pictures( { designs, action, children }: { designs: Design[]; action: (
 		<ul className="wob-pictures">
 			{ designs.map( ( design ) => (
 				<li key={ design.id }>
-					<Do className="wob-picture-button" run={ () => action( design ) }>
+					<Do className={ `wob-picture-button${ design.kind === 'page' ? '' : ' is-part' }` } run={ () => action( design ) }>
 						{ design.image ? <img src={ design.image } alt="" loading="lazy" /> : <span className="wob-no-picture"><Icon name="layout-template" /></span> }
 						<span>{ design.title }</span>
 					</Do>
@@ -91,7 +91,7 @@ function Entries( { entries, empty, reload, place }: { entries: Entry[]; empty: 
 					<td><a href={ entry.edit_url }><strong>{ entry.title || t( '(no title)' ) }</strong></a></td>
 					{ place && <td>{ place( entry ) }</td> }
 					<td>{ STATUS()[ entry.status ] ?? entry.status }</td>
-					<td>{ date( entry.modified, true ) }<br /><small>{ entry.author }</small></td>
+					<td>{ date( entry.modified ) }<br /><small>{ entry.author }</small></td>
 					<td className="wob-actions">
 						{ ! place && <a href={ entry.url }>{ t( 'View' ) }</a> }
 						<Do className="button-link" aria-label={ t( 'Duplicate "%s"', entry.title ) } run={ async () => { if ( await act( 'document-create', { title: t( 'Copy of %s', entry.title ), type: entry.type, copy_of: entry.id, status: 'draft' }, t( 'Copied. The copy is a draft.' ) ) ) { await reload(); } } }>{ t( 'Duplicate' ) }</Do>

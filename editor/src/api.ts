@@ -22,14 +22,15 @@ const query = ( value: unknown, name: string ): string[] => {
 export async function request( path: string, options: RequestInit = {}, again = true ): Promise< any > { // eslint-disable-line @typescript-eslint/no-explicit-any
 	const { rest, admin } = window.wobData;
 	nonce ||= window.wobData.nonce;
-	const url = rest + path.replace( /^\//, '' );
+	// Without this WordPress answers in the language of the site and not in the one of the person.
+	const url = `${ rest }${ path.replace( /^\//, '' ) }${ path.includes( '?' ) ? '&' : '?' }_locale=user`;
 	let response: Response;
 	try {
 		// Sites without pretty permalinks already have a "?" in the address.
 		response = await fetch( rest.includes( '?' ) ? url.replace( /\?(?=.*\?)|(?<=\?.*)\?/g, ( mark, at ) => ( at === url.indexOf( '?' ) ? mark : '&' ) ) : url, {
 			credentials: 'same-origin',
 			...options,
-			headers: { 'X-WP-Nonce': nonce, ...( options.body && ! ( options.body instanceof FormData ) ? { 'Content-Type': 'application/json' } : {} ), ...options.headers },
+			headers: { Accept: 'application/json', 'X-WP-Nonce': nonce, ...( options.body && ! ( options.body instanceof FormData ) ? { 'Content-Type': 'application/json' } : {} ), ...options.headers },
 		} );
 	} catch {
 		throw new ApiError( 'offline', t( 'There is no connection with the site. Your work is safe in this browser.' ) );

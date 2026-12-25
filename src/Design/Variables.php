@@ -74,7 +74,14 @@ final class Variables {
 		$saved = array_column( Records::all( self::TYPE ), null, 'id' );
 		$out   = array();
 		foreach ( self::defaults() as $collection ) {
-			$out[] = $saved[ $collection['id'] ] ?? $collection + array( 'rev' => '' );
+			$now = $saved[ $collection['id'] ] ?? $collection + array( 'rev' => '' );
+			// The names that come with the plugin were saved in the language of whoever changed a value first.
+			$now['label'] = translate( $now['label'], 'wp-open-builder' ); // phpcs:ignore WordPress.WP.I18n
+			foreach ( $now['items'] as &$item ) {
+				$item['label'] = translate( $item['label'], 'wp-open-builder' ); // phpcs:ignore WordPress.WP.I18n
+			}
+			unset( $item );
+			$out[] = $now;
 			unset( $saved[ $collection['id'] ] );
 		}
 		return array_merge( $out, array_values( $saved ) );
@@ -113,9 +120,10 @@ final class Variables {
 					);
 				}
 			}
+			$label_of = sanitize_text_field( (string) ( $item['label'] ?? '' ) );
 			$clean[] = array(
 				'id'    => $key,
-				'label' => sanitize_text_field( (string) ( $item['label'] ?? $key ) ),
+				'label' => '' === $label_of ? $key : $label_of,
 				'value' => $value,
 			) + array_filter(
 				array(

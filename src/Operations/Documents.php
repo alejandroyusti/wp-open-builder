@@ -45,7 +45,7 @@ final class Documents {
 		);
 		$settings = array(
 			'type'        => 'object',
-			'description' => 'Page settings: layout (theme, full or canvas), hideTitle, background, css, conditions, popup, template.',
+			'description' => 'Page settings: layout (full: header, whole width and footer, the one of new pages; theme: as the theme draws it, with its title; canvas: nothing around), hideTitle, background, css, conditions, popup, template.',
 		);
 		$fields   = array(
 			'title'     => array( 'type' => 'string' ),
@@ -575,6 +575,9 @@ final class Documents {
 		}
 		if ( ! empty( $input['copy_of'] ) ) {
 			$input['settings'] ??= Store::load( (int) $input['copy_of'] )['settings'];
+		} elseif ( 'page' === ( $input['type'] ?? 'page' ) ) {
+			// Themes put pages in a narrow column under their title, and a designed page brings its own.
+			$input['settings']['layout'] ??= 'full';
 		}
 		// Own types are found by their name, so they need one from the start.
 		if ( in_array( $input['type'] ?? '', Store::OWN_TYPES, true ) ) {

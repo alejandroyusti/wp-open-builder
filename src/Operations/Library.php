@@ -182,6 +182,24 @@ final class Library {
 	}
 
 	/**
+	 * Names each section after its design. What is inside keeps the name of its element, and not that of its CSS class.
+	 *
+	 * @param array[] $nodes Nodes.
+	 * @param string  $title Name, or nothing.
+	 * @return array[]
+	 */
+	private static function named( array $nodes, string $title = '' ): array {
+		foreach ( $nodes as &$node ) {
+			unset( $node['attrs']['label'] );
+			if ( '' !== $title ) {
+				$node['attrs']['label'] = $title;
+			}
+			$node['children'] = self::named( $node['children'] ?? array() );
+		}
+		return $nodes;
+	}
+
+	/**
 	 * Elements of a design.
 	 *
 	 * @param string $id Name, or id of a saved one.
@@ -199,9 +217,12 @@ final class Library {
 			return new \WP_Error( 'not_found', __( 'That design does not exist.', 'wp-open-builder' ), array( 'status' => 404 ) );
 		}
 		$about  = $file['about'];
-		$html   = $file['html'] . implode( '', array_map( static fn( string $section ): string => self::file( $section )['html'] ?? '', $about['sections'] ?? array() ) );
+		$base   = (string) file_get_contents( self::dir() . '_base.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$issues = array();
-		$nodes  = Translator::translate( $html, (string) file_get_contents( self::dir() . '_base.css' ), $issues ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$nodes  = array();
+		foreach ( array( $file, ...array_filter( array_map( array( self::class, 'file' ), $about['sections'] ?? array() ) ) ) as $part ) {
+			$nodes = array_merge( $nodes, self::named( Translator::translate( $part['html'], $base, $issues ), self::text( $part['about']['title'] ) ) );
+		}
 		return array(
 			'title'    => self::text( $about['title'] ),
 			'kind'     => $about['kind'] ?? 'section',
