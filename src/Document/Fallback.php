@@ -32,7 +32,9 @@ final class Fallback {
 		if ( ! str_contains( $html, self::SLOT ) ) {
 			return $html . $children;
 		}
-		return str_replace( self::SLOT, "\n" . $children . "\n", $html );
+		// Some elements, such as tabs, draw their children one by one: all of them go where the first one was.
+		list( $before, $after ) = explode( self::SLOT, $html, 2 );
+		return $before . "\n" . $children . "\n" . ltrim( str_replace( self::SLOT, '', $after ) );
 	}
 
 	/**

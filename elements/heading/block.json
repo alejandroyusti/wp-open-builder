@@ -15,7 +15,7 @@
 	"wob": {
 		"version": 1,
 		"group": "basic",
-		"icon": "heading",
+		"icon": "letter-h",
 		"controls": [
 			{ "name": "text", "type": "richtext", "label": "Text" },
 			{

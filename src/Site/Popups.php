@@ -41,7 +41,7 @@ final class Popups {
 	 * Loads the styles of the popups of this page in the head.
 	 */
 	public static function prepare(): void {
-		if ( is_admin() || is_feed() || Renderer::$editing ) {
+		if ( is_admin() || is_feed() || Renderer::$frame ) {
 			return;
 		}
 		add_action(
@@ -85,7 +85,7 @@ final class Popups {
 	 * Prints the popups at the end of the page.
 	 */
 	public static function show(): void {
-		if ( Renderer::$editing ) {
+		if ( Renderer::$frame ) {
 			return;
 		}
 		$ids = self::here();

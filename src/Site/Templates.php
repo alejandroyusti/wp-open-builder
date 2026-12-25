@@ -126,8 +126,18 @@ final class Templates {
 	 * @param string $file File that WordPress was going to use.
 	 */
 	public static function choose( string $file ): string {
-		if ( Renderer::$editing || is_feed() || is_embed() ) {
+		if ( is_feed() || is_embed() ) {
 			return $file;
+		}
+		if ( Renderer::$frame && in_array( get_post_type( Renderer::$frame ), Store::OWN_TYPES, true ) ) {
+			// Our own parts are edited alone, with a real entry as an example.
+			$post = get_post( self::sample( Renderer::$frame ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+			if ( $post ) {
+				$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+				setup_postdata( $post );
+			}
+			self::draw( Frontend::html( Renderer::$frame ), false );
+			return dirname( \WPOpenBuilder\FILE ) . '/templates/page.php';
 		}
 		$id      = is_singular() ? get_queried_object_id() : 0;
 		$layout  = $id && Store::is_document( $id ) ? ( Store::load( $id )['settings']['layout'] ?? 'theme' ) : 'theme';
@@ -171,7 +181,7 @@ final class Templates {
 	 * @param string|null $name Variant that the theme asked for.
 	 */
 	private static function replace( string $kind, ?string $name ): void {
-		if ( Renderer::$editing || self::$drawn || wp_is_block_theme() || ! self::match( $kind ) ) {
+		if ( self::$drawn || wp_is_block_theme() || ! self::match( $kind ) ) {
 			return;
 		}
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Element and Renderer escape it.
@@ -200,7 +210,7 @@ final class Templates {
 	 * @param array       $block Block.
 	 */
 	public static function replace_block( ?string $html, array $block ): ?string {
-		if ( null !== $html || 'core/template-part' !== $block['blockName'] || Renderer::$editing || is_admin() || self::$drawn ) {
+		if ( null !== $html || 'core/template-part' !== $block['blockName'] || is_admin() || self::$drawn ) {
 			return $html;
 		}
 		$slug = (string) ( $block['attrs']['slug'] ?? '' );

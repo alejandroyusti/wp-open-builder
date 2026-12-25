@@ -11,6 +11,7 @@
 		"build": "node scripts/build.mjs",
 		"composer": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder composer",
 		"typecheck": "tsc",
+		"test:js": "node --test tests/js/*.test.ts",
 		"test:php": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder vendor/bin/phpunit",
 		"test:browser": "playwright test",
 		"test:old": "wp-env run cli wp eval-file wp-content/plugins/wp-open-builder/tests/old-versions.php",

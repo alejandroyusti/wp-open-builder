@@ -17,10 +17,6 @@
 		"empty": {
 			"type": "string",
 			"default": ""
-		},
-		"masonry": {
-			"type": "boolean",
-			"default": false
 		}
 	},
 	"supports": {

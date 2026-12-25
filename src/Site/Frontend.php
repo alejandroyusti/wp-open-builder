@@ -41,10 +41,12 @@ final class Frontend {
 	 * @param string $content Content of an entry.
 	 */
 	public static function content( string $content ): string {
-		if ( ! str_contains( $content, '<!-- wp:wob/' ) ) {
+		$id = (int) get_the_ID();
+		if ( ! str_contains( $content, '<!-- wp:wob/' ) && ( ! $id || Renderer::$frame !== $id ) ) {
 			return $content;
 		}
-		$id = (int) get_the_ID();
+		// First, because a document can draw the content of others, which puts the filters back.
+		$html = self::html( $id, $content );
 		// Only for this entry: the next one in the loop may need them.
 		foreach ( self::TEXT_FILTERS as $filter => $priority ) {
 			if ( remove_filter( 'the_content', $filter, $priority ) ) {
@@ -52,7 +54,7 @@ final class Frontend {
 				self::$removed[ $filter ] = $priority;
 			}
 		}
-		return self::html( $id, $content );
+		return $html;
 	}
 
 	/** Filters to put back. */
@@ -90,11 +92,14 @@ final class Frontend {
 				Sheet::enqueue_design();
 				Sheet::enqueue( $id, $nodes );
 				$context           = Renderer::$context;
+				$editing           = Renderer::$editing;
 				Renderer::$context = array( 'document' => $id );
+				Renderer::$editing = Renderer::$frame === $id;
 				try {
 					return Renderer::document( $nodes, $tag, $attrs );
 				} finally {
 					Renderer::$context = $context;
+					Renderer::$editing = $editing;
 				}
 			}
 		);

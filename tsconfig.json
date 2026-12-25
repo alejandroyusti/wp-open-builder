@@ -7,7 +7,8 @@
 		"jsx": "react-jsx",
 		"lib": [ "ES2023", "DOM", "DOM.Iterable" ],
 		"module": "preserve",
-		"types": [ "node" ]
+		"types": [ "node" ],
+		"allowImportingTsExtensions": true
 	},
-	"include": [ "editor/src", "tests/browser", "playwright.config.ts" ]
+	"include": [ "editor/src", "tests/browser", "tests/js", "playwright.config.ts" ]
 }

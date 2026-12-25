@@ -251,6 +251,36 @@ class ElementsTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Every element comes back as it was, with all its children and only once.
+	 */
+	public function test_saving_twice_changes_nothing() {
+		foreach ( json_decode( wp_json_encode( \WPOpenBuilder\Elements\Registry::for_editor() ), true ) as $element ) {
+			foreach ( array_merge( array( array() ), $element['variants'] ) as $variant ) {
+				$node  = array(
+					'type'     => $element['name'],
+					'attrs'    => array_merge( $element['template'], $variant['attrs'] ?? array() ),
+					'children' => $variant['children'] ?? $element['children'],
+				);
+				$nodes = \WPOpenBuilder\Document\Tree::with_ids( \WPOpenBuilder\Elements\Sanitizer::nodes( array( $node ) ) );
+				$raw   = \WPOpenBuilder\Document\Tree::serialize( $nodes );
+				$again = \WPOpenBuilder\Elements\Sanitizer::nodes( \WPOpenBuilder\Document\Tree::parse( $raw ) );
+				$this->assertSame( $this->shape( $nodes ), $this->shape( $again ), $element['name'] );
+				$this->assertSame( $raw, \WPOpenBuilder\Document\Tree::serialize( $again ), $element['name'] );
+				$this->assertStringNotContainsString( '%%', $raw, $element['name'] );
+			}
+		}
+	}
+
+	/**
+	 * Types and ids, with their order.
+	 *
+	 * @param array $nodes Nodes.
+	 */
+	private function shape( array $nodes ): array {
+		return array_map( fn( array $node ): array => array( $node['type'], $node['id'], $this->shape( $node['children'] ) ), $nodes );
+	}
+
+	/**
 	 * The filter changes the listing through its address.
 	 */
 	public function test_filter() {

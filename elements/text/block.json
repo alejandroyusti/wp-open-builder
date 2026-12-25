@@ -13,7 +13,7 @@
 	"wob": {
 		"version": 1,
 		"group": "basic",
-		"icon": "text",
+		"icon": "text-align-start",
 		"controls": [
 			{ "name": "text", "type": "richtext", "block": true, "label": "Text" }
 		],

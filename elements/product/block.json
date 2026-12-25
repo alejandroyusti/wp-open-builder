@@ -25,7 +25,7 @@
 		"variants": [
 			{
 				"title": "Name",
-				"icon": "heading",
+				"icon": "letter-h",
 				"attrs": {
 					"part": "title"
 				}
@@ -60,7 +60,7 @@
 			},
 			{
 				"title": "Short description",
-				"icon": "text",
+				"icon": "text-align-start",
 				"attrs": {
 					"part": "excerpt"
 				}

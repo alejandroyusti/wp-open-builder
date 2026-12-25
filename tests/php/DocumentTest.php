@@ -255,6 +255,39 @@ class DocumentTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A page that shows the content of others does not receive paragraphs of WordPress in the middle.
+	 */
+	public function test_content_inside_content() {
+		$other  = self::factory()->post->create( array( 'post_content' => "one\n\ntwo" ) );
+		$card   = array(
+			'type'     => 'wob/post-content',
+			'id'       => 'inner1',
+			'attrs'    => array(),
+			'children' => array(),
+		);
+		$list   = array(
+			'type'     => 'wob/listing',
+			'id'       => 'list11',
+			'attrs'    => array( 'query' => array( 'include' => array( $other ) ) ),
+			'children' => array( $card ),
+		);
+		$html   = array(
+			'type'     => 'wob/html',
+			'id'       => 'html11',
+			'attrs'    => array( 'html' => "<ul>\n<li>a</li>\n\n<li>b</li>\n</ul>" ),
+			'children' => array(),
+		);
+		$id     = $this->op( 'document-create', array( 'title' => 'A', 'status' => 'publish', 'nodes' => array( $list, $html ) ) )['id'];
+		$this->go_to( get_permalink( $id ) );
+		the_post();
+		ob_start();
+		the_content();
+		$page = ob_get_clean();
+		$this->assertStringContainsString( '<p>one</p>', $page );
+		$this->assertStringContainsString( "<li>a</li>\n\n<li>b</li>", $page );
+	}
+
+	/**
 	 * A component cannot be inside itself.
 	 */
 	public function test_component_loop() {

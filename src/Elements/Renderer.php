@@ -17,6 +17,9 @@ final class Renderer {
 	/** Whether the page is inside the editor. */
 	public static bool $editing = false;
 
+	/** Document that the frame of the editor shows. The rest of the page is drawn as always. */
+	public static int $frame = 0;
+
 	/** Whether this is a repeated copy in the editor, as the second entry of a listing. */
 	public static bool $ghost = false;
 
@@ -44,6 +47,9 @@ final class Renderer {
 			foreach ( $item['node']['attrs']['interactions'] ?? array() as $interaction ) {
 				self::$targets[] = $interaction['target'] ?? '';
 			}
+		}
+		if ( self::$editing ) {
+			$attrs['data-wob-root'] = true;
 		}
 		$attrs['class'] = trim( 'wob ' . ( $attrs['class'] ?? '' ) );
 		return "<$tag" . Element::write( $attrs ) . '>' . self::nodes( $nodes ) . "</$tag>";
