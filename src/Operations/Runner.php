@@ -66,6 +66,8 @@ final class Runner {
 			Documents::register();
 			Design::register();
 			Library::register();
+			Tools::register();
+			Code::register();
 			Content::register();
 			Site::register();
 			Assistants::register();

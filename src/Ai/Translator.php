@@ -551,11 +551,12 @@ final class Translator {
 			$names[] = $tag['attrs']['icon'] ?? $tag['attrs']['name'] ?? '';
 		}
 		foreach ( $tag['classes'] as $class ) {
-			$names[] = str_starts_with( $class, 'lucide-' ) ? substr( $class, 7 ) : '';
+			$names[] = preg_match( '/^(lucide|fa)-/', $class ) ? $class : '';
 		}
-		foreach ( $names as $name ) {
-			if ( '' !== $name && Icons::exists( $name ) ) {
-				return $name;
+		foreach ( array_filter( $names ) as $name ) {
+			$own = Icons::closest( $name );
+			if ( '' !== $own ) {
+				return $own;
 			}
 		}
 		return '';

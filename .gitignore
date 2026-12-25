@@ -11,3 +11,4 @@
 *.zip
 .wp-env.override.json
 /dist/
+/release/

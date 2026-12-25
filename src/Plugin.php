@@ -29,6 +29,9 @@ final class Plugin {
 		Site\Forms::boot();
 		Site\Tests::boot();
 		Site\Shop::boot();
+		Import\Package::boot();
+		Code\Snippets::boot();
+		Updater::boot();
 		Ai\Server::boot();
 		Ai\OAuth::boot();
 		Ai\Notices::boot();
@@ -41,6 +44,7 @@ final class Plugin {
 				Styles\Sheet::clean();
 				Operations\Activity::clean();
 				Site\Forms::clean();
+				Import\Package::clean();
 				Ai\Tokens::clean();
 			}
 		);

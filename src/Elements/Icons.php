@@ -34,6 +34,34 @@ final class Icons {
 	}
 
 	/**
+	 * Our icon closest to one of another library, or an empty string.
+	 *
+	 * @param string $name Ours, a class of Font Awesome such as "fas fa-phone", or a code of the fonts of Divi such as "&#xe010;||divi||400".
+	 */
+	public static function closest( string $name ): string {
+		if ( self::exists( $name ) ) {
+			return $name;
+		}
+		static $other = null;
+		$other      ??= (array) include __DIR__ . '/icons-other.php';
+		if ( preg_match( '/^&(?:#x([0-9a-f]+)|#(\d+)|amp|lt|gt|quot);?(.*)$/i', $name, $code ) || preg_match( '/^(.)(?:\|\|(.*))?$/u', $name, $char ) ) {
+			$number = $code ? ( '' !== $code[1] ? strtolower( $code[1] ) : dechex( '' !== $code[2] ? (int) $code[2] : mb_ord( html_entity_decode( substr( $name, 0, (int) strpos( $name . ';', ';' ) + 1 ) ) ) ) ) : dechex( (int) mb_ord( $char[1] ) );
+			return $other['codes'][ ( str_contains( $name, '||fa' ) ? 'f' : 'd' ) . $number ] ?? '';
+		}
+		foreach ( array_reverse( preg_split( '/\s+/', trim( $name ) ) ?: array() ) as $part ) {
+			$part = (string) preg_replace( '/^(fa|icon|eicon|lucide)-/', '', strtolower( $part ) );
+			$part = (string) preg_replace( '/-(o|alt|solid)$/', '', $found = $part );
+			foreach ( array( $found, $part ) as $try ) {
+				$own = $other['names'][ $try ] ?? $try;
+				if ( self::exists( $own ) ) {
+					return $own;
+				}
+			}
+		}
+		return '';
+	}
+
+	/**
 	 * SVG of an icon, or an empty string.
 	 *
 	 * @param string $name  Name.

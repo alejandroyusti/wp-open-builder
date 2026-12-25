@@ -7,6 +7,8 @@
 
 namespace WPOpenBuilder\Operations;
 
+use WPOpenBuilder\Code\Files;
+use WPOpenBuilder\Code\Snippets;
 use WPOpenBuilder\Design\Classes;
 use WPOpenBuilder\Document\Revision;
 use WPOpenBuilder\Document\Store;
@@ -89,6 +91,14 @@ final class Undo {
 		$id = (int) ( $undo['id'] ?? 0 );
 		switch ( $undo['kind'] ?? '' ) {
 			case 'many':
+				// Finds the conflicts before touching anything, so it is never left half undone.
+				foreach ( $force ? array() : $undo['items'] as $item ) {
+					$one = (int) ( $item['id'] ?? 0 );
+					if ( isset( $item['after'] ) && in_array( $item['kind'], array( 'post', 'installed' ), true ) && get_post( $one ) && Revision::token( $one ) !== $item['after'] ) {
+						/* translators: %s: title. */
+						return new \WP_Error( 'conflict', sprintf( __( 'There were later changes on "%s". If you undo this, you will lose them too.', 'wp-open-builder' ), get_the_title( $one ) ), array( 'status' => 409 ) );
+					}
+				}
 				foreach ( array_reverse( $undo['items'] ) as $item ) {
 					$done = self::apply( $item, $force );
 					if ( is_wp_error( $done ) ) {
@@ -127,6 +137,37 @@ final class Undo {
 					Usage::refresh( $id, Tree::parse( $undo['fields']['post_content'] ) );
 				}
 				Sheet::reset( $id );
+				return true;
+
+			case 'installed':
+				// What a package brought leaves without a trace, trash included.
+				if ( ! get_post( $id ) ) {
+					return true;
+				}
+				if ( ! $force && isset( $undo['after'] ) && Revision::token( $id ) !== $undo['after'] ) {
+					/* translators: %s: title. */
+					return new \WP_Error( 'conflict', sprintf( __( '"%s" was changed after installing the package. If you undo it, you will lose those changes too.', 'wp-open-builder' ), get_the_title( $id ) ), array( 'status' => 409 ) );
+				}
+				if ( 'attachment' === get_post_type( $id ) ) {
+					wp_delete_attachment( $id, true );
+					return true;
+				}
+				Usage::forget( $id );
+				Sheet::reset( $id );
+				$class = 'wob_class' === get_post_type( $id ) ? (string) get_post_field( 'post_name', $id ) : '';
+				wp_delete_post( $id, true );
+				if ( '' !== $class ) {
+					Classes::refresh( $class );
+				}
+				Sheet::reset_design();
+				return true;
+
+			case 'file':
+				$folder = wp_get_font_dir();
+				$path   = $folder['path'] . '/' . sanitize_file_name( $undo['name'] );
+				if ( is_file( $path ) ) {
+					wp_delete_file( $path );
+				}
 				return true;
 
 			case 'created':
@@ -194,6 +235,18 @@ final class Undo {
 
 			case 'menu':
 				return Menus::restore( $undo );
+
+			case 'snippet':
+				if ( ! $undo['before'] ) {
+					Snippets::trash( $id );
+					return true;
+				}
+				wp_untrash_post( $id );
+				$done = Snippets::save( $id, $undo['before'] );
+				return is_wp_error( $done ) ? $done : true;
+
+			case 'code_file':
+				return Files::restore( $undo['file'], $undo['before'] );
 		}
 		return new \WP_Error( 'cannot_undo', __( 'This change has no way back.', 'wp-open-builder' ), array( 'status' => 400 ) );
 	}

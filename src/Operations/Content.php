@@ -758,13 +758,33 @@ final class Content {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		$path = wp_tempnam( 'wob' );
 		file_put_contents( $path, $data ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$id = self::keep( $path, $name, $context->dry_run );
+		if ( is_array( $id ) || is_wp_error( $id ) ) {
+			return $id;
+		}
+		self::describe( $id, $input );
+		return self::file( $id );
+	}
+
+	/**
+	 * Puts a file in the library, if WordPress allows what it has inside.
+	 *
+	 * @param string $path Temporary file. It never stays there.
+	 * @param string $name Name.
+	 * @param bool   $dry  Whether to only check it.
+	 * @return int|array|\WP_Error The id, or its type if it is only a check.
+	 */
+	public static function keep( string $path, string $name, bool $dry = false ): int|array|\WP_Error {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
 		// WordPress looks inside the file: an extension that does not match its content is refused.
 		$check = wp_check_filetype_and_ext( $path, sanitize_file_name( $name ) );
 		if ( ! $check['type'] || ! in_array( $check['type'], get_allowed_mime_types(), true ) || preg_match( '#svg|html|xml|javascript#', $check['type'] ) ) {
 			wp_delete_file( $path );
 			return new \WP_Error( 'file_not_allowed', __( 'WordPress does not allow this type of file, or its name does not match what is inside.', 'wp-open-builder' ), array( 'status' => 400 ) );
 		}
-		if ( $context->dry_run ) {
+		if ( $dry ) {
 			wp_delete_file( $path );
 			return array( 'type' => $check['type'] );
 		}
@@ -777,10 +797,8 @@ final class Content {
 		);
 		if ( is_wp_error( $id ) ) {
 			wp_delete_file( $path );
-			return $id;
 		}
-		self::describe( $id, $input );
-		return self::file( $id );
+		return $id;
 	}
 
 	/**

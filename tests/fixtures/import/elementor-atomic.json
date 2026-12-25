@@ -1,0 +1,462 @@
+{
+ "content": [
+  {
+   "id": "e000001",
+   "elType": "e-flexbox",
+   "isInner": false,
+   "settings": {
+    "classes": {
+     "$$type": "classes",
+     "value": [
+      "e-e000001-a"
+     ]
+    },
+    "tag": {
+     "$$type": "string",
+     "value": "section"
+    }
+   },
+   "editor_settings": {
+    "title": "Hero"
+   },
+   "styles": {
+    "e-e000001-a": {
+     "id": "e-e000001-a",
+     "label": "local",
+     "type": "class",
+     "variants": [
+      {
+       "meta": {
+        "breakpoint": "desktop",
+        "state": null
+       },
+       "props": {
+        "flex-direction": {
+         "$$type": "string",
+         "value": "column"
+        },
+        "align-items": {
+         "$$type": "string",
+         "value": "center"
+        },
+        "gap": {
+         "$$type": "layout-direction",
+         "value": {
+          "row": {
+           "$$type": "size",
+           "value": {
+            "size": 18,
+            "unit": "px"
+           }
+          },
+          "column": {
+           "$$type": "size",
+           "value": {
+            "size": 18,
+            "unit": "px"
+           }
+          }
+         }
+        },
+        "padding": {
+         "$$type": "dimensions",
+         "value": {
+          "block-start": {
+           "$$type": "size",
+           "value": {
+            "size": 80,
+            "unit": "px"
+           }
+          },
+          "inline-end": {
+           "$$type": "size",
+           "value": {
+            "size": 24,
+            "unit": "px"
+           }
+          },
+          "block-end": {
+           "$$type": "size",
+           "value": {
+            "size": 80,
+            "unit": "px"
+           }
+          },
+          "inline-start": {
+           "$$type": "size",
+           "value": {
+            "size": 24,
+            "unit": "px"
+           }
+          }
+         }
+        },
+        "background": {
+         "$$type": "background",
+         "value": {
+          "color": {
+           "$$type": "color",
+           "value": "#101A33"
+          },
+          "background-overlay": {
+           "$$type": "background-overlay",
+           "value": [
+            {
+             "$$type": "background-gradient-overlay",
+             "value": {
+              "type": {
+               "$$type": "string",
+               "value": "linear"
+              },
+              "angle": {
+               "$$type": "number",
+               "value": 135
+              },
+              "stops": {
+               "$$type": "gradient-color-stop",
+               "value": [
+                {
+                 "$$type": "color-stop",
+                 "value": {
+                  "color": {
+                   "$$type": "color",
+                   "value": "#101A33"
+                  },
+                  "offset": {
+                   "$$type": "number",
+                   "value": 0
+                  }
+                 }
+                },
+                {
+                 "$$type": "color-stop",
+                 "value": {
+                  "color": {
+                   "$$type": "color",
+                   "value": "#2F4BD8"
+                  },
+                  "offset": {
+                   "$$type": "number",
+                   "value": 100
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ]
+          }
+         }
+        }
+       },
+       "custom_css": null
+      },
+      {
+       "meta": {
+        "breakpoint": "mobile",
+        "state": null
+       },
+       "props": {
+        "padding": {
+         "$$type": "dimensions",
+         "value": {
+          "block-start": {
+           "$$type": "size",
+           "value": {
+            "size": 40,
+            "unit": "px"
+           }
+          },
+          "inline-end": {
+           "$$type": "size",
+           "value": {
+            "size": 16,
+            "unit": "px"
+           }
+          },
+          "block-end": {
+           "$$type": "size",
+           "value": {
+            "size": 40,
+            "unit": "px"
+           }
+          },
+          "inline-start": {
+           "$$type": "size",
+           "value": {
+            "size": 16,
+            "unit": "px"
+           }
+          }
+         }
+        }
+       },
+       "custom_css": null
+      }
+     ]
+    }
+   },
+   "elements": [
+    {
+     "id": "e000002",
+     "elType": "widget",
+     "widgetType": "e-heading",
+     "isInner": false,
+     "settings": {
+      "classes": {
+       "$$type": "classes",
+       "value": [
+        "e-e000002-a"
+       ]
+      },
+      "tag": {
+       "$$type": "string",
+       "value": "h1"
+      },
+      "title": {
+       "$$type": "escaped-html",
+       "value": "Plants that survive you"
+      }
+     },
+     "styles": {
+      "e-e000002-a": {
+       "id": "e-e000002-a",
+       "label": "local",
+       "type": "class",
+       "variants": [
+        {
+         "meta": {
+          "breakpoint": "desktop",
+          "state": null
+         },
+         "props": {
+          "color": {
+           "$$type": "color",
+           "value": "#FFFFFF"
+          },
+          "font-size": {
+           "$$type": "size",
+           "value": {
+            "size": 52,
+            "unit": "px"
+           }
+          },
+          "font-weight": {
+           "$$type": "string",
+           "value": "700"
+          }
+         },
+         "custom_css": null
+        }
+       ]
+      }
+     },
+     "elements": []
+    },
+    {
+     "id": "e000003",
+     "elType": "widget",
+     "widgetType": "e-paragraph",
+     "isInner": false,
+     "settings": {
+      "classes": {
+       "$$type": "classes",
+       "value": [
+        "e-e000003-a"
+       ]
+      },
+      "paragraph": {
+       "$$type": "escaped-html",
+       "value": "We choose them for <strong>busy people</strong>."
+      }
+     },
+     "styles": {
+      "e-e000003-a": {
+       "id": "e-e000003-a",
+       "label": "local",
+       "type": "class",
+       "variants": [
+        {
+         "meta": {
+          "breakpoint": "desktop",
+          "state": null
+         },
+         "props": {
+          "color": {
+           "$$type": "color",
+           "value": "#D9E0F5"
+          }
+         },
+         "custom_css": null
+        }
+       ]
+      }
+     },
+     "elements": []
+    },
+    {
+     "id": "e000004",
+     "elType": "widget",
+     "widgetType": "e-button",
+     "isInner": false,
+     "settings": {
+      "classes": {
+       "$$type": "classes",
+       "value": [
+        "e-e000004-a"
+       ]
+      },
+      "text": {
+       "$$type": "escaped-html",
+       "value": "See the plants"
+      },
+      "link": {
+       "$$type": "link",
+       "value": {
+        "destination": {
+         "$$type": "url",
+         "value": "https://example.com/plants"
+        },
+        "isTargetBlank": {
+         "$$type": "boolean",
+         "value": true
+        },
+        "tag": {
+         "$$type": "string",
+         "value": "a"
+        }
+       }
+      }
+     },
+     "styles": {
+      "e-e000004-a": {
+       "id": "e-e000004-a",
+       "label": "local",
+       "type": "class",
+       "variants": [
+        {
+         "meta": {
+          "breakpoint": "desktop",
+          "state": null
+         },
+         "props": {
+          "background": {
+           "$$type": "background",
+           "value": {
+            "color": {
+             "$$type": "color",
+             "value": "#FFB02E"
+            }
+           }
+          },
+          "color": {
+           "$$type": "color",
+           "value": "#101A33"
+          },
+          "border-radius": {
+           "$$type": "size",
+           "value": {
+            "size": 30,
+            "unit": "px"
+           }
+          },
+          "box-shadow": {
+           "$$type": "box-shadow",
+           "value": [
+            {
+             "$$type": "shadow",
+             "value": {
+              "hOffset": {
+               "$$type": "size",
+               "value": {
+                "size": 0,
+                "unit": "px"
+               }
+              },
+              "vOffset": {
+               "$$type": "size",
+               "value": {
+                "size": 6,
+                "unit": "px"
+               }
+              },
+              "blur": {
+               "$$type": "size",
+               "value": {
+                "size": 18,
+                "unit": "px"
+               }
+              },
+              "spread": {
+               "$$type": "size",
+               "value": {
+                "size": 0,
+                "unit": "px"
+               }
+              },
+              "color": {
+               "$$type": "color",
+               "value": "rgba(0,0,0,0.25)"
+              }
+             }
+            }
+           ]
+          }
+         },
+         "custom_css": null
+        },
+        {
+         "meta": {
+          "breakpoint": "desktop",
+          "state": "hover"
+         },
+         "props": {
+          "background": {
+           "$$type": "background",
+           "value": {
+            "color": {
+             "$$type": "color",
+             "value": "#FFC766"
+            }
+           }
+          }
+         },
+         "custom_css": null
+        }
+       ]
+      }
+     },
+     "elements": []
+    }
+   ]
+  },
+  {
+   "id": "e000005",
+   "elType": "e-div-block",
+   "isInner": false,
+   "settings": {},
+   "styles": {},
+   "elements": [
+    {
+     "id": "e000006",
+     "elType": "widget",
+     "widgetType": "e-youtube",
+     "isInner": false,
+     "settings": {
+      "source": {
+       "$$type": "string",
+       "value": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      }
+     },
+     "styles": {},
+     "elements": []
+    }
+   ]
+  }
+ ],
+ "page_settings": [],
+ "version": "0.4",
+ "title": "Plants",
+ "type": "page"
+}

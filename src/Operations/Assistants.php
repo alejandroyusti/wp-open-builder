@@ -139,7 +139,8 @@ final class Assistants {
 					'force' => array( 'type' => 'boolean' ),
 				),
 				'required'    => array( 'id' ),
-				'sensitive'   => static fn( array $input ): bool => ! empty( $input['force'] ),
+				// Undoing can also turn some code on.
+				'sensitive'   => static fn( array $input ): bool => ! empty( $input['force'] ) || in_array( Activity::row( (int) $input['id'] )['operation'] ?? '', array( 'snippet-save', 'snippet-delete', 'file-write' ), true ),
 				'can'         => static function ( array $input ): bool {
 					$row = Activity::row( (int) $input['id'] );
 					return $row && ( Connection::current() ? Connection::current()->id === (int) $row['connection_id'] : current_user_can( 'manage_options' ) || get_current_user_id() === (int) $row['user_id'] );
