@@ -1,15 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// PHP messages about our files. WordPress itself may print others on newer PHP versions.
-const ourErrors = /(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:[^\n]*wp-open-builder/;
-
-async function expectClean( page: Page ) {
-	expect( await page.content() ).not.toMatch( ourErrors );
+// Messages go to a file: shown on screen, the ones from WordPress itself on newer PHP versions break the login.
+async function phpLog( page: Page ) {
+	const response = await page.request.get( '/wp-content/debug.log' );
+	return response.ok() ? await response.text() : '';
 }
 
 test( 'the plugin activates and deactivates from the dashboard', async ( { page } ) => {
 	const pageErrors: Error[] = [];
 	page.on( 'pageerror', ( error ) => pageErrors.push( error ) );
+	const logBefore = ( await phpLog( page ) ).length;
 
 	await page.goto( '/wp-login.php' );
 	await page.locator( '#user_login' ).fill( 'admin' );
@@ -27,15 +27,15 @@ test( 'the plugin activates and deactivates from the dashboard', async ( { page 
 	await activate.click();
 	await expect( deactivate ).toBeVisible();
 	await expect( page.locator( '.notice-error', { hasText: 'WP Open Builder' } ) ).toHaveCount( 0 );
-	await expectClean( page );
 
 	const home = await page.goto( '/' );
 	expect( home?.status() ).toBe( 200 );
-	await expectClean( page );
 
 	await page.goto( '/wp-admin/plugins.php' );
 	await deactivate.click();
 	await expect( activate ).toBeVisible();
-	await expectClean( page );
+
+	const messages = ( await phpLog( page ) ).slice( logBefore ).split( '\n' );
+	expect( messages.filter( ( line ) => line.includes( 'wp-open-builder' ) ) ).toEqual( [] );
 	expect( pageErrors ).toEqual( [] );
 } );
