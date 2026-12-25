@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "example/rating",
+	"title": "Rating",
+	"description": "Stars and a text.",
+	"category": "design",
+	"textdomain": "wob-example",
+	"attributes": {
+		"stars": {
+			"type": "integer",
+			"default": 5
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "star",
+		"parts": {
+			"stars": ".example-stars"
+		},
+		"template": {
+			"text": "The best coffee in town"
+		},
+		"ai": "Use it only with a real rating.",
+		"controls": [
+			{
+				"name": "stars",
+				"type": "number",
+				"label": "Stars",
+				"min": 0,
+				"max": 5
+			},
+			{
+				"name": "text",
+				"type": "text",
+				"label": "Text"
+			}
+		]
+	}
+}

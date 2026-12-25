@@ -265,8 +265,11 @@ final class Assistants {
 					),
 				),
 				'required'    => array( 'name', 'level' ),
-				'can'         => static fn( array $input ): bool => current_user_can( 'edit_posts' ) && in_array( $input['level'] ?? 'read', \WPOpenBuilder\Ai\OAuth::levels(), true ) && wp_is_application_passwords_available_for_user( get_current_user_id() ),
+				'can'         => static fn( array $input ): bool => current_user_can( 'edit_posts' ) && in_array( $input['level'] ?? 'read', \WPOpenBuilder\Ai\OAuth::levels(), true ),
 				'run'         => static function ( array $input, Context $context ) use ( $theirs ): array|\WP_Error {
+					if ( ! wp_is_application_passwords_available_for_user( get_current_user_id() ) ) {
+						return new \WP_Error( 'no_passwords', __( 'WordPress only allows these passwords on sites with HTTPS, and a security plugin can also turn them off.', 'wp-open-builder' ), array( 'status' => 409 ) );
+					}
 					if ( $context->dry_run ) {
 						return array();
 					}

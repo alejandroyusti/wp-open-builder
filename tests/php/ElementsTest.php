@@ -332,4 +332,41 @@ class ElementsTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Original', $html );
 		$this->assertStringNotContainsString( 'display:none', $html );
 	}
+
+	/**
+	 * The example of the documentation works as it says.
+	 */
+	public function test_example_of_another_plugin() {
+		require_once dirname( __DIR__, 2 ) . '/examples/wob-example/wob-example.php';
+		Registry::add( dirname( __DIR__, 2 ) . '/examples/wob-example/elements/rating' );
+
+		$node = array(
+			'type'     => 'example/rating',
+			'id'       => 'abc123',
+			'attrs'    => array(
+				'stars'      => 4,
+				'text'       => '<b>Good</b> coffee',
+				'conditions' => array(
+					'match' => 'all',
+					'rules' => array(
+						array(
+							'type'  => 'example_weekday',
+							'value' => wp_date( 'N' ),
+						),
+					),
+				),
+			),
+			'children' => array(),
+		);
+		$html = Renderer::nodes( array( $node ) );
+		$this->assertStringContainsString( '★★★★☆', $html );
+		$this->assertStringContainsString( 'wob-example-rating', $html );
+		$this->assertStringNotContainsString( '<b>', $html );
+
+		$node['attrs']['conditions']['rules'][0]['value'] = '0';
+		$this->assertSame( '', trim( Renderer::nodes( array( $node ) ) ) );
+
+		$node['attrs'] = array( 'dynamic' => array( 'text' => array( 'source' => 'example.entries' ) ) );
+		$this->assertStringContainsString( '>' . wp_count_posts()->publish . '<', Renderer::nodes( array( $node ) ) );
+	}
 }

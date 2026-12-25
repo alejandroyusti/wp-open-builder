@@ -89,7 +89,40 @@ final class Shop {
 			default   => '',
 		};
 		$product = $before; // phpcs:ignore WordPress.WP.GlobalVariablesOverride, WordPress.NamingConventions.PrefixAllGlobals
+		if ( in_array( $part, array( 'gallery', 'tabs' ), true ) ) {
+			if ( $el->editing() ) {
+				// WooCommerce hides the pictures until its script runs, and here it does not run.
+				$html = str_replace( 'opacity: 0;', '', $html );
+			} else {
+				self::scripts();
+			}
+		}
 		return '' === $html ? '' : '<div' . $el->attrs( array( 'class' => 'woocommerce product is-' . $part ) ) . '>' . $html . '</div>';
+	}
+
+	/**
+	 * Loads what the pictures and the tabs need. WooCommerce takes it away in block themes, where the page is
+	 * drawn before "wp_enqueue_scripts", so its own blocks also ask for it again after that.
+	 */
+	public static function scripts(): void {
+		if ( ! did_action( 'wp_enqueue_scripts' ) ) {
+			add_action( 'wp_enqueue_scripts', array( self::class, 'scripts' ), 20 );
+			return;
+		}
+		foreach ( array(
+			'zoom'     => 'wc-zoom',
+			'slider'   => 'wc-flexslider',
+			'lightbox' => 'wc-photoswipe-ui-default',
+		) as $feature => $script ) {
+			if ( current_theme_supports( "wc-product-gallery-$feature" ) ) {
+				wp_enqueue_script( $script );
+			}
+		}
+		if ( current_theme_supports( 'wc-product-gallery-lightbox' ) ) {
+			wp_enqueue_style( 'photoswipe-default-skin' );
+			add_action( 'wp_footer', 'woocommerce_photoswipe' );
+		}
+		wp_enqueue_script( 'wc-single-product' );
 	}
 
 	/**

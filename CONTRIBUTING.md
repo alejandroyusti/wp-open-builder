@@ -11,6 +11,7 @@ You need Docker, Node.js 24 or newer, and Google Chrome for the browser tests. P
 ```sh
 git config core.hooksPath .githooks
 npm install
+npm run build
 npm run env start
 npm run composer install
 ```
@@ -25,12 +26,27 @@ On Windows, clone the project inside WSL. Installing the PHP libraries through a
 |---|---|
 | `npm run test:php` | PHP tests with a real WordPress and database |
 | `npm run test:browser` | The plugin in a real browser |
+| `npm run test:shop` | A whole purchase. It needs WooCommerce: `npm run env run cli -- wp plugin install woocommerce --activate` |
+| `npm run test:js` | The parts of the editor that work without a browser |
 | `npm run typecheck` | TypeScript |
 | `npm run composer lint` | WordPress coding and security rules |
 | `npm run composer analyse` | PHP types |
 | `npm run check:privacy` | Keys and personal data |
 
-GitHub runs all of them on every supported version of WordPress and PHP.
+GitHub runs all of them, except the shop, on every supported version of WordPress and PHP.
+
+## Where things are
+
+| Folder | What it has |
+|---|---|
+| `src` | The PHP code, one folder per area |
+| `elements` | One folder per element: definition, HTML and styles |
+| `library` | The designs that come with the plugin |
+| `editor` | The editor, in React and TypeScript |
+| `assets` | The scripts that visitors load, only when a page needs them |
+| `examples` | A plugin that adds its own element, condition and operation |
+
+[docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) explains how they fit together.
 
 ## Rules
 

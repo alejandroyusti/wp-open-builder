@@ -39,7 +39,7 @@ final class Notices {
 			'admin_notices',
 			static function (): void {
 				$waiting = current_user_can( 'manage_options' ) ? Approvals::count_pending() : 0;
-				if ( $waiting && 'wob-approvals' !== ( $_GET['page'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+				if ( $waiting && 'approvals' !== ( $_GET['tab'] ?? '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 					printf(
 						'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
 						/* translators: %d: number of actions. */

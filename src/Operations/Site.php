@@ -266,8 +266,20 @@ final class Site {
 					)[ $input['kind'] ?? '' ][ $input['action'] ?? '' ] ?? 'do_not_allow'
 				),
 				'run'         => static fn( array $input, Context $context ): array|\WP_Error => Extensions::change( $input['kind'], $input['action'], $input['slug'], $context ),
-				/* translators: 1: action, 2: plugin or theme, 3: its name. */
-				'summary'     => static fn( array $input ): string => sprintf( __( '%1$s the %2$s "%3$s"', 'wp-open-builder' ), ucfirst( $input['action'] ?? '' ), $input['kind'] ?? '', $input['slug'] ?? '' ),
+				'summary'     => static function ( array $input ): string {
+					$plugin = 'theme' !== ( $input['kind'] ?? '' );
+					$text   = match ( $input['action'] ?? '' ) {
+						/* translators: %s: name. */
+						'install'    => $plugin ? __( 'Install the plugin "%s"', 'wp-open-builder' ) : __( 'Install the theme "%s"', 'wp-open-builder' ),
+						/* translators: %s: name. */
+						'activate'   => $plugin ? __( 'Activate the plugin "%s"', 'wp-open-builder' ) : __( 'Activate the theme "%s"', 'wp-open-builder' ),
+						/* translators: %s: name. */
+						'update'     => $plugin ? __( 'Update the plugin "%s"', 'wp-open-builder' ) : __( 'Update the theme "%s"', 'wp-open-builder' ),
+						/* translators: %s: name. */
+						default      => __( 'Deactivate the plugin "%s"', 'wp-open-builder' ),
+					};
+					return sprintf( $text, $input['slug'] ?? '' );
+				},
 			)
 		);
 		Runner::add(

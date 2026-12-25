@@ -20,7 +20,11 @@ Opción A, sobre el estándar de WordPress: `block.json` para la definición y `
 
 - **Pocos elementos y muchas plantillas.** Una tarjeta de precio es una composición, no un elemento.
 - Las opciones de diseño son iguales en todos y no se declaran una por una.
-- El comportamiento usa primero HTML nativo y después la Interactivity API de WordPress. `view.js` solo se carga si el elemento está en la página.
+- El comportamiento usa primero HTML nativo y después un módulo de JavaScript propio, sin librerías. `view.js` solo se carga si el elemento está en la página.
+
+## Revisión del 25 de diciembre de 2026
+
+La primera versión de esta decisión usaba la Interactivity API de WordPress. Al construir los elementos se vio que casi todo se resuelve con HTML nativo (`details`, `dialog`, `popover`), y que para el resto bastan módulos de pocas líneas. La Interactivity API habría sumado su propia librería a cada página con un carrusel o un contador, en contra de la meta de peso. Los elementos de terceros pueden usarla si quieren.
 
 ## Consecuencias
 

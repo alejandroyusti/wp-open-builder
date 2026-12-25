@@ -209,7 +209,7 @@
 				]
 			}
 		],
-		"ai": "What is inside is repeated for each entry. Use \"dynamic\" in the elements inside, for example {\"text\":{\"source\":\"post.title\"}}.",
+		"ai": "What is inside is repeated for each entry. Use \"dynamic\" in the elements inside, for example {\"text\":{\"source\":\"post.title\"}}. The columns are changed in the part \"grid\", not in the listing itself: {\"parts\":{\"grid\":{\"base\":{\"default\":{\"grid-template-columns\":\"repeat(4, minmax(0, 1fr))\"}}}}}.",
 		"controls": [
 			{
 				"name": "query",

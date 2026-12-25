@@ -50,7 +50,8 @@
 	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array"><element value="wp-open-builder"/></property>
+			<property name="text_domain" type="array"><element value="wp-open-builder"/>
+				<element value="wob-example"/></property>
 		</properties>
 	</rule>
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">

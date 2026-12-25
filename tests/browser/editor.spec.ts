@@ -112,22 +112,22 @@ test( 'two people at once: nobody loses their work', async ( { page } ) => {
 	const frame = await openEditor( page, id );
 	const { rev } = await run( page, 'document-get', { id, format: 'outline' }, true );
 	await run( page, 'document-edit', { id, rev, changes: [ { do: 'set', id: 'x1', attrs: { text: 'From the AI' } } ] } );
-	await frame.locator( 'h2' ).dblclick();
+	await frame.locator( '[data-wob-id="x1"]' ).dblclick();
 	await page.keyboard.press( 'Control+A' );
 	await page.keyboard.type( 'Mine' );
 	await page.keyboard.press( 'Control+s' );
 	const warning = page.getByRole( 'dialog', { name: 'This page changed while you were editing it' } );
 	await expect( warning ).toBeVisible();
 	await warning.getByRole( 'button', { name: 'See the other version' } ).click();
-	await expect( frame.locator( 'h2' ) ).toHaveText( 'From the AI' );
+	await expect( frame.locator( '[data-wob-id="x1"]' ) ).toHaveText( 'From the AI' );
 	await page.getByRole( 'button', { name: 'Undo' } ).click();
-	await expect( frame.locator( 'h2' ) ).toHaveText( 'Mine' );
+	await expect( frame.locator( '[data-wob-id="x1"]' ) ).toHaveText( 'Mine' );
 } );
 
 test( 'closing the browser in the middle does not lose work', async ( { page } ) => {
 	const { id } = await run( page, 'document-create', { title: 'Closed', nodes: [ heading( 'x1', 'Before' ) ] } );
 	let frame = await openEditor( page, id );
-	await frame.locator( 'h2' ).dblclick();
+	await frame.locator( '[data-wob-id="x1"]' ).dblclick();
 	await page.keyboard.press( 'Control+A' );
 	await page.keyboard.type( 'Almost lost' );
 	await page.waitForTimeout( 700 );
@@ -135,19 +135,19 @@ test( 'closing the browser in the middle does not lose work', async ( { page } )
 	page.on( 'dialog', ( dialog ) => void dialog.accept() );
 	await page.close( { runBeforeUnload: false } );
 	frame = await openEditor( other, id );
-	await expect( frame.locator( 'h2' ) ).toHaveText( 'Before' );
+	await expect( frame.locator( '[data-wob-id="x1"]' ) ).toHaveText( 'Before' );
 	await other.getByRole( 'button', { name: 'Bring it back' } ).click();
-	await expect( frame.locator( 'h2' ) ).toHaveText( 'Almost lost' );
+	await expect( frame.locator( '[data-wob-id="x1"]' ) ).toHaveText( 'Almost lost' );
 } );
 
 test( 'every element can be added and opened in every tab', async ( { page } ) => {
 	const { id } = await run( page, 'document-create', { title: 'All of them' } );
 	const frame = await openEditor( page, id );
 	const add = page.getByRole( 'complementary', { name: 'Add' } );
-	for ( const closed of await add.locator( 'details:not([open]) > summary' ).all() ) {
-		await closed.click();
+	const closed = add.locator( 'details:not([open]) > summary' );
+	while ( await closed.count() ) {
+		await closed.first().click();
 	}
-	await add.locator( 'details:not([open])' ).count();
 	const names = await add.locator( '.wob-tiles button' ).allInnerTexts();
 	expect( names.length ).toBeGreaterThan( 25 );
 	for ( const name of names ) {

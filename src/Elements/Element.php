@@ -44,7 +44,8 @@ final class Element {
 	 * @param array $extra Attribute name and value.
 	 */
 	public function attr_list( array $extra = array() ): array {
-		$classes = array( 'wob-' . substr( (string) strrchr( $this->type, '/' ), 1 ) );
+		// Those of other plugins carry their name, so that two buttons are not confused.
+		$classes = array( 'wob-' . str_replace( array( 'wob/', '/' ), array( '', '-' ), $this->type ) );
 		foreach ( $this->attrs['classes'] ?? array() as $class ) {
 			$classes[] = 'wob-c-' . $class;
 		}

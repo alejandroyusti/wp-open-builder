@@ -168,7 +168,7 @@ final class Editor {
 		language_attributes();
 		/* translators: %s: title of a page. */
 		echo '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . esc_html( sprintf( __( 'Edit "%s"', 'wp-open-builder' ), get_the_title( $id ) ) ) . '</title>';
-		wp_print_styles();
+		print_admin_styles();
 		print_head_scripts();
 		echo '</head><body class="wp-core-ui wob-editor-page"><div id="wob-editor"><p class="wob-loading">' . esc_html__( 'Opening the editor…', 'wp-open-builder' ) . '</p></div>';
 		wp_print_media_templates();
