@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-25T12:31:04+00:00\n"
+"POT-Creation-Date: \n"
 "Project-Id-Version: WP Open Builder 0.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-open-builder\n"
+"Report-Msgid-Bugs-To: https://github.com/alejandroyusti/wp-open-builder/issues\n"
 "X-Domain: wp-open-builder\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -4130,7 +4130,7 @@ msgid "Carousel"
 msgstr ""
 
 #: languages/element-texts.php:67
-#: src/Site/Shop.php:135
+#: src/Site/Shop.php:140
 msgid "Cart"
 msgstr ""
 
@@ -6121,27 +6121,31 @@ msgstr ""
 msgid "Password for a local tool"
 msgstr ""
 
-#: src/Operations/Assistants.php:290
+#: src/Operations/Assistants.php:271
+msgid "WordPress only allows these passwords on sites with HTTPS, and a security plugin can also turn them off."
+msgstr ""
+
+#: src/Operations/Assistants.php:293
 msgid "Turn on the AI control"
 msgstr ""
 
-#: src/Operations/Assistants.php:318
+#: src/Operations/Assistants.php:321
 msgid "Check the AI connection"
 msgstr ""
 
-#: src/Operations/Assistants.php:330
+#: src/Operations/Assistants.php:333
 msgid "Pause every AI"
 msgstr ""
 
-#: src/Operations/Assistants.php:346
+#: src/Operations/Assistants.php:349
 msgid "Forget a destination"
 msgstr ""
 
-#: src/Operations/Assistants.php:362
+#: src/Operations/Assistants.php:365
 msgid "Abilities of other plugins"
 msgstr ""
 
-#: src/Operations/Assistants.php:374
+#: src/Operations/Assistants.php:377
 msgid "Allow abilities of other plugins"
 msgstr ""
 
@@ -6476,7 +6480,7 @@ msgstr ""
 msgid "Yours"
 msgstr ""
 
-#: src/Operations/Library.php:199
+#: src/Operations/Library.php:217
 msgid "That design does not exist."
 msgstr ""
 
@@ -6860,15 +6864,15 @@ msgstr ""
 msgid "Not found"
 msgstr ""
 
-#: src/Site/Shop.php:140
+#: src/Site/Shop.php:145
 msgid "Here goes the cart"
 msgstr ""
 
-#: src/Site/Shop.php:141
+#: src/Site/Shop.php:146
 msgid "Here goes the checkout"
 msgstr ""
 
-#: src/Site/Shop.php:142
+#: src/Site/Shop.php:147
 msgid "Here goes the customer account"
 msgstr ""
 
@@ -6888,11 +6892,11 @@ msgstr ""
 msgid "The update of WP Open Builder does not have a valid signature, so it was not installed. Your site stays as it was."
 msgstr ""
 
-#: src/Updater.php:157
+#: src/Updater.php:158
 msgid "The update changed while it was being installed. Look for updates again."
 msgstr ""
 
-#: src/Updater.php:165
+#: src/Updater.php:166
 msgid "The downloaded file of WP Open Builder was altered, so it was not installed. Your site stays as it was."
 msgstr ""
 

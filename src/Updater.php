@@ -118,7 +118,8 @@ final class Updater {
 		if ( plugin_basename( FILE ) !== $file ) {
 			return $update;
 		}
-		$info = self::latest();
+		// WordPress already limits how often it gets here, so this asks again and "Check again" does what it says.
+		$info = self::latest( true );
 		// An old version, even if it was signed in its day, is never an update.
 		if ( is_wp_error( $info ) || ! version_compare( $info['version'], (string) $data['Version'], '>' ) ) {
 			return false;

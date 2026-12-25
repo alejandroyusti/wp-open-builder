@@ -3,9 +3,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es_ES\n"
+"Language-Team: \n"
+"Last-Translator: \n"
 "MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-25T12:54:23+00:00\n"
+"POT-Creation-Date: 2026-12-25T12:54:23+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: WP Open Builder\n"
+"Report-Msgid-Bugs-To: \n"
 "X-Domain: wp-open-builder\n"
 
 #. Plugin Name of the plugin
@@ -4124,7 +4129,7 @@ msgid "Carousel"
 msgstr "Carrusel"
 
 #: languages/element-texts.php:67
-#: src/Site/Shop.php:135
+#: src/Site/Shop.php:140
 msgid "Cart"
 msgstr "Carrito"
 
@@ -5514,7 +5519,10 @@ msgid ""
 "\"%1$s\" made too many changes in one minute and was paused. Its changes can be undone.\n"
 "\n"
 "Review it here: %2$s"
-msgstr "\"%1$s\" hizo demasiados cambios en un minuto y quedó en pausa. Sus cambios se pueden deshacer.\n\nRevísala aquí: %2$s"
+msgstr ""
+"\"%1$s\" hizo demasiados cambios en un minuto y quedó en pausa. Sus cambios se pueden deshacer.\n"
+"\n"
+"Revísala aquí: %2$s"
 
 #. translators: %d: number of actions.
 #: src/Ai/Notices.php:46
@@ -6115,27 +6123,31 @@ msgstr "Una conexión revocada no puede volver. Conecta otra vez."
 msgid "Password for a local tool"
 msgstr "Contraseña para una herramienta local"
 
-#: src/Operations/Assistants.php:290
+#: src/Operations/Assistants.php:271
+msgid "WordPress only allows these passwords on sites with HTTPS, and a security plugin can also turn them off."
+msgstr "WordPress solo permite estas contraseñas en sitios con HTTPS, y un plugin de seguridad también puede apagarlas."
+
+#: src/Operations/Assistants.php:293
 msgid "Turn on the AI control"
 msgstr "Encender el control con IA"
 
-#: src/Operations/Assistants.php:318
+#: src/Operations/Assistants.php:321
 msgid "Check the AI connection"
 msgstr "Comprobar la conexión con IA"
 
-#: src/Operations/Assistants.php:330
+#: src/Operations/Assistants.php:333
 msgid "Pause every AI"
 msgstr "Pausar todas las IA"
 
-#: src/Operations/Assistants.php:346
+#: src/Operations/Assistants.php:349
 msgid "Forget a destination"
 msgstr "Olvidar un destino"
 
-#: src/Operations/Assistants.php:362
+#: src/Operations/Assistants.php:365
 msgid "Abilities of other plugins"
 msgstr "Acciones de otros plugins"
 
-#: src/Operations/Assistants.php:374
+#: src/Operations/Assistants.php:377
 msgid "Allow abilities of other plugins"
 msgstr "Permitir acciones de otros plugins"
 
@@ -6470,7 +6482,7 @@ msgstr "Borrar un diseño"
 msgid "Yours"
 msgstr "Tuyos"
 
-#: src/Operations/Library.php:199
+#: src/Operations/Library.php:217
 msgid "That design does not exist."
 msgstr "Ese diseño no existe."
 
@@ -6854,15 +6866,15 @@ msgstr "Búsqueda: %s"
 msgid "Not found"
 msgstr "No encontrada"
 
-#: src/Site/Shop.php:140
+#: src/Site/Shop.php:145
 msgid "Here goes the cart"
 msgstr "Aquí va el carrito"
 
-#: src/Site/Shop.php:141
+#: src/Site/Shop.php:146
 msgid "Here goes the checkout"
 msgstr "Aquí va el pago"
 
-#: src/Site/Shop.php:142
+#: src/Site/Shop.php:147
 msgid "Here goes the customer account"
 msgstr "Aquí va la cuenta del cliente"
 
@@ -6882,11 +6894,11 @@ msgstr "Esta copia no puede buscar actualizaciones."
 msgid "The update of WP Open Builder does not have a valid signature, so it was not installed. Your site stays as it was."
 msgstr "La actualización de WP Open Builder no tiene una firma válida, así que no se instaló. Tu sitio quedó como estaba."
 
-#: src/Updater.php:157
+#: src/Updater.php:158
 msgid "The update changed while it was being installed. Look for updates again."
 msgstr "La actualización cambió mientras se instalaba. Busca actualizaciones otra vez."
 
-#: src/Updater.php:165
+#: src/Updater.php:166
 msgid "The downloaded file of WP Open Builder was altered, so it was not installed. Your site stays as it was."
 msgstr "El archivo descargado de WP Open Builder estaba alterado, así que no se instaló. Tu sitio quedó como estaba."
 
