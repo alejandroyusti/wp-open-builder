@@ -6,7 +6,7 @@
  */
 
 // The tests erase their tables. Without this they would erase the development site.
-putenv( 'WORDPRESS_TABLE_PREFIX=wptests_' );
+putenv( 'WORDPRESS_TABLE_PREFIX=wptests_' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
 
 require_once dirname( __DIR__, 2 ) . '/vendor/yoast/phpunit-polyfills/phpunitpolyfills-autoload.php';
 require_once getenv( 'WP_TESTS_DIR' ) . '/includes/functions.php';

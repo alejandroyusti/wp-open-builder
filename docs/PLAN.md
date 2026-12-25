@@ -4,6 +4,8 @@ Nueve fases en orden. Cada una termina con algo que se puede probar, y no se emp
 
 La primera versión descargable es la 1.0, al final de la fase 8. Hasta entonces el repositorio es público, pero avisa que está en construcción.
 
+**Estado:** fase 0 terminada. Sigue la fase 1.
+
 ## Mapa
 
 | Fase | Resultado | Requisitos |

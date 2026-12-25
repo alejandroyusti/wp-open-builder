@@ -17,6 +17,8 @@ npm run composer install
 
 The site opens at `http://localhost:8893`, with user `admin` and password `password`. Activate WP Open Builder from the Plugins screen.
 
+On Windows, clone the project inside WSL. Installing the PHP libraries through a Windows folder takes many minutes instead of seconds.
+
 ## Check your change
 
 | Command | What it checks |
