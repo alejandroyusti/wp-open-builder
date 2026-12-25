@@ -141,15 +141,15 @@ final class Store {
 	}
 
 	/**
-	 * Runs a save without the HTML filter of WordPress, which breaks the data of the blocks.
-	 * Our content has already passed through the Sanitizer, which is stricter.
+	 * Runs a save without the HTML filter that WordPress applies to the content, which breaks the data of the blocks.
+	 * Our content has already passed through the Sanitizer, which is stricter. The title and the excerpt keep theirs.
 	 *
 	 * @param callable $save Function that saves.
 	 */
 	public static function without_kses( callable $save ): mixed {
 		$active = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
 		if ( $active ) {
-			kses_remove_filters();
+			remove_filter( 'content_save_pre', 'wp_filter_post_kses' );
 		}
 		$before       = self::$saving;
 		self::$saving = true;
@@ -158,7 +158,7 @@ final class Store {
 		} finally {
 			self::$saving = $before;
 			if ( $active ) {
-				kses_init_filters();
+				add_filter( 'content_save_pre', 'wp_filter_post_kses' );
 			}
 		}
 	}
@@ -261,6 +261,8 @@ final class Store {
 							'single'            => true,
 							'revisions_enabled' => post_type_supports( $type, 'revisions' ),
 							'auth_callback'     => '__return_false',
+							// WordPress also copies it from the browser when it keeps a draft on its own.
+							'sanitize_callback' => static fn( mixed $value ): array => is_array( $value ) ? self::clean_settings( $value ) : array(),
 						)
 					);
 				}

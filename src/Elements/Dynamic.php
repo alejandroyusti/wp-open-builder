@@ -7,6 +7,8 @@
 
 namespace WPOpenBuilder\Elements;
 
+use WPOpenBuilder\Ai\Mask;
+
 /**
  * Each source returns text, or an image as id and url. The element decides how to use it.
  */
@@ -168,7 +170,7 @@ final class Dynamic {
 	 */
 	private static function raw_field( string $key ): mixed {
 		$post_id = (int) get_the_ID();
-		if ( '' === $key || ! $post_id || is_protected_meta( $key, 'post' ) ) {
+		if ( '' === $key || ! $post_id || is_protected_meta( $key, 'post' ) || ( Renderer::$safe && Mask::is_secret( $key ) ) ) {
 			return '';
 		}
 		return function_exists( 'get_field' ) ? get_field( $key, $post_id ) : get_post_meta( $post_id, $key, true );

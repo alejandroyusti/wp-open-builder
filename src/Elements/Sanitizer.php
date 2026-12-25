@@ -67,7 +67,7 @@ final class Sanitizer {
 
 			if ( Tree::FOREIGN === $node['type'] ) {
 				$raw = (string) ( $attrs['raw'] ?? '' );
-				if ( $strict && str_contains( $raw, '<!-- wp:wob/' ) ) {
+				if ( $strict && str_contains( $raw, 'wp:wob/' ) ) {
 					// Our own elements have to come in as such, where every value is checked.
 					$issues[] = self::issue( 'hidden_element', $id );
 					continue;

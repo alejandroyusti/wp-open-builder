@@ -45,16 +45,19 @@ El nivel nunca da más de lo que ya permite el usuario de WordPress que autoriz�
 
 - Se dan en WordPress, con sesión de persona y permiso suficiente. La credencial de una IA no puede verlas como propias ni resolverlas.
 - Se aprueba la acción exacta, con sus datos. Vale una vez y caduca. La ejecuta WordPress, no la IA.
+- No se puede aprobar lo que pidió una conexión en pausa o caducada.
 - La pantalla explica en palabras simples qué va a pasar y si la conexión estaba en modo cauteloso.
 
 ### Además
 
-- **Salida de datos:** un correo o webhook nuevo pide aprobación. Las descargas no llegan a redes privadas ni siguen redirecciones hacia ellas.
+- **Salida de datos:** un correo o webhook nuevo pide aprobación. Las descargas no llegan a redes privadas ni siguen redirecciones hacia ellas, y en modo cauteloso piden aprobación, porque una dirección también puede llevarse datos.
 - **Lo que escribe la IA:** se limpia siempre, aunque el usuario tenga permiso para HTML sin filtrar.
 - **Archivos:** SVG saneados. Plugins y temas, solo desde WordPress.org.
 - **Límites:** cantidad de cambios por minuto y por lote. Al superarlos, la conexión se pausa y avisa.
 - **Botón de pausa:** corta todas las conexiones de inmediato.
-- **Otras puertas:** el token solo sirve en nuestra ruta MCP. Las capacidades de otros plugins están apagadas hasta que el administrador las habilite, y pasan por esta misma capa.
+- **Vista previa de una página:** para una IA se dibuja sin comentarios, sin shortcodes y sin bloques de otros plugins. Podrían traer texto de desconocidos o hacer algo al dibujarse.
+- **Deshacer:** devuelve solo lo que cambió esa acción, exige los permisos de hoy y vuelve a pedir aprobación si era delicada.
+- **Otras puertas:** el token solo sirve en nuestra ruta MCP. Se comprueba al entrar y otra vez cuando WordPress ya decidió qué ruta va a usar, porque la lee de varios lugares. Las capacidades de otros plugins están apagadas hasta que el administrador las habilite, y pasan por esta misma capa.
 - **Datos personales y claves:** enmascarados en lo que lee la IA y en el registro.
 
 ## Consecuencias

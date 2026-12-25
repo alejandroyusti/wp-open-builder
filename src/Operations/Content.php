@@ -7,6 +7,7 @@
 
 namespace WPOpenBuilder\Operations;
 
+use WPOpenBuilder\Ai\Connection;
 use WPOpenBuilder\Ai\Untrusted;
 use WPOpenBuilder\Document\Revision;
 use WPOpenBuilder\Document\Store;
@@ -212,6 +213,8 @@ final class Content {
 					'alt'      => $text,
 					'caption'  => $text,
 				),
+				// After reading strangers, an address can be a way to take data out.
+				'sensitive'   => static fn( array $input ): bool => isset( $input['url'] ) && Connection::current()?->is_cautious(),
 				'can'         => static fn(): bool => current_user_can( 'upload_files' ),
 				'run'         => array( self::class, 'upload' ),
 				/* translators: %s: name or address of a file. */
@@ -727,6 +730,9 @@ final class Content {
 	public static function upload( array $input, Context $context ): array|\WP_Error {
 		$name = $input['filename'] ?? wp_basename( (string) wp_parse_url( $input['url'] ?? '', PHP_URL_PATH ) );
 		if ( isset( $input['url'] ) ) {
+			if ( $context->dry_run ) {
+				return array( 'url' => esc_url_raw( $input['url'] ) );
+			}
 			$answer = Net::request(
 				$input['url'],
 				array(

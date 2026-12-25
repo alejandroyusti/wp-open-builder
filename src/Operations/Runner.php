@@ -221,6 +221,10 @@ final class Runner {
 			return self::explain( $allowed );
 		}
 		$definition = (array) self::get( $name );
+		$input      = self::valid( $definition, $input );
+		if ( is_wp_error( $input ) ) {
+			return self::explain( $input );
+		}
 		$connection = Connection::current();
 		$dry_run    = $definition['writes'] && ! empty( $input['dry_run'] );
 		unset( $input['dry_run'] );
@@ -262,16 +266,13 @@ final class Runner {
 	 */
 	public static function execute( string $name, array $input, Context $context ): array|\WP_Error {
 		$definition = (array) self::get( $name );
-		$schema     = array( 'default' => null ) + self::schema( $definition );
 		if ( $context->dry_run && ! empty( $definition['foreign'] ) ) {
 			return new \WP_Error( 'no_dry_run', __( 'This ability belongs to another plugin and cannot be tried without doing it.', 'wp-open-builder' ), array( 'status' => 400 ) );
 		}
-		$valid      = rest_validate_value_from_schema( $input, $schema, 'input' );
-		if ( is_wp_error( $valid ) ) {
-			return $valid;
+		$input = self::valid( $definition, $input );
+		if ( is_wp_error( $input ) ) {
+			return $input;
 		}
-		// WordPress checks the types but does not convert them: "1" is a valid number for it.
-		$input = (array) rest_sanitize_value_from_schema( $input, $schema );
 		foreach ( $definition['input'] as $key => $property ) {
 			if ( isset( $property['default'] ) ) {
 				$input[ $key ] ??= $property['default'];
@@ -294,6 +295,20 @@ final class Runner {
 			}
 		}
 		return $result;
+	}
+
+	/**
+	 * Checks the input against its schema.
+	 *
+	 * @param array $definition Operation.
+	 * @param array $input      Input.
+	 * @return array|\WP_Error The input with the right types.
+	 */
+	private static function valid( array $definition, array $input ): array|\WP_Error {
+		$schema = array( 'default' => null ) + self::schema( $definition );
+		$valid  = rest_validate_value_from_schema( $input, $schema, 'input' );
+		// WordPress checks the types but does not convert them: "1" is a valid number for it.
+		return is_wp_error( $valid ) ? $valid : (array) rest_sanitize_value_from_schema( $input, $schema );
 	}
 
 	/**

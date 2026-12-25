@@ -66,7 +66,8 @@ final class Access {
 	public static function only_content( array $before, array $after ): true|\WP_Error {
 		$old = Tree::index( $before );
 		$new = Tree::index( $after );
-		$ok  = array_keys( $old ) === array_keys( $new );
+		// With a repeated id, one of the two would stay out of the comparison.
+		$ok = array_keys( $old ) === array_keys( $new ) && count( $new ) === self::count( $after );
 		foreach ( $ok ? $new : array() as $id => $item ) {
 			$previous = $old[ $id ];
 			if ( $item['parent'] !== $previous['parent'] || $item['node']['type'] !== $previous['node']['type'] ) {
@@ -89,6 +90,30 @@ final class Access {
 	}
 
 	/**
+	 * How many elements there are.
+	 *
+	 * @param array $nodes Nodes.
+	 */
+	private static function count( array $nodes ): int {
+		return array_sum( array_map( static fn( array $node ): int => 1 + self::count( $node['children'] ?? array() ), $nodes ) );
+	}
+
+	/**
+	 * Takes away the elements of the builder that were not there, leaving their text.
+	 *
+	 * @param string $content New content.
+	 * @param string $stored  Content that the entry had.
+	 */
+	private static function without_new_elements( string $content, string $stored ): string {
+		do {
+			$before  = $content;
+			$content = (string) preg_replace_callback( '#<!--\s*/?wp:wob/.*?-->#s', static fn( array $found ): string => str_contains( $stored, $found[0] ) ? $found[0] : '', $content );
+			// What is left of one piece could make another one.
+		} while ( $before !== $content );
+		return $content;
+	}
+
+	/**
 	 * Attributes of an element that hold content, as keys. Where a form sends its data is not content.
 	 *
 	 * @param string $type Block name.
@@ -104,14 +129,46 @@ final class Access {
 		add_filter(
 			'wp_insert_post_data',
 			static function ( array $data, array $given ): array {
-				$id = (int) ( $given['ID'] ?? 0 );
-				if ( $id && ! Store::is_saving() && is_user_logged_in() && 'full' !== self::mode() && Store::is_document( $id ) ) {
-					$data['post_content'] = wp_slash( (string) get_post_field( 'post_content', $id, 'raw' ) );
+				if ( Store::is_saving() || ! is_user_logged_in() || 'full' === self::mode() ) {
+					return $data;
 				}
+				// A copy of the history follows the rules of its entry.
+				$id     = (int) ( 'revision' === $data['post_type'] ? $data['post_parent'] : $given['ID'] ?? 0 );
+				$stored = $id ? wp_slash( (string) get_post_field( 'post_content', $id, 'raw' ) ) : '';
+
+				$data['post_content'] = $id && Store::is_document( $id ) ? $stored : self::without_new_elements( $data['post_content'], $stored );
 				return $data;
 			},
 			99,
 			2
+		);
+		// WordPress also takes the settings of the page from the browser when it keeps a draft, and from there to the page.
+		add_action(
+			'wp_creating_autosave',
+			static function ( array $copy ): void {
+				if ( 'full' !== self::mode() ) {
+					$settings = get_post_meta( (int) $copy['post_parent'], '_wob_settings', true );
+					update_metadata( 'post', (int) $copy['ID'], '_wob_settings', wp_slash( $settings ? $settings : array() ) );
+				}
+			},
+			99
+		);
+		$skip = static fn( array $keys ): array => array_diff( $keys, array( '_wob_settings' ) );
+		add_action(
+			'wp_restore_post_revision',
+			static function () use ( $skip ): void {
+				if ( 'full' !== self::mode() ) {
+					add_filter( 'wp_post_revision_meta_keys', $skip );
+				}
+			},
+			1
+		);
+		add_action(
+			'wp_restore_post_revision',
+			static function () use ( $skip ): void {
+				remove_filter( 'wp_post_revision_meta_keys', $skip );
+			},
+			99
 		);
 	}
 }

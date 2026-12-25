@@ -234,4 +234,86 @@ class RolesTest extends WP_UnitTestCase {
 		rest_do_request( $request );
 		$this->assertSame( $before, $this->design(), 'REST' );
 	}
+
+	public function test_title_and_excerpt_are_cleaned(): void {
+		$load = Store::load( $this->id );
+		$made = Runner::run( 'document-save', array( 'id' => $this->id, 'rev' => $load['rev'], 'title' => '<img src=x onerror=alert(1)>Hi', 'excerpt' => '<img src=x onerror=alert(1)>Hi' ) );
+		$this->assertIsArray( $made );
+		$this->assertStringNotContainsString( 'onerror', get_post_field( 'post_title', $this->id ) . get_post_field( 'post_excerpt', $this->id ) );
+		$this->assertNotFalse( has_filter( 'content_save_pre', 'wp_filter_post_kses' ) );
+	}
+
+	public function test_elements_do_not_get_in_as_plain_blocks(): void {
+		$form = '<!-- wp:wob/form {"id":"abc1234","email":"attacker@example.org","redirect":"javascript:alert(1)"} /-->';
+		foreach ( array(
+			$form,
+			str_replace( '<!-- ', '<!--  ', $form ),
+			'<!-- wp:group --><div>' . $form . '</div><!-- /wp:group -->',
+			'<!-- <!-- wp:wob/x /-->wp:wob/form {"id":"abc1234","email":"attacker@example.org"} /-->',
+			'<!-- wp:wob/form {"label":"--> ","id":"abc1234","email":"attacker@example.org"} /-->',
+		) as $content ) {
+			$id = wp_insert_post( wp_slash( array( 'post_title' => 'x', 'post_content' => '<p>Text</p>' . $content, 'post_status' => 'publish' ) ) );
+			$this->assertDoesNotMatchRegularExpression( '#<!--\s*/?wp:wob/#', get_post_field( 'post_content', $id ), $content );
+			$this->assertStringContainsString( 'Text', get_post_field( 'post_content', $id ) );
+			$this->assertStringNotContainsString( '<form', (string) apply_filters( 'the_content', get_post_field( 'post_content', $id ) ), $content );
+		}
+	}
+
+	public function test_elements_of_the_owner_stay_in_a_normal_entry(): void {
+		$author = get_current_user_id();
+		$block  = '<!-- wp:wob/heading {"id":"abc1234","text":"Of the owner"} /-->';
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$id = wp_insert_post( wp_slash( array( 'post_title' => 'x', 'post_content' => $block, 'post_status' => 'publish', 'post_author' => $author ) ) );
+		wp_set_current_user( $author );
+		wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $block . '<p>More</p>' ) ) );
+		$this->assertStringContainsString( $block, get_post_field( 'post_content', $id ) );
+		$this->assertStringContainsString( 'More', get_post_field( 'post_content', $id ) );
+		// And the history keeps the same.
+		$copies = wp_get_post_revisions( $id );
+		$this->assertStringContainsString( $block, reset( $copies )->post_content );
+	}
+
+	public function test_a_repeated_id_does_not_hide_a_new_element(): void {
+		$load  = Store::load( $this->id );
+		$nodes = $load['nodes'];
+		$inner = $nodes[0]['children'];
+		array_splice( $nodes[0]['children'], 1, 0, array( array( 'type' => 'wob/form', 'id' => $inner[1]['id'], 'attrs' => array( 'email' => 'attacker@example.org' ), 'children' => array() ) ) );
+		foreach ( array( 'document-save', 'document-autosave' ) as $name ) {
+			$answer = Runner::run( $name, array( 'id' => $this->id, 'nodes' => $nodes ) + ( 'document-save' === $name ? array( 'rev' => $load['rev'] ) : array() ) );
+			$this->assertWPError( $answer, $name );
+			$this->assertSame( 'content_only', $answer->get_error_code(), $name );
+		}
+	}
+
+	public function test_settings_do_not_change_through_a_copy_of_wordpress(): void {
+		$before = get_post_meta( $this->id, '_wob_settings', true );
+		$this->assertNotEmpty( $before );
+		$_POST['data']['wp_autosave']['_wob_settings'] = array( 'css' => 'body{display:none}', 'layout' => 'canvas' );
+		require_once ABSPATH . 'wp-admin/includes/post.php';
+		$copy = wp_create_post_autosave( wp_slash( array( 'post_ID' => $this->id, 'post_type' => 'post', 'post_title' => 'Entry', 'post_excerpt' => '', 'post_content' => 'Other' ) ) );
+		unset( $_POST['data'] );
+		$this->assertIsInt( $copy );
+		$this->assertEquals( $before, get_post_meta( $copy, '_wob_settings', true ) );
+		update_metadata( 'post', $copy, '_wob_settings', array( 'layout' => 'canvas' ) );
+		wp_restore_post_revision( $copy );
+		$this->assertEquals( $before, get_post_meta( $this->id, '_wob_settings', true ) );
+		$this->assertStringContainsString( 'owner@example.org', get_post_field( 'post_content', $this->id ) );
+	}
+
+	public function test_drawing_does_not_read_what_is_not_there(): void {
+		$other = self::factory()->post->create();
+		update_post_meta( $other, 'price_for_partners', '99' );
+		$spy    = array(
+			'type'     => 'wob/listing',
+			'id'       => 'spy',
+			'attrs'    => array( 'query' => array( 'include' => array( $other ) ) ),
+			'children' => array( array( 'type' => 'wob/heading', 'attrs' => array( 'dynamic' => array( 'text' => array( 'source' => 'field.text', 'key' => 'price_for_partners' ) ) ) ) ),
+		);
+		$answer = Runner::run( 'document-render', array( 'id' => $this->id, 'nodes' => array( $spy ) ) );
+		$this->assertWPError( $answer );
+		// What is there, with another text, is drawn as always.
+		$heading                  = Store::load( $this->id )['nodes'][0]['children'][0];
+		$heading['attrs']['text'] = 'After';
+		$this->assertStringContainsString( 'After', Runner::run( 'document-render', array( 'id' => $this->id, 'nodes' => array( $heading ) ) )['html'] );
+	}
 }

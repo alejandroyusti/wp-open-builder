@@ -153,6 +153,32 @@ test( 'attacks on the connection do not work', async ( { page, playwright, baseU
 	for ( const path of [ '/wp-json/wp/v2/users/me', '/wp-json/wp/v2/settings', '/wp-json/wp-abilities/v1/abilities', '/wp-json/batch/v1' ] ) {
 		expect( ( await ai.get( path, { headers: bearer } ) ).ok(), path ).toBe( false );
 	}
+	// WordPress also takes the route from other places, so an address can look like ours and be another one.
+	const intruder = 'intruder' + randomBytes( 4 ).toString( 'hex' );
+	const user = { username: intruder, email: `${ intruder }@example.org`, password: randomBytes( 12 ).toString( 'hex' ), roles: 'administrator' };
+	const disguised = [
+		await ai.post( MCP, { headers: bearer, form: { rest_route: '/wp/v2/users', ...user } } ),
+		await ai.post( `${ MCP }?rest_route=/wp/v2/users`, { headers: bearer, form: user } ),
+		await ai.post( '/?rest_route=/wob/v1/mcp', { headers: bearer, form: { rest_route: '/wp/v2/users', ...user } } ),
+		await ai.get( `${ MCP }?rest_route=/wp/v2/users/me&context=edit`, { headers: bearer } ),
+	];
+	const nonce = await ( await page.request.get( '/wp-admin/admin-ajax.php?action=rest-nonce' ) ).text();
+	const users = await page.request.get( `/wp-json/wp/v2/users?context=edit&search=${ intruder }`, { headers: { 'X-WP-Nonce': nonce } } );
+	expect.soft( ( await users.json() ).length, 'an AI cannot create users' ).toBe( 0 );
+	for ( const [ at, answer ] of disguised.entries() ) {
+		expect.soft( await answer.text(), `disguised ${ at }` ).not.toContain( '"capabilities"' );
+	}
+	// Nor does it open the screen where a person approves, or the administration.
+	const screen = await ai.get( address( client.client_id, third.challenge, { rest_route: '/wob/v1/mcp' } ), { headers: bearer } );
+	expect.soft( await screen.text(), 'an AI cannot approve itself' ).not.toContain( 'type="radio"' );
+	for ( const path of [ '/wp-admin/admin-ajax.php?action=rest-nonce&rest_route=/wob/v1/mcp', '/wp-admin/profile.php?rest_route=/wob/v1/mcp' ] ) {
+		const answer = await ai.get( path, { headers: bearer, maxRedirects: 0 } );
+		expect.soft( answer.status(), path ).not.toBe( 200 );
+	}
+	// Sites without pretty addresses do use that parameter on the front page.
+	const plain = await ai.post( '/?rest_route=/wob/v1/mcp', { headers: bearer, data: { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } } } } );
+	expect( plain.status() ).toBe( 200 );
+
 	const { call } = await session( ai, `Bearer ${ token }` );
 	for ( const name of [ 'approval-decide', 'connection-update', 'ai-pause', 'password-create', 'ai-setup' ] ) {
 		const tried = await call( 'operation-run', { name, input: { id: 1, approve: true, status: 'active', paused: false, name: 'x', level: 'admin', on: true } } );

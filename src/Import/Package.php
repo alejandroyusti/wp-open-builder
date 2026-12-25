@@ -63,6 +63,9 @@ final class Package {
 	 */
 	private array $undo = array();
 
+	/** Bytes that can still come out of the file. The size that it declares can be a lie. */
+	private int $left = self::MAX_SIZE;
+
 	/**
 	 * Folder of the files that come and go. They are removed after a day.
 	 */
@@ -96,6 +99,15 @@ final class Package {
 	}
 
 	/**
+	 * Types of content that a package can have.
+	 *
+	 * @return string[]
+	 */
+	private static function types(): array {
+		return array_values( array_diff( array_merge( get_post_types( array( 'public' => true ) ), Store::OWN_TYPES ), array( 'attachment' ) ) );
+	}
+
+	/**
 	 * Makes a package.
 	 *
 	 * @param array $input Has ids (empty for everything made with the builder), title, and private (keeps the addresses that the forms send to).
@@ -108,7 +120,7 @@ final class Package {
 		$whole   = empty( $input['ids'] );
 		$pending = $whole ? get_posts(
 			array(
-				'post_type'      => array_merge( array_values( get_post_types( array( 'public' => true ) ) ), Store::OWN_TYPES ),
+				'post_type'      => self::types(),
 				'post_status'    => self::STATUS,
 				'meta_key'       => '_wob_version', // phpcs:ignore WordPress.DB.SlowDBQuery
 				'posts_per_page' => 1000, // phpcs:ignore WordPress.WP.PostsPerPage
@@ -394,7 +406,7 @@ final class Package {
 				static fn( array $entry ): array => array(
 					'title' => $entry['title'],
 					'type'  => get_post_type_object( $entry['type'] )->label ?? $entry['type'],
-					'known' => post_type_exists( $entry['type'] ),
+					'known' => in_array( $entry['type'], self::types(), true ),
 				),
 				$manifest['entries']
 			),
@@ -472,7 +484,8 @@ final class Package {
 		$ready = array();
 		foreach ( $manifest['entries'] as $entry ) {
 			$this->report->where = $entry['title'];
-			if ( ! post_type_exists( $entry['type'] ) ) {
+			// Only what a package can really have: others are the inside of WordPress and of the plugins.
+			if ( ! in_array( $entry['type'], self::types(), true ) ) {
 				/* translators: %s: type of content. */
 				$this->report->add( 'lost', sprintf( __( 'Entry of the type "%s", which does not exist on this site', 'wp-open-builder' ), $entry['type'] ) );
 				continue;
@@ -579,7 +592,7 @@ final class Package {
 				'page_for_posts' => $this->map['entry'][ (int) ( $manifest['site']['posts'] ?? 0 ) ] ?? (int) get_option( 'page_for_posts' ),
 			);
 			foreach ( $values as $name => $value ) {
-				$this->undo[] = Undo::option( $name );
+				$this->undo[] = Undo::option( $name, $value );
 				update_option( $name, $value );
 			}
 		}
@@ -598,6 +611,9 @@ final class Package {
 	private function media( \ZipArchive $zip, array $file ): void {
 		$id   = (int) ( $file['id'] ?? 0 );
 		$name = wp_basename( (string) ( $file['file'] ?? '' ) );
+		if ( isset( $this->map['media'][ $id ] ) ) {
+			return;
+		}
 		$path = $this->extract( $zip, "media/$id/$name" );
 		$new  = '' === $path ? new \WP_Error( 'missing' ) : Content::keep( $path, $name );
 		if ( ! is_int( $new ) ) {
@@ -639,8 +655,8 @@ final class Package {
 		if ( ! $into ) {
 			return '';
 		}
-		// The size that the file declares can be a lie, so the limit is on what really comes out.
-		$size = stream_copy_to_stream( $from, $into, self::MAX_SIZE );
+		$size        = (int) stream_copy_to_stream( $from, $into, max( 0, $this->left ) );
+		$this->left -= $size;
 		fclose( $into ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		fclose( $from ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		return $size ? $path : '';
@@ -797,7 +813,7 @@ final class Package {
 	private function classify( int $id, array $terms ): void {
 		foreach ( array_filter( $terms, 'is_array' ) as $taxonomy => $list ) {
 			$ids = array();
-			foreach ( taxonomy_exists( $taxonomy ) && is_object_in_taxonomy( (string) get_post_type( $id ), $taxonomy ) ? $list : array() as $slug => $name ) {
+			foreach ( ( get_taxonomy( $taxonomy )->public ?? false ) && is_object_in_taxonomy( (string) get_post_type( $id ), $taxonomy ) ? $list : array() as $slug => $name ) {
 				$term = get_term_by( 'slug', sanitize_title( (string) $slug ), $taxonomy );
 				if ( ! $term ) {
 					$term = wp_insert_term( wp_slash( sanitize_text_field( (string) $name ) ), $taxonomy, array( 'slug' => sanitize_title( (string) $slug ) ) );

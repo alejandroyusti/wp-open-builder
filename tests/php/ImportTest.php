@@ -265,4 +265,56 @@ class ImportTest extends WP_UnitTestCase {
 		$html       = (string) apply_filters( 'the_content', get_post_field( 'post_content', $answer['pages'][0]['id'] ) );
 		$this->assertStringNotContainsString( 'steal', $html );
 	}
+
+	/** A file with a piece of HTML. */
+	private static function with_script(): string {
+		return (string) wp_json_encode(
+			array(
+				'type'    => 'page',
+				'version' => '0.4',
+				'content' => array(
+					array(
+						'elType'     => 'widget',
+						'widgetType' => 'html',
+						'settings'   => array( 'html' => '<p>Hi</p><script>steal()</script>' ),
+					),
+				),
+			)
+		);
+	}
+
+	public function test_scripts_of_a_file_only_stay_if_it_is_yours(): void {
+		$input  = array( 'data' => self::with_script() );
+		$answer = Runner::run( 'import-run', $input );
+		$this->assertStringNotContainsString( 'steal', get_post_field( 'post_content', $answer['pages'][0]['id'] ) );
+		$this->assertStringContainsString( 'Scripts', implode( ' ', self::lost( $answer ) ) );
+		$mine = Runner::run( 'import-run', $input + array( 'trust' => true ) );
+		$this->assertStringContainsString( 'steal', get_post_field( 'post_content', $mine['pages'][0]['id'] ) );
+		$this->assertStringNotContainsString( 'Scripts', implode( ' ', self::lost( $mine ) ) );
+	}
+
+	public function test_a_file_does_not_create_objects(): void {
+		$file = array(
+			'context'          => 'et_builder',
+			'data'             => array( '1' => '[et_pb_section][et_pb_row][et_pb_column type="4_4"][et_pb_text]Hi[/et_pb_text][/et_pb_column][/et_pb_row][/et_pb_section]' ),
+			'presets'          => serialize( new WobTestBomb() ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+			'global_variables' => serialize( new WobTestBomb() ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+		);
+		WobTestBomb::$went_off = 0;
+		$answer                = Runner::run( 'import-run', array( 'data' => (string) wp_json_encode( $file ) ) );
+		$this->assertIsArray( $answer );
+		$this->assertSame( 0, WobTestBomb::$went_off );
+	}
+}
+
+/**
+ * An object that notices when it is created from data.
+ */
+class WobTestBomb { // phpcs:ignore
+
+	public static int $went_off = 0;
+
+	public function __wakeup(): void {
+		++self::$went_off;
+	}
 }

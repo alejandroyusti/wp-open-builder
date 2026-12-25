@@ -175,8 +175,8 @@ final class Documents {
 			'document-create',
 			array(
 				'label'        => __( 'Create a document', 'wp-open-builder' ),
-				'description'  => 'Creates a page or entry with the builder, from HTML and CSS. Write normal semantic HTML with classes and one style sheet with media queries: the builder turns it into elements that people can edit. Reuse the colors and fonts of the site with var(--wob-...), see design-get. It is a draft unless you say another status.',
-				'level'        => static fn( array $input ): string => in_array( $input['status'] ?? 'draft', self::PUBLIC, true ) ? 'publish' : 'draft',
+				'description'  => 'Creates a page or entry with the builder, from HTML and CSS. Write normal semantic HTML with classes and one style sheet with media queries: the builder turns it into elements that people can edit. Reuse the colors and fonts of the site with var(--wob-...), see design-get. It is a draft unless you say another status. Templates, components, popups and library designs are the opposite: they are published unless you say "draft".',
+				'level'        => static fn( array $input ): string => in_array( $input['status'] ?? ( in_array( $input['type'] ?? 'page', Store::OWN_TYPES, true ) ? 'publish' : 'draft' ), self::PUBLIC, true ) ? 'publish' : 'draft',
 				'tool'         => true,
 				'input'        => array(
 					'type'    => array(
@@ -294,6 +294,7 @@ final class Documents {
 				),
 				'required'    => array( 'id', 'revision' ),
 				'can'         => $can_edit,
+				'destinations' => static fn( array $input ): array => Destinations::in( Tree::parse( (string) get_post_field( 'post_content', (int) $input['revision'], 'raw' ) ) ),
 				'run'         => array( self::class, 'restore' ),
 				/* translators: %s: title of a page. */
 				'summary'     => $named( __( 'Go back to an older version of "%s"', 'wp-open-builder' ) ),
@@ -521,6 +522,11 @@ final class Documents {
 	private static function store( array $input, array $nodes, Context $context ): array|\WP_Error {
 		$id     = (int) $input['id'];
 		$before = Store::load( $id );
+		foreach ( $context->strict() ? array( 'title', 'excerpt' ) : array() as $field ) {
+			if ( isset( $input[ $field ] ) ) {
+				$input[ $field ] = sanitize_textarea_field( $input[ $field ] );
+			}
+		}
 		if ( 'full' !== Access::mode() ) {
 			$allowed = Access::only_content( $before['nodes'], $nodes );
 			if ( is_wp_error( $allowed ) ) {
@@ -612,11 +618,19 @@ final class Documents {
 	 *
 	 * @param array   $input   Input.
 	 * @param Context $context Context.
+	 * @return array|\WP_Error
 	 */
-	public static function render( array $input, Context $context ): array {
+	public static function render( array $input, Context $context ): array|\WP_Error {
 		global $post;
-		$id    = (int) $input['id'];
-		$nodes = isset( $input['nodes'] ) ? Sanitizer::nodes( $input['nodes'], $context->issues, $context->strict() ) : Store::load( $id )['nodes'];
+		$id     = (int) $input['id'];
+		$stored = Store::load( $id )['nodes'];
+		$nodes  = isset( $input['nodes'] ) ? Sanitizer::nodes( $input['nodes'], $context->issues, $context->strict() ) : $stored;
+		foreach ( 'full' === Access::mode() ? array() : $nodes as $node ) {
+			$allowed = Access::only_content( array_filter( array( Tree::find( $stored, $node['id'] ) ) ), array( $node ) );
+			if ( is_wp_error( $allowed ) ) {
+				return $allowed;
+			}
+		}
 		// Dynamic data needs to know which entry it is about.
 		$before = $post;
 		$post   = get_post( \WPOpenBuilder\Site\Templates::sample( $id ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
@@ -625,12 +639,23 @@ final class Documents {
 		}
 		$editing           = Renderer::$editing;
 		Renderer::$editing = ! empty( $input['editing'] );
+		// Comments are read with comment-list, which marks them, and a shortcode can do anything.
+		$comments = static fn( mixed $data, \WP_Comment_Query $query ): array|int => empty( $query->query_vars['count'] ) ? array() : 0;
+		$tags     = static fn( mixed $output, string $tag ): string => "[$tag]";
+		if ( $context->connection ) {
+			Renderer::$safe = true;
+			add_filter( 'comments_pre_query', $comments, 99, 2 );
+			add_filter( 'pre_do_shortcode_tag', $tags, 99, 2 );
+		}
 		try {
 			return array(
 				'html' => Renderer::nodes( $nodes ),
 				'css'  => Compiler::document( $nodes ),
 			);
 		} finally {
+			Renderer::$safe = false;
+			remove_filter( 'comments_pre_query', $comments, 99 );
+			remove_filter( 'pre_do_shortcode_tag', $tags, 99 );
 			Renderer::$editing = $editing;
 			$post              = $before; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 		}
@@ -649,6 +674,10 @@ final class Documents {
 		$post  = get_post( $id );
 		if ( ! $post || $context->dry_run ) {
 			return array( 'id' => $id );
+		}
+		$allowed = 'full' === Access::mode() ? true : Access::only_content( Store::load( $id )['nodes'], $nodes );
+		if ( is_wp_error( $allowed ) ) {
+			return $allowed;
 		}
 		$saved = Store::without_kses(
 			static fn() => wp_create_post_autosave(

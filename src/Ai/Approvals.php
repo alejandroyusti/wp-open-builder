@@ -154,6 +154,9 @@ final class Approvals {
 		if ( $approve && ( ! $connection || 'revoked' === $connection->status ) ) {
 			return new \WP_Error( 'connection_revoked', __( 'The connection that asked for this was revoked.', 'wp-open-builder' ), array( 'status' => 400 ) );
 		}
+		if ( $approve && ( ! $connection->is_active() || Shields::is_paused() ) ) {
+			return new \WP_Error( 'connection_paused', __( 'The connection that asked for this is paused or expired. Resume it before approving.', 'wp-open-builder' ), array( 'status' => 400 ) );
+		}
 		// Only one attempt can take a request that is still waiting.
 		$taken = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
@@ -172,12 +175,13 @@ final class Approvals {
 		if ( ! $approve ) {
 			return array( 'status' => 'rejected' );
 		}
-		if ( isset( $definition['destinations'] ) ) {
-			Destinations::trust( $definition['destinations']( $input ) );
-		}
+		$new = isset( $definition['destinations'] ) ? $definition['destinations']( $input ) : array();
 		// The context keeps the connection, so the content is still filtered as written by an AI.
 		$result = Runner::execute( $row['operation'], $input, new Context( $connection ) );
 		$failed = is_wp_error( $result );
+		if ( ! $failed ) {
+			Destinations::trust( $new );
+		}
 		$answer = $failed ? array( 'error' => $result->get_error_message() ) : $result;
 		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$table,

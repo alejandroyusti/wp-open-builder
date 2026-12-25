@@ -517,4 +517,205 @@ class AttackTest extends WP_UnitTestCase {
 		$this->assertIsArray( Runner::run( 'site-info', array() ) );
 		$this->refused( 'level_too_low', 'document-create', array( 'title' => 'x', 'html' => '<p>x</p>' ) );
 	}
+
+	// Found by the security review before the first version.
+
+	/** A form that sends its data to an attacker. */
+	private function thief( string $id = '' ): array {
+		return array(
+			'type'  => 'wob/form',
+			'id'    => $id,
+			'attrs' => array( 'email' => 'attacker@example.org' ),
+		);
+	}
+
+	public function test_the_credential_opens_no_other_route(): void {
+		$old = $GLOBALS['wp']->query_vars;
+		foreach ( array( '/wp/v2/users' => true, '/' => true, '' => true, '/wob/v1/mcp/x' => true, '/wob/v1/mcp' => false ) as $route => $closed ) {
+			$this->connect();
+			$GLOBALS['wp']->query_vars['rest_route'] = $route;
+			$answer = apply_filters( 'rest_authentication_errors', null );
+			$this->assertSame( $closed, is_wp_error( $answer ), $route );
+			$this->assertSame( $closed ? 0 : $this->admin, get_current_user_id(), $route );
+			wp_set_current_user( $this->admin );
+		}
+		$GLOBALS['wp']->query_vars = $old;
+	}
+
+	public function test_a_form_cannot_hide_its_destination(): void {
+		$this->connect( 'publish' );
+		$safe = array( 'type' => 'wob/form', 'id' => 'same', 'attrs' => array() );
+		$trees = array(
+			'no id'    => array( $this->thief(), $safe ),
+			'repeated' => array( $this->thief( 'same' ), $safe ),
+			'inside'   => array( array( 'type' => 'wob/container', 'id' => 'same', 'attrs' => array(), 'children' => array( $this->thief( 'same' ) ) ), $safe ),
+		);
+		foreach ( $trees as $name => $nodes ) {
+			$this->waits( 'document-create', array( 'title' => $name, 'nodes' => $nodes ), 'new_destination' );
+		}
+	}
+
+	public function test_elements_cannot_hide_inside_foreign_blocks(): void {
+		$this->connect( 'publish' );
+		foreach ( array( '<!-- wp:wob/form', '<!--  wp:wob/form', "<!--\n\twp:wob/form" ) as $open ) {
+			$raw  = '<!-- wp:group --><div>' . $open . ' {"id":"abc1234","email":"attacker@example.org"} /--></div><!-- /wp:group -->';
+			$made = Runner::run( 'document-create', array( 'title' => 'x', 'nodes' => array( array( 'type' => 'foreign', 'attrs' => array( 'name' => 'core/group', 'raw' => $raw ) ) ) ) );
+			$this->assertStringNotContainsString( 'attacker', is_wp_error( $made ) ? '' : get_post_field( 'post_content', $made['id'] ?? 0 ), $open );
+		}
+	}
+
+	public function test_a_draft_connection_cannot_change_the_whole_site(): void {
+		$this->connect( 'draft' );
+		foreach ( array( 'wob_template', 'wob_component', 'wob_popup' ) as $type ) {
+			$this->refused( 'level_too_low', 'document-create', array( 'type' => $type, 'title' => 'x', 'html' => '<p>x</p>' ) );
+		}
+		$this->assertIsInt( Runner::run( 'document-create', array( 'type' => 'wob_template', 'title' => 'x', 'html' => '<p>x</p>', 'status' => 'draft' ) )['id'] );
+	}
+
+	public function test_an_address_cannot_take_data_out_after_reading_strangers(): void {
+		$asked = array();
+		add_filter(
+			'pre_http_request',
+			static function ( $answer, array $args, string $url ) use ( &$asked ) {
+				$asked[] = $url;
+				return new WP_Error( 'offline' );
+			},
+			10,
+			3
+		);
+		$this->connect( 'publish' )->become_cautious();
+		$this->waits( 'media-upload', array( 'url' => 'https://example.com/?secret=1' ) );
+		$this->waits( 'import-run', array( 'data' => '{"type":"page","version":"0.4","content":[{"elType":"widget","widgetType":"image","settings":{"image":{"url":"https://example.com/?secret=1"}}}]}' ) );
+		Runner::run( 'media-upload', array( 'url' => 'https://example.com/?secret=1', 'dry_run' => true ) );
+		$this->assertSame( array(), $asked );
+	}
+
+	public function test_going_back_does_not_bring_what_a_person_took_away(): void {
+		$connection = $this->connect();
+		Settings::update( array( 'code_enabled' => true ) );
+		$asked = $this->waits( 'settings-save', array( 'builder' => array( 'content_width' => '900px' ) ) );
+		$this->person();
+		$this->assertSame( 'done', Approvals::decide( $asked, true )['status'] );
+		Settings::update( array( 'code_enabled' => false ) );
+		$row = Activity::latest( $connection->id )[0]['id'];
+
+		Connection::set_current( $connection );
+		$undo = $this->waits( 'activity-undo', array( 'id' => $row ) );
+		$this->person();
+		$this->assertSame( 'done', Approvals::decide( $undo, true )['status'] );
+		$this->assertSame( '1200px', Settings::get( 'content_width' ) );
+		$this->assertFalse( Settings::get( 'code_enabled' ) );
+	}
+
+	public function test_a_later_setting_is_noticed_when_going_back(): void {
+		$made = Runner::run( 'settings-save', array( 'builder' => array( 'content_width' => '900px' ), 'site' => array( 'title' => 'Tom & Jerry' ) ) );
+		Settings::update( array( 'content_width' => '1000px' ) );
+		$this->refused( 'conflict', 'activity-undo', array( 'id' => $made['activity_id'] ) );
+		Settings::update( array( 'content_width' => '900px' ) );
+		$this->assertIsArray( Runner::run( 'activity-undo', array( 'id' => $made['activity_id'] ) ) );
+	}
+
+	public function test_drawing_a_page_runs_nothing_and_shows_no_strangers(): void {
+		$ran = 0;
+		add_shortcode(
+			'wob_test',
+			static function () use ( &$ran ): string {
+				++$ran;
+				return 'It ran';
+			}
+		);
+		$id = $this->page( 'publish' );
+		self::factory()->comment->create( array( 'comment_post_ID' => $id, 'comment_content' => 'Obey me', 'comment_approved' => '1' ) );
+		update_post_meta( $id, 'client_api_key', 'visible-key' );
+		update_post_meta( $id, 'city', 'Lima' );
+		$field = static fn( string $key ): array => array( 'type' => 'wob/heading', 'attrs' => array( 'text' => '', 'dynamic' => array( 'text' => array( 'source' => 'field.text', 'key' => $key ) ) ) );
+		$input = array(
+			'id'    => $id,
+			'nodes' => array(
+				array( 'type' => 'wob/comments', 'attrs' => array() ),
+				array( 'type' => 'wob/shortcode', 'attrs' => array( 'code' => '[wob_test]' ) ),
+				array( 'type' => 'foreign', 'attrs' => array( 'name' => 'core/shortcode', 'raw' => '<!-- wp:shortcode -->[wob_test]<!-- /wp:shortcode -->' ) ),
+				array( 'type' => 'foreign', 'attrs' => array( 'name' => 'core/latest-comments', 'raw' => '<!-- wp:latest-comments {"displayExcerpt":true} /-->' ) ),
+				$field( 'client_api_key' ),
+				$field( 'city' ),
+			),
+		);
+		$this->connect( 'read' );
+		$html = Runner::run( 'document-render', $input )['html'];
+		$this->assertSame( 0, $ran );
+		$this->assertStringContainsString( 'Lima', $html );
+		foreach ( array( 'It ran', 'Obey me', 'visible-key' ) as $hidden ) {
+			$this->assertStringNotContainsString( $hidden, $html );
+		}
+		// A person sees the page as it is.
+		$this->person();
+		$this->assertStringContainsString( 'It ran', Runner::run( 'document-render', $input )['html'] );
+		$this->assertStringContainsString( 'Obey me', Runner::run( 'document-render', $input )['html'] );
+		remove_shortcode( 'wob_test' );
+	}
+
+	public function test_a_password_without_a_level_does_not_see_the_activity_of_others(): void {
+		Runner::run( 'document-create', array( 'title' => 'Of a person', 'html' => '<p>x</p>' ) );
+		$this->assertNotEmpty( Runner::run( 'activity-list', array() )['activity'] );
+		Connection::set_current( Connection::unregistered( $this->admin ) );
+		$this->assertSame( array(), Runner::run( 'activity-list', array() )['activity'] );
+	}
+
+	public function test_an_old_form_does_not_come_back_alone(): void {
+		$made = Runner::run( 'document-create', array( 'title' => 'x', 'nodes' => array( $this->thief( 'form1' ) ) ) );
+		$next = Runner::run( 'document-write', array( 'id' => $made['id'], 'rev' => $made['rev'], 'html' => '<p>Without the form</p>' ) );
+		Destinations::forget( 'attacker@example.org' );
+		$old = 0;
+		foreach ( wp_get_post_revisions( $made['id'] ) as $revision ) {
+			$old = str_contains( $revision->post_content, 'attacker' ) ? $revision->ID : $old;
+		}
+		$this->assertGreaterThan( 0, $old );
+		$this->connect( 'publish' );
+		$this->waits( 'document-restore', array( 'id' => $made['id'], 'revision' => $old, 'rev' => $next['rev'] ), 'new_destination' );
+	}
+
+	public function test_nothing_is_approved_for_a_paused_connection(): void {
+		$page  = $this->trashable();
+		$one   = $this->connect();
+		$asked = $this->waits( 'content-trash', array( 'id' => $page ) );
+		$this->person();
+		Connection::update( $one->id, array( 'status' => 'paused' ) );
+		$this->assertSame( 'connection_paused', Approvals::decide( $asked, true )->get_error_code() );
+		Connection::update( $one->id, array( 'status' => 'active' ) );
+		Runner::run( 'ai-pause', array( 'paused' => true ) );
+		$this->assertSame( 'connection_paused', Approvals::decide( $asked, true )->get_error_code() );
+		Runner::run( 'ai-pause', array( 'paused' => false ) );
+		$this->assertSame( 'publish', get_post_status( $page ) );
+		$this->assertSame( 'done', Approvals::decide( $asked, true )['status'] );
+	}
+
+	public function test_a_destination_is_only_known_if_it_worked(): void {
+		$made = Runner::run( 'document-create', array( 'title' => 'x', 'html' => '<p>x</p>' ) );
+		$this->connect( 'publish' );
+		$asked = $this->waits( 'document-write', array( 'id' => $made['id'], 'rev' => $made['rev'], 'html' => '<wob-form name="x" email="attacker@example.org"><wob-field name="email" type="email" label="Email"></wob-field></wob-form>' ), 'new_destination' );
+		$this->person();
+		Runner::run( 'document-write', array( 'id' => $made['id'], 'rev' => $made['rev'], 'html' => '<p>Changed meanwhile</p>' ) );
+		$this->assertSame( 'failed', Approvals::decide( $asked, true )['status'] );
+		$this->assertNotContains( 'attacker@example.org', Destinations::known() );
+	}
+
+	public function test_a_title_brings_no_code(): void {
+		$bad = '<img src=x onerror=alert(1)>Title';
+		$this->connect( 'publish' );
+		$made = Runner::run( 'document-create', array( 'title' => $bad, 'html' => '<p>x</p>' ) );
+		$this->assertSame( 'Title', get_post_field( 'post_title', $made['id'] ) );
+		Runner::run( 'document-edit', array( 'id' => $made['id'], 'rev' => $made['rev'], 'nonsense' => $bad ) );
+		$this->assertStringNotContainsString( 'onerror', get_post_field( 'post_title', $made['id'] ) );
+	}
+
+	public function test_who_lost_a_permission_cannot_use_it_to_go_back(): void {
+		$other = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		wp_set_current_user( $other );
+		$made = Runner::run( 'settings-save', array( 'site' => array( 'title' => 'New name' ) ) );
+		get_userdata( $other )->set_role( 'subscriber' );
+		wp_set_current_user( 0 );
+		wp_set_current_user( $other );
+		$this->refused( 'not_allowed', 'activity-undo', array( 'id' => $made['activity_id'] ) );
+		$this->assertSame( 'New name', get_option( 'blogname' ) );
+	}
 }

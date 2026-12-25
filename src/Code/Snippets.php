@@ -11,7 +11,8 @@ use WPOpenBuilder\Settings;
 use WPOpenBuilder\Site\Templates;
 
 /**
- * Off until an administrator turns it on. If a piece of PHP breaks the site, it is turned off on its own.
+ * Off until an administrator turns it on. If a piece of PHP breaks the site, it is turned off on its own, once a clean
+ * visit confirms it.
  *
  * Pages and the content of entries never run code: only what is in the option of this class does, and only save() writes it.
  */
@@ -182,9 +183,48 @@ final class Snippets {
 			)
 		) as $url ) {
 			wp_remote_get(
-				add_query_arg( 'wob-check', wp_rand(), $url ),
+				add_query_arg( 'wob-check', self::token( $url ), $url ),
 				array(
 					'timeout'   => 15,
+					'sslverify' => false,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Mark of a visit that the site makes to itself. Nobody else can write it.
+	 *
+	 * @param string $url Address.
+	 */
+	private static function token( string $url ): string {
+		return wp_hash( 'wob-check' . wp_parse_url( $url, PHP_URL_PATH ) );
+	}
+
+	/**
+	 * Decides what to do when some code fails.
+	 *
+	 * @param int[]  $ids   Snippets.
+	 * @param string $error Message of PHP.
+	 */
+	private static function failed( array $ids, string $error ): void {
+		// phpcs:disable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput -- They are only compared.
+		$path  = '/' . ltrim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
+		$token = $_GET['wob-check'] ?? '';
+		// phpcs:enable
+		if ( current_user_can( 'manage_options' ) || ( is_string( $token ) && hash_equals( self::token( $path ), $token ) ) ) {
+			self::stop( $ids, $error );
+			return;
+		}
+		// Anyone could make it fail on purpose with odd data. It only stops if it also fails with a clean visit.
+		self::note( $ids, $error );
+		if ( ! get_transient( 'wob_code_check' ) ) {
+			set_transient( 'wob_code_check', 1, MINUTE_IN_SECONDS );
+			wp_remote_get(
+				add_query_arg( 'wob-check', self::token( $path ), \WP_Http::make_absolute_url( $path, home_url() ) ),
+				array(
+					'blocking'  => false,
+					'timeout'   => 1,
 					'sslverify' => false,
 				)
 			);
@@ -223,11 +263,7 @@ final class Snippets {
 	 * @param string $error Message of PHP.
 	 */
 	private static function stop( array $ids, string $error ): void {
-		foreach ( $ids as $id ) {
-			$meta          = (array) get_post_meta( $id, '_wob_snippet', true );
-			$meta['error'] = $error;
-			update_post_meta( $id, '_wob_snippet', wp_slash( $meta ) );
-		}
+		self::note( $ids, $error );
 		global $wpdb;
 		foreach ( $ids as $id ) {
 			// Without hooks: the site is failing right now.
@@ -238,14 +274,28 @@ final class Snippets {
 	}
 
 	/**
-	 * Our own screens never run PHP snippets, so there is always a place to turn them off.
+	 * Writes an error in its snippets, for the screen of the code.
+	 *
+	 * @param int[]  $ids   Snippets.
+	 * @param string $error Message of PHP.
+	 */
+	private static function note( array $ids, string $error ): void {
+		foreach ( $ids as $id ) {
+			$meta          = (array) get_post_meta( $id, '_wob_snippet', true );
+			$meta['error'] = $error;
+			update_post_meta( $id, '_wob_snippet', wp_slash( $meta ) );
+		}
+	}
+
+	/**
+	 * Our own screens never run PHP snippets, so there is always a place to turn them off. Only for who can do it.
 	 */
 	private static function is_refuge(): bool {
 		// phpcs:disable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput -- They are only compared.
 		$page  = $_GET['page'] ?? '';
-		$route = ( $_GET['rest_route'] ?? '' ) . ( $_SERVER['REQUEST_URI'] ?? '' );
+		$route = $_GET['rest_route'] ?? wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
 		// phpcs:enable
-		return ( is_admin() && is_string( $page ) && str_starts_with( $page, 'wob' ) ) || str_contains( $route, 'wp-abilities/v1/abilities/wob/' );
+		return ( ( is_admin() && is_string( $page ) && str_starts_with( $page, 'wob' ) ) || str_contains( is_string( $route ) ? $route : '', 'wp-abilities/v1/abilities/wob/' ) ) && current_user_can( 'manage_options' );
 	}
 
 	/**
@@ -266,7 +316,7 @@ final class Snippets {
 				$fatal = $error && in_array( $error['type'], array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR, E_RECOVERABLE_ERROR ), true );
 				// Later, inside a hook, PHP does not say which snippet it was: then all of them stop.
 				if ( $fatal && ( $running || str_contains( $error['file'], __FILE__ . '(' ) || str_contains( $error['message'], __FILE__ . '(' ) ) ) {
-					self::stop( $running ? array( $running ) : wp_list_pluck( $snippets, 'id' ), $error['message'] );
+					self::failed( $running ? array( $running ) : wp_list_pluck( $snippets, 'id' ), $error['message'] );
 				}
 			}
 		);
@@ -277,7 +327,7 @@ final class Snippets {
 					eval( $code ); // phpcs:ignore Squiz.PHP.Eval -- This is what the person turned on, and each piece needed approval.
 				} )( self::bare( $snippet['code'] ) );
 			} catch ( \Throwable $error ) {
-				self::stop( array( $running ), $error->getMessage() );
+				self::failed( array( $running ), $error->getMessage() );
 			}
 			$running = 0;
 		}
@@ -330,8 +380,16 @@ final class Snippets {
 		}
 		$snippets = array_filter( (array) get_option( self::OPTION, array() ), 'is_array' );
 		$php      = array_filter( $snippets, static fn( array $one ): bool => 'php' === $one['kind'] && ( 'everywhere' === $one['place'] || ( 'admin' === $one['place'] ) === is_admin() ) );
-		if ( $php && ! self::is_refuge() ) {
-			add_action( 'plugins_loaded', static fn() => self::run( $php ), 20 );
+		if ( $php ) {
+			add_action(
+				'plugins_loaded',
+				static function () use ( $php ): void {
+					if ( ! self::is_refuge() ) {
+						self::run( $php );
+					}
+				},
+				20
+			);
 		}
 		$rest = array_filter( $snippets, static fn( array $one ): bool => 'php' !== $one['kind'] );
 		if ( $rest ) {

@@ -278,4 +278,55 @@ class CodeTest extends WP_UnitTestCase {
 			wp_cache_delete( 'plugins', 'plugins' );
 		}
 	}
+
+	public function test_a_visitor_cannot_turn_the_code_off(): void {
+		$this->turn_on();
+		$asked = array();
+		add_filter(
+			'pre_http_request',
+			static function ( $answer, array $args, string $url ) use ( &$asked ) {
+				$asked[] = $url;
+				return $answer;
+			},
+			20,
+			3
+		);
+		$made = Runner::run( 'snippet-save', array( 'title' => 'Fragile', 'kind' => 'php', 'code' => "if ( isset( \$_GET['odd'] ) ) { trim( \$_GET['odd'] ); }", 'active' => true ) );
+		$uri  = $_SERVER['REQUEST_URI'] ?? '/';
+
+		wp_set_current_user( 0 );
+		$asked                  = array();
+		$_SERVER['REQUEST_URI'] = '/some-page/?odd[]=1&wob-check=1';
+		$_GET                   = array( 'odd' => array( '1' ), 'wob-check' => '1' );
+		$this->visit();
+		$this->assertTrue( Snippets::read( $made['id'] )['active'] );
+		$this->assertStringContainsString( 'trim', Snippets::read( $made['id'] )['error'] );
+
+		// The site visits itself without what the visitor sent, and only once in a while.
+		$this->visit();
+		$this->assertCount( 1, $asked );
+		$this->assertStringContainsString( '/some-page/?wob-check=', $asked[0] );
+		$this->assertStringNotContainsString( 'odd', $asked[0] );
+
+		// If that visit fails too, it stops.
+		wp_parse_str( (string) wp_parse_url( $asked[0], PHP_URL_QUERY ), $own );
+		$_GET = $own + array( 'odd' => array( '1' ) );
+		$this->visit();
+		$this->assertFalse( Snippets::read( $made['id'] )['active'] );
+		$_GET                   = array();
+		$_SERVER['REQUEST_URI'] = $uri;
+	}
+
+	public function test_a_visitor_cannot_skip_the_code(): void {
+		$refuge = new ReflectionMethod( Snippets::class, 'is_refuge' );
+		$uri    = $_SERVER['REQUEST_URI'] ?? '/';
+		foreach ( array( '/any/?x=wp-abilities/v1/abilities/wob/' => false, '/wp-json/wp-abilities/v1/abilities/wob/snippet-save/run' => true ) as $address => $ours ) {
+			$_SERVER['REQUEST_URI'] = $address;
+			wp_set_current_user( $this->admin );
+			$this->assertSame( $ours, $refuge->invoke( null ), $address );
+			wp_set_current_user( 0 );
+			$this->assertFalse( $refuge->invoke( null ), $address );
+		}
+		$_SERVER['REQUEST_URI'] = $uri;
+	}
 }

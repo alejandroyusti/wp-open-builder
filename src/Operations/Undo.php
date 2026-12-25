@@ -7,6 +7,7 @@
 
 namespace WPOpenBuilder\Operations;
 
+use WPOpenBuilder\Ai\Destinations;
 use WPOpenBuilder\Code\Files;
 use WPOpenBuilder\Code\Snippets;
 use WPOpenBuilder\Design\Classes;
@@ -25,7 +26,7 @@ final class Undo {
 	private const FIELDS = array( 'post_title', 'post_content', 'post_excerpt', 'post_status', 'post_name', 'post_parent', 'menu_order', 'post_date', 'post_date_gmt', 'comment_status' );
 
 	/** Options that an operation can change and restore. */
-	public const OPTIONS = array( 'blogname', 'blogdescription', 'show_on_front', 'page_on_front', 'page_for_posts', 'posts_per_page', 'timezone_string', 'date_format', 'time_format', 'start_of_week', 'default_comment_status', 'blog_public', 'site_icon', Settings::OPTION );
+	public const OPTIONS = array( 'blogname', 'blogdescription', 'show_on_front', 'page_on_front', 'page_for_posts', 'posts_per_page', 'timezone_string', 'date_format', 'time_format', 'start_of_week', 'default_comment_status', 'blog_public', 'site_icon' );
 
 	/**
 	 * Photo of an entry before changing it.
@@ -70,14 +71,64 @@ final class Undo {
 	/**
 	 * Photo of an option.
 	 *
-	 * @param string $name Option.
+	 * @param string $name  Option.
+	 * @param mixed  $after Value that it is about to have.
 	 */
-	public static function option( string $name ): array {
+	public static function option( string $name, mixed $after ): array {
 		return array(
 			'kind'   => 'option',
 			'name'   => $name,
 			'before' => get_option( $name, null ),
+			// WordPress cleans the value when it saves it.
+			'after'  => sanitize_option( $name, $after ),
 		);
+	}
+
+	/**
+	 * Photo of our settings, only of the ones that change. The others may be changed later by a person.
+	 *
+	 * @param array $after Values that they are about to have.
+	 */
+	public static function settings( array $after ): array {
+		return array(
+			'kind'   => 'settings',
+			'before' => array_intersect_key( Settings::get(), $after ),
+			'after'  => $after,
+		);
+	}
+
+	/**
+	 * Says what was changed later and would be lost, or an empty string.
+	 *
+	 * @param array $undo Photo.
+	 */
+	private static function changed_later( array $undo ): string {
+		if ( ! isset( $undo['after'] ) ) {
+			return '';
+		}
+		$id = (int) ( $undo['id'] ?? 0 );
+		return match ( $undo['kind'] ) {
+			'post', 'installed' => get_post( $id ) && Revision::token( $id ) !== $undo['after'] ? get_the_title( $id ) : '',
+			// An option can come back from the database as text.
+			'option'            => wp_json_encode( map_deep( get_option( $undo['name'], null ), 'strval' ) ) !== wp_json_encode( map_deep( $undo['after'], 'strval' ) ) ? $undo['name'] : '',
+			// phpcs:ignore Universal.Operators.StrictComparisons -- The order of the keys does not matter.
+			'settings'          => array_intersect_key( Settings::get(), $undo['after'] ) != $undo['after'] ? __( 'Settings', 'wp-open-builder' ) : '',
+			default             => '',
+		};
+	}
+
+	/**
+	 * Addresses where the forms of what comes back would send data.
+	 *
+	 * @param array $undo Photo.
+	 * @return string[]
+	 */
+	public static function destinations( array $undo ): array {
+		$out = Destinations::in( Tree::parse( (string) ( $undo['fields']['post_content'] ?? '' ) ) );
+		foreach ( $undo['items'] ?? array() as $item ) {
+			$out = array_merge( $out, self::destinations( $item ) );
+		}
+		return array_values( array_unique( $out ) );
 	}
 
 	/**
@@ -93,10 +144,10 @@ final class Undo {
 			case 'many':
 				// Finds the conflicts before touching anything, so it is never left half undone.
 				foreach ( $force ? array() : $undo['items'] as $item ) {
-					$one = (int) ( $item['id'] ?? 0 );
-					if ( isset( $item['after'] ) && in_array( $item['kind'], array( 'post', 'installed' ), true ) && get_post( $one ) && Revision::token( $one ) !== $item['after'] ) {
+					$changed = self::changed_later( $item );
+					if ( '' !== $changed ) {
 						/* translators: %s: title. */
-						return new \WP_Error( 'conflict', sprintf( __( 'There were later changes on "%s". If you undo this, you will lose them too.', 'wp-open-builder' ), get_the_title( $one ) ), array( 'status' => 409 ) );
+						return new \WP_Error( 'conflict', sprintf( __( 'There were later changes on "%s". If you undo this, you will lose them too.', 'wp-open-builder' ), $changed ), array( 'status' => 409 ) );
 					}
 				}
 				foreach ( array_reverse( $undo['items'] ) as $item ) {
@@ -194,6 +245,11 @@ final class Undo {
 					break;
 				}
 				null === $undo['before'] ? delete_option( $undo['name'] ) : update_option( $undo['name'], $undo['before'] );
+				return true;
+
+			case 'settings':
+				Settings::update( $undo['before'] );
+				Sheet::reset_design();
 				return true;
 
 			case 'term':

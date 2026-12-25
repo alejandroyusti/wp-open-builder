@@ -23,15 +23,20 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 	delete_site_transient( 'wob_update' );
 	delete_post_meta_by_key( '_wob_css' );
 
-	$folder = wp_upload_dir( null, false )['basedir'] . '/wob';
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	if ( is_dir( $folder ) && WP_Filesystem() ) {
-		$GLOBALS['wp_filesystem']->delete( $folder, true );
-	}
+	$erase = static function ( string $name ): void {
+		$folder = wp_upload_dir( null, false )['basedir'] . '/' . $name;
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		if ( is_dir( $folder ) && WP_Filesystem() ) {
+			$GLOBALS['wp_filesystem']->delete( $folder, true );
+		}
+	};
+	$erase( 'wob' );
 
 	if ( empty( $settings['delete_data'] ) ) {
 		return;
 	}
+	// What the visitors attached to the forms.
+	$erase( 'wob-files' );
 	foreach ( array( 'usage', 'activity', 'connections', 'clients', 'approvals', 'submissions', 'ab' ) as $table ) {
 		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'wob_' . $table ) ); // phpcs:ignore WordPress.DB
 	}

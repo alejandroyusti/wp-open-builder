@@ -7,6 +7,7 @@
 
 namespace WPOpenBuilder\Operations;
 
+use WPOpenBuilder\Ai\Connection;
 use WPOpenBuilder\Document\Store;
 use WPOpenBuilder\Document\Revision;
 use WPOpenBuilder\Import\Import;
@@ -59,7 +60,10 @@ final class Tools {
 					'data'   => $text,
 					'title'  => $text,
 					'images' => $flag( 'Copy images of other sites to the library. Default: true.' ),
+					'trust'  => $flag( 'The file is yours: keep its scripts. It has no effect for an AI.' ),
 				),
+				// After reading strangers, the address of an image can be a way to take data out.
+				'sensitive'    => static fn( array $input ): bool => ( $input['images'] ?? true ) && Connection::current()?->is_cautious(),
 				'can'          => static fn( array $input ): bool => current_user_can( 'edit_pages' ) && ( empty( $input['id'] ) || current_user_can( 'edit_post', (int) $input['id'] ) ),
 				'destinations' => array( Import::class, 'destinations' ),
 				'run'          => array( Import::class, 'run' ),

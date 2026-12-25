@@ -55,6 +55,7 @@ TEXT;
 	 */
 	public static function boot(): void {
 		add_filter( 'determine_current_user', array( self::class, 'identify' ), 99 );
+		add_filter( 'rest_authentication_errors', array( self::class, 'confine' ), 1 );
 		add_action( 'application_password_did_authenticate', array( self::class, 'identify_password' ), 10, 2 );
 		add_action( 'wp_authenticate_application_password_errors', array( self::class, 'confine_password' ), 10, 3 );
 		add_action( 'mcp_adapter_init', array( self::class, 'create' ) );
@@ -73,19 +74,53 @@ TEXT;
 
 	/**
 	 * Whether this request goes to the address of the AI.
+	 *
+	 * WordPress has not chosen the route yet, so anything that could take it somewhere else means no.
 	 */
 	private static function is_here(): bool {
-		$route = isset( $_GET['rest_route'] ) && is_string( $_GET['rest_route'] ) ? sanitize_text_field( wp_unslash( $_GET['rest_route'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		if ( '' === $route ) {
-			$path = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), PHP_URL_PATH );
-			$base = (string) wp_parse_url( home_url( '/' . rest_get_url_prefix() ), PHP_URL_PATH );
-			foreach ( array( $base, '/index.php' . $base ) as $prefix ) {
+		// phpcs:disable WordPress.Security.NonceVerification
+		if ( isset( $_POST['rest_route'] ) ) {
+			return false;
+		}
+		$path  = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), PHP_URL_PATH );
+		$home  = untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) );
+		$route = '';
+		if ( isset( $_GET['rest_route'] ) ) {
+			// With this one WordPress ignores the path, but other files such as admin-ajax.php do not.
+			$route = is_string( $_GET['rest_route'] ) && in_array( $path, array( $home, $home . '/', $home . '/index.php' ), true ) ? sanitize_text_field( wp_unslash( $_GET['rest_route'] ) ) : '';
+		} else {
+			$rest = '/' . rest_get_url_prefix();
+			foreach ( array( $home . $rest, $home . '/index.php' . $rest ) as $prefix ) {
 				if ( str_starts_with( $path, $prefix . '/' ) ) {
 					$route = substr( $path, strlen( $prefix ) );
 				}
 			}
 		}
+		// phpcs:enable
+		return self::is_ours( $route );
+	}
+
+	/**
+	 * Whether a route is the one of the AI.
+	 *
+	 * @param string $route Route.
+	 */
+	private static function is_ours( string $route ): bool {
 		return untrailingslashit( $route ) === '/' . self::NAMESPACE . '/' . self::ROUTE;
+	}
+
+	/**
+	 * Checks again when WordPress already knows the route: the credential of an AI does not open any other one.
+	 *
+	 * @param mixed $result Result so far.
+	 */
+	public static function confine( mixed $result ): mixed {
+		$connection = Connection::current();
+		if ( $connection && $connection->id && ! self::is_ours( (string) ( $GLOBALS['wp']->query_vars['rest_route'] ?? '' ) ) ) {
+			wp_set_current_user( 0 );
+			return new \WP_Error( 'wob_only_mcp', __( 'This credential is only for the AI address of WP Open Builder.', 'wp-open-builder' ), array( 'status' => 403 ) );
+		}
+		return $result;
 	}
 
 	/**

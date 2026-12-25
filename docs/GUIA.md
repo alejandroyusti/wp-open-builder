@@ -104,6 +104,8 @@ El plugin no cobra ni envía datos a nadie. La IA usa tu propia cuenta, y lo que
 
 En **Herramientas**, **Desde Elementor o Divi**, elige una página o una plantilla exportada. El original no se toca: se crea un borrador aparte.
 
+Si el archivo trae scripts, se quitan, porque se ejecutarían en el navegador de quien abra la página. Marca **Este archivo lo hice yo** solo cuando sea verdad.
+
 Al terminar ves una lista de lo que no se pudo convertir igual. No esperes una copia idéntica: los textos, las imágenes y los enlaces se conservan, y el diseño se acerca. Lo que hacían otros plugins hay que rehacerlo.
 
 ## Llevar un sitio a otro
@@ -126,4 +128,4 @@ En **Ajustes** eliges qué puede hacer cada rol: **todo**, **solo el contenido**
 | La IA no se conecta | **Asistentes de IA**, **Comprobar de nuevo**. Dice qué falta y cómo pedírselo a tu hosting |
 | Vas a pedir ayuda | **Herramientas**, **Estado del sistema**, **Copiar para pedir ayuda**. No lleva claves ni datos personales |
 
-**Si desactivas el plugin,** tus páginas siguen ahí, con sus textos, imágenes y enlaces. Pierden el diseño hasta que lo vuelvas a activar. Las plantillas, los popups y el diseño global solo se borran si lo pides en Ajustes y luego borras el plugin.
+**Si desactivas el plugin,** tus páginas siguen ahí, con sus textos, imágenes y enlaces. Pierden el diseño hasta que lo vuelvas a activar. Lo que habías puesto solo para algunas personas no se muestra a nadie. Las plantillas, los popups y el diseño global solo se borran si lo pides en Ajustes y luego borras el plugin.

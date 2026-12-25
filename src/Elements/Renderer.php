@@ -23,6 +23,9 @@ final class Renderer {
 	/** Whether this is a repeated copy in the editor, as the second entry of a listing. */
 	public static bool $ghost = false;
 
+	/** Whether it is drawn for an AI: nothing of other plugins runs, and there is no text of strangers. */
+	public static bool $safe = false;
+
 	/** What outer elements said about themselves. */
 	public static array $context = array();
 
@@ -71,7 +74,7 @@ final class Renderer {
 	 */
 	public static function node( array $node ): string {
 		if ( Tree::FOREIGN === $node['type'] ) {
-			$html = '' === $node['attrs']['name'] ? $node['attrs']['raw'] : do_blocks( $node['attrs']['raw'] );
+			$html = '' === $node['attrs']['name'] || self::$safe ? $node['attrs']['raw'] : do_blocks( $node['attrs']['raw'] );
 			return self::$editing && ! self::$ghost ? '<div class="wob-foreign" data-wob-id="' . esc_attr( $node['id'] ) . '">' . $html . '</div>' : $html;
 		}
 		$definition = Registry::get( $node['type'] );

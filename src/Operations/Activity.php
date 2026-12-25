@@ -107,7 +107,7 @@ final class Activity {
 	 */
 	public static function row( int $id ): ?array {
 		global $wpdb;
-		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT operation, connection_id, user_id, undo_data FROM %i WHERE id = %d', Install::table( 'activity' ), $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT operation, connection_id, user_id, summary, input, undo_data FROM %i WHERE id = %d', Install::table( 'activity' ), $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		return $row ? $row : null;
 	}
 

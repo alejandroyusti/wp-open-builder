@@ -1,5 +1,10 @@
 // Changes page or filter without loading everything again. If something fails, the link works as always.
 const load = async ( url, id, more ) => {
+	// What comes back goes into this page, so it can only come from this site.
+	if ( new URL( url, location.href ).origin !== location.origin ) {
+		location.href = url;
+		return;
+	}
 	const find = ( root ) => root.querySelector( `[data-wob-listing="${ CSS.escape( id ) }"]` );
 	const old = find( document );
 	old.setAttribute( 'aria-busy', 'true' );

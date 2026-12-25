@@ -6,6 +6,7 @@
  */
 
 use WPOpenBuilder\Document\Store;
+use WPOpenBuilder\Elements\Sanitizer;
 use WPOpenBuilder\Site\Forms;
 use WPOpenBuilder\Site\Frontend;
 use WPOpenBuilder\Site\Templates;
@@ -225,5 +226,53 @@ class SiteTest extends WP_UnitTestCase {
 		$this->assertSame( 97.6, Tests::confidence( 100, 1000, 128, 1000 ) );
 		$html = Frontend::html( $page );
 		$this->assertSame( 1, substr_count( $html, '<template' ) );
+	}
+
+	/**
+	 * After sending, the browser only goes to a normal address.
+	 */
+	public function test_form_does_not_run_a_script_after_sending() {
+		$page = $this->page( 'form', array( 'fields' => array( array( 'type' => 'text', 'label' => 'Name', 'id' => 'name' ) ) ) ); // phpcs:ignore WordPress.Arrays
+		foreach ( array( 'javascript:alert(1)' => '', 'https://example.org/thanks' => 'https://example.org/thanks' ) as $written => $expected ) { // phpcs:ignore WordPress.Arrays
+			// As someone would write it outside the builder.
+			$GLOBALS['wpdb']->update( $GLOBALS['wpdb']->posts, array( 'post_content' => '<!-- wp:wob/form {"id":"el1","fields":[{"type":"text","label":"Name","id":"name"}],"redirect":"' . $written . '"} /-->' ), array( 'ID' => $page ) ); // phpcs:ignore WordPress
+			clean_post_cache( $page );
+			$answer = $this->send( $page, array( 'name' => 'Ana' ) );
+			$this->assertTrue( $answer['ok'] );
+			$this->assertSame( $expected, $answer['redirect'] );
+		}
+	}
+
+	/**
+	 * What only some people can see is not left written where everyone can read it.
+	 */
+	public function test_hidden_content_is_not_in_the_summary() {
+		$text  = static fn( string $id, string $text ): array => array( 'type' => 'wob/heading', 'id' => $id, 'attrs' => array( 'text' => $text ) ); // phpcs:ignore WordPress.Arrays
+		$nodes = array(
+			array(
+				'type'     => 'wob/container',
+				'id'       => 'box',
+				'attrs'    => array( 'conditions' => array( 'rules' => array( array( 'type' => 'login', 'value' => 'in' ) ) ) ), // phpcs:ignore WordPress.Arrays
+				'children' => array(
+					array(
+						'type'     => 'wob/container',
+						'id'       => 'inner',
+						'attrs'    => array(),
+						'children' => array( $text( 'one', 'Only for members' ) ),
+					),
+				),
+			),
+			$text( 'two', 'For everyone' ),
+		);
+		$id    = self::factory()->post->create( array( 'post_type' => 'page', 'post_excerpt' => '' ) ); // phpcs:ignore WordPress.Arrays
+		Store::save( $id, Sanitizer::nodes( $nodes ) );
+		$this->assertNotEmpty( Store::load( $id )['nodes'][0]['attrs']['conditions'], 'The condition was saved' );
+		wp_set_current_user( 0 );
+		$request = new WP_REST_Request( 'GET', "/wp/v2/pages/$id" );
+		$request->set_param( 'excerpt_length', 1000 );
+		$answer = (string) wp_json_encode( rest_do_request( $request )->get_data() );
+		$this->assertStringContainsString( 'For everyone', $answer );
+		$this->assertStringNotContainsString( 'Only for members', $answer );
+		$this->assertStringNotContainsString( 'Only for members', get_the_excerpt( $id ) );
 	}
 }

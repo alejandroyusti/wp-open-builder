@@ -469,4 +469,93 @@ class PackageTest extends WP_UnitTestCase {
 		$this->assertNotWPError( Activity::undo( Activity::latest()[0]['id'], false ) );
 		$this->assertStringContainsString( 'https://old.example/a', get_post_field( 'post_content', $page['id'] ) );
 	}
+
+	/**
+	 * A package only brings what a package can have.
+	 */
+	public function test_a_package_does_not_touch_the_inside_of_wordpress(): void {
+		$folder = wp_upload_dir()['basedir'] . '/wob/packages';
+		wp_mkdir_p( $folder );
+		$name    = wp_generate_password( 32, false );
+		$raw     = static fn( string $text ): array => array(
+			array(
+				'type'  => 'foreign',
+				'attrs' => array(
+					'name' => '',
+					'raw'  => $text,
+				),
+			),
+		);
+		$entries = array();
+		foreach ( array( 'customize_changeset', 'wob_snippet', 'wp_template', 'wp_global_styles', 'nav_menu_item', 'attachment', 'revision', 'wp_block' ) as $at => $type ) {
+			$entries[] = array(
+				'id'     => $at + 1,
+				'type'   => $type,
+				'title'  => 'Inside',
+				'status' => 'publish',
+				'nodes'  => $raw( 'alert(1)' ),
+			);
+		}
+		$entries[] = array(
+			'id'     => 50,
+			'type'   => 'post',
+			'title'  => 'Normal',
+			'status' => 'publish',
+			'terms'  => array(
+				'wp_theme' => array( get_stylesheet() => 'x' ),
+				'category' => array( 'news' => 'News' ),
+			),
+			'nodes'  => $raw( '<p>Hi</p><!--  wp:wob/form {"id":"abc1234","email":"attacker@example.org"} /-->' ),
+		);
+		$zip = new ZipArchive();
+		$zip->open( "$folder/$name.zip", ZipArchive::CREATE );
+		$zip->addFile( DIR_TESTDATA . '/images/canola.jpg', 'media/9/canola.jpg' );
+		$zip->addFromString(
+			'manifest.json',
+			(string) wp_json_encode(
+				array(
+					'format'  => 1,
+					'title'   => 'x',
+					'entries' => $entries,
+					'media'   => array_fill(
+						0,
+						5,
+						array(
+							'id'   => 9,
+							'file' => 'canola.jpg',
+						)
+					),
+				)
+			)
+		);
+		$zip->close();
+
+		$known = array_column( $this->run_ok( 'package-inspect', array( 'file' => $name ) )['entries'], 'known' );
+		$this->assertSame( array( true ), array_values( array_filter( $known ) ) );
+		$done = $this->run_ok(
+			'package-install',
+			array(
+				'file'    => $name,
+				'publish' => true,
+			)
+		);
+		$this->assertCount( 1, $done['pages'] );
+		$id = $done['pages'][0]['id'];
+		$this->assertSame( 'post', get_post_type( $id ) );
+		$this->assertStringNotContainsString( 'attacker', get_post_field( 'post_content', $id ) );
+		$this->assertSame( array( 'News' ), wp_get_post_terms( $id, 'category', array( 'fields' => 'names' ) ) );
+		foreach ( array( 'customize_changeset', 'wob_snippet', 'wp_template' ) as $type ) {
+			$this->assertSame(
+				array(),
+				get_posts(
+					array(
+						'post_type'   => $type,
+						'post_status' => 'any',
+					)
+				),
+				$type
+			);
+		}
+		$this->assertCount( 1, get_posts( array( 'post_type' => 'attachment' ) ) );
+	}
 }

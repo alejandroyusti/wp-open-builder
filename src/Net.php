@@ -23,6 +23,10 @@ final class Net {
 	 * @return array|\WP_Error
 	 */
 	public static function request( string $url, array $args = array() ): array|\WP_Error {
+		if ( ! function_exists( 'curl_init' ) ) {
+			// Without it the connection cannot be tied to the address that was checked.
+			return new \WP_Error( 'needs_curl', __( 'The server needs the cURL extension of PHP to open other addresses safely. Ask your hosting to turn it on.', 'wp-open-builder' ), array( 'status' => 500 ) );
+		}
 		for ( $jump = 0; $jump <= self::REDIRECTS; $jump++ ) {
 			$ip = self::resolve( $url );
 			if ( null === $ip ) {

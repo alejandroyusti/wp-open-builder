@@ -94,7 +94,12 @@ final class Import {
 		$left = self::MAX_IMAGES;
 		foreach ( $pages as $page ) {
 			$report->where = $page['title'];
-			$nodes         = Sanitizer::nodes( $page['nodes'], $context->issues, $context->strict() );
+			// A file can come from anyone, and its scripts would run in the browser of whoever opens the page.
+			$strict = $context->strict() || ( ! $id && empty( $input['trust'] ) );
+			$nodes  = Sanitizer::nodes( $page['nodes'], $context->issues, $strict );
+			if ( $strict && ! $context->strict() && Sanitizer::nodes( $page['nodes'] ) !== $nodes ) {
+				$report->add( 'lost', __( 'Scripts, which only stay in files made by you', 'wp-open-builder' ) );
+			}
 			if ( $context->dry_run ) {
 				$made[] = array( 'title' => $page['title'] );
 				continue;
@@ -501,7 +506,7 @@ final class Import {
 		foreach ( $colors as $id => $color ) {
 			$values[ $id ] ??= array( (string) ( is_array( $color ) && ! empty( $color['label'] ) ? $color['label'] : $id ), (string) ( is_array( $color ) ? $color['color'] ?? '' : $color ) );
 		}
-		$variables = (array) ( $file['global_variables'] ?? maybe_unserialize( $options['et_divi_global_variables'] ?? get_option( 'et_divi_global_variables', '' ) ) );
+		$variables = (array) ( $file ? $file['global_variables'] ?? array() : maybe_unserialize( $options['et_divi_global_variables'] ?? get_option( 'et_divi_global_variables', '' ) ) );
 		foreach ( $variables as $kind => $group ) {
 			foreach ( (array) $group as $id => $variable ) {
 				$id = is_array( $variable ) && isset( $variable['id'] ) ? (string) $variable['id'] : (string) $id;
@@ -537,7 +542,9 @@ final class Import {
 			$out['width'] = $width . 'px';
 		}
 
-		$presets = json_decode( (string) wp_json_encode( maybe_unserialize( $file['presets'] ?? $options['builder_global_presets_d5'] ?? $options['builder_global_presets_ng'] ?? array() ) ), true );
+		// Only the data of this site can come packed by PHP. In a file, that would let a stranger create any object.
+		$presets = $file ? $file['presets'] ?? array() : maybe_unserialize( $options['builder_global_presets_d5'] ?? $options['builder_global_presets_ng'] ?? array() );
+		$presets = is_scalar( $presets ) ? array() : json_decode( (string) wp_json_encode( $presets ), true );
 		foreach ( (array) ( $presets['module'] ?? $presets ) as $module => $set ) {
 			if ( ! is_array( $set ) || 'group' === $module ) {
 				continue;

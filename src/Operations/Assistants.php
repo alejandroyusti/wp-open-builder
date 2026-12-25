@@ -124,7 +124,11 @@ final class Assistants {
 					'page'       => $id,
 				),
 				'can'         => static fn(): bool => null !== Connection::current() || current_user_can( 'manage_options' ),
-				'run'         => static fn( array $input, Context $context ): array => array( 'activity' => Activity::latest( $context->connection ? max( 1, $context->connection->id ) : (int) ( $input['connection'] ?? 0 ), (int) ( $input['page'] ?? 1 ) ) ),
+				'run'         => static function ( array $input, Context $context ): array {
+					// A password that nobody registered has no activity, and zero would mean everything.
+					$of = $context->connection ? $context->connection->id : (int) ( $input['connection'] ?? 0 );
+					return array( 'activity' => $context->connection && ! $of ? array() : Activity::latest( $of, (int) ( $input['page'] ?? 1 ) ) );
+				},
 			)
 		);
 		Runner::add(
@@ -139,17 +143,21 @@ final class Assistants {
 					'force' => array( 'type' => 'boolean' ),
 				),
 				'required'    => array( 'id' ),
-				// Undoing can also turn some code on.
-				'sensitive'   => static fn( array $input ): bool => ! empty( $input['force'] ) || in_array( Activity::row( (int) $input['id'] )['operation'] ?? '', array( 'snippet-save', 'snippet-delete', 'file-write' ), true ),
+				// What a person approved is not taken back alone: undoing can turn on some code, a plugin or a setting.
+				'sensitive'   => static fn( array $input ): bool => ! empty( $input['force'] ) || in_array( Activity::row( (int) $input['id'] )['operation'] ?? '', array( 'snippet-save', 'snippet-delete', 'file-write', 'settings-save', 'extension-change' ), true ),
+				'destinations' => static fn( array $input ): array => Undo::destinations( (array) json_decode( Activity::row( (int) $input['id'] )['undo_data'] ?? '', true ) ),
 				'can'         => static function ( array $input ): bool {
-					$row = Activity::row( (int) $input['id'] );
-					return $row && ( Connection::current() ? Connection::current()->id === (int) $row['connection_id'] : current_user_can( 'manage_options' ) || get_current_user_id() === (int) $row['user_id'] );
+					$row   = Activity::row( (int) $input['id'] );
+					$owner = $row && ( Connection::current() ? Connection::current()->id === (int) $row['connection_id'] : current_user_can( 'manage_options' ) || get_current_user_id() === (int) $row['user_id'] );
+					// Who lost a permission cannot use it to go back either.
+					$definition = Runner::get( $row['operation'] ?? '' );
+					return $owner && ( $definition ? $definition['can']( (array) json_decode( $row['input'], true ) ) : current_user_can( 'manage_options' ) );
 				},
 				'run'         => static function ( array $input, Context $context ): array|\WP_Error {
 					return $context->dry_run ? array() : Activity::undo( (int) $input['id'], ! empty( $input['force'] ) );
 				},
-				/* translators: %d: number of the change. */
-				'summary'     => static fn( array $input ): string => sprintf( __( 'Undo change %d', 'wp-open-builder' ), $input['id'] ),
+				/* translators: 1: number of the change, 2: what it did. */
+				'summary'     => static fn( array $input ): string => sprintf( __( 'Undo change %1$d: %2$s', 'wp-open-builder' ), $input['id'], Activity::row( (int) $input['id'] )['summary'] ?? '' ),
 			)
 		);
 		Runner::add(

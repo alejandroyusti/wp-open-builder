@@ -393,6 +393,7 @@ return array(
 	'It is the home page' => __( 'It is the home page', 'wp-open-builder' ),
 	'It is too soon to know. Wait until more people see it.' => __( 'It is too soon to know. Wait until more people see it.', 'wp-open-builder' ),
 	'It keeps its scripts and where its forms send data. Do not check it if someone else gave it to you.' => __( 'It keeps its scripts and where its forms send data. Do not check it if someone else gave it to you.', 'wp-open-builder' ),
+	'It keeps its scripts. Do not check it if someone else gave it to you.' => __( 'It keeps its scripts. Do not check it if someone else gave it to you.', 'wp-open-builder' ),
 	'It looks at the site and answers questions. It cannot change anything.' => __( 'It looks at the site and answers questions. It cannot change anything.', 'wp-open-builder' ),
 	'It makes a copy of the page as a draft and tells you one by one what could not be converted. The original is not touched.' => __( 'It makes a copy of the page as a draft and tells you one by one what could not be converted. The original is not touched.', 'wp-open-builder' ),
 	'It only reads' => __( 'It only reads', 'wp-open-builder' ),

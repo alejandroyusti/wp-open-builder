@@ -92,7 +92,7 @@ Cada elemento es un bloque de WordPress. Los datos van en el comentario del bloq
 
 - **`id`:** se crea al insertar y no cambia al mover. El editor, los estilos y la IA apuntan a él, nunca a la posición.
 - **`classes`:** estilos compartidos. **`styles`:** lo propio de este elemento, por dispositivo y estado, con nombres reales de CSS.
-- **Los datos mandan.** El HTML se regenera en cada guardado. Con el plugin activo no se usa; sin el plugin, es lo que se ve.
+- **Los datos mandan.** El HTML se regenera en cada guardado. Con el plugin activo no se usa; sin el plugin, es lo que se ve. Un elemento con condiciones para mostrarse no lo lleva.
 - **`extensions.<plugin>`:** espacio reservado para datos de terceros. Se conserva aunque ese plugin falte.
 - **Versión de formato:** un número entero por documento, independiente de la versión del plugin.
 - **Revisión:** número que aumenta en cada guardado, más una huella del contenido para detectar cambios hechos por fuera. Comparar y guardar ocurre en un solo paso.

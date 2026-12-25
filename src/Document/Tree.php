@@ -133,7 +133,7 @@ final class Tree {
 	 * @param array $nodes Nodes.
 	 * @return string
 	 */
-	public static function serialize( array $nodes ): string {
+	public static function serialize( array $nodes, bool $hidden = false ): string {
 		$out = array();
 		foreach ( $nodes as $node ) {
 			if ( self::FOREIGN === $node['type'] ) {
@@ -143,7 +143,10 @@ final class Tree {
 			$name  = $node['type'];
 			$attrs = array( 'id' => $node['id'] ) + self::without_empty( $node['attrs'] );
 			$json  = serialize_block_attributes( $attrs );
-			$inner = Fallback::wrap( $node, self::serialize( $node['children'] ) );
+			// What only some people can see is not left written for everyone, and neither is what it has inside.
+			$some  = $hidden || ! empty( $node['attrs']['conditions'] );
+			$inner = self::serialize( $node['children'], $some );
+			$inner = $some ? $inner : Fallback::wrap( $node, $inner );
 			$out[] = '' === $inner
 				? "<!-- wp:$name $json /-->"
 				: "<!-- wp:$name $json -->\n$inner\n<!-- /wp:$name -->";

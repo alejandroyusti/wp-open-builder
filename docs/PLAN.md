@@ -4,7 +4,21 @@ Nueve fases en orden. Cada una termina con algo que se puede probar, y no se emp
 
 La primera versión descargable es la 1.0, al final de la fase 8. Hasta entonces el repositorio es público, pero avisa que está en construcción.
 
-**Estado:** fase 0 terminada. Sigue la fase 1.
+**Estado:** el código de las ocho fases está escrito y probado en local. Ninguna fase de la 1 a la 8 se da por cerrada hasta comprobar lo que depende de sitios, cuentas y personas reales.
+
+## Dónde está cada fase
+
+| Fase | Comprobado | Falta para cerrarla |
+|---|---|---|
+| 0 | Todo | Nada |
+| 1 | El texto se lee sin el plugin. Una IA simulada se conecta con el mismo protocolo, cambia un borrador y no puede salir de su permiso. Un token ajeno se rechaza | Conectar Claude y ChatGPT de verdad, y medir el editor en un hosting compartido |
+| 2 | Conflictos, elementos desconocidos, clases que regeneran solo sus páginas y migraciones | Nada |
+| 3 | Todo se puede hacer con teclado. Cerrar el navegador a mitad no pierde trabajo | Que una persona sin experiencia arme una página sin ayuda |
+| 4 | Los 33 elementos, la biblioteca y un elemento de ejemplo de otro plugin | Nada |
+| 5 | La batería de ataques no logra ninguna acción prohibida, ni una delicada sin aprobación. Todo cambio se puede deshacer | Que Claude y ChatGPT creen una página completa |
+| 6 | "Solo contenido" no cambia el diseño por ninguna vía. Un envío con órdenes escondidas no da poder a la IA | Usarlo en un sitio real propio |
+| 7 | Compra completa en WooCommerce. Los cuatro formatos se importan con muestras hechas a mano. Un paquete se instala y se revierte | Importar sitios de muestra reales de Divi y Elementor Pro, y probar los proveedores de email con cuentas reales |
+| 8 | Se instala, se actualiza desde el panel, rechaza un archivo alterado, una firma falsa y una versión vieja, y se desinstala dejando el contenido legible. Funciona con Astra, Hello Elementor, GeneratePress y dos temas de WordPress, junto a Yoast, WP Super Cache, Autoptimize, ACF y Elementor | Las dos claves de firma, probar en hostings distintos y la demostración en el navegador, que necesita una versión publicada |
 
 ## Mapa
 

@@ -58,6 +58,7 @@
 				"name": "mega",
 				"type": "items",
 				"label": "Large panels",
+				"design": true,
 				"fields": [
 					{
 						"name": "item",

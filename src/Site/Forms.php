@@ -307,7 +307,7 @@ final class Forms {
 				array(
 					'ok'       => 'ok' === $result,
 					'message'  => 'ok' === $result ? (string) ( $form['success'] ?? '' ) : self::message( $result ),
-					'redirect' => 'ok' === $result ? (string) ( $form['redirect'] ?? '' ) : '',
+					'redirect' => 'ok' === $result ? esc_url_raw( (string) ( $form['redirect'] ?? '' ) ) : '',
 				),
 				'ok' === $result ? 200 : 400
 			);
@@ -394,11 +394,14 @@ final class Forms {
 		if ( '' !== (string) apply_filters( 'wob_form_problem', '', $values, $form ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 			return 'spam';
 		}
+		$kept = array();
 		foreach ( $upload as $name => [ $file, $types ] ) {
 			$stored = self::store_file( $file, $types );
 			if ( '' === $stored ) {
+				self::forget_files( $kept );
 				return 'file';
 			}
+			$kept[]          = $stored;
 			$values[ $name ] = 'file:' . $stored;
 		}
 
@@ -413,9 +416,13 @@ final class Forms {
 		}
 		$title = (string) ( $form['name'] ?? '' );
 		$id    = ! isset( $form['save'] ) || $form['save'] ? self::save( $ref, $title, $email, $data ) : 0;
-		$notes = self::send( $form, $title, $email, $data, $values );
+		$notes = self::send( $form, $title, $email, $data, $values, $id ? array() : array_map( array( self::class, 'path' ), $kept ) );
 		if ( $id && $notes ) {
 			self::note( $id, implode( "\n", $notes ) );
+		}
+		if ( ! $id ) {
+			// Nobody could find them later.
+			self::forget_files( $kept );
 		}
 		/**
 		 * A form was received.
@@ -521,19 +528,20 @@ final class Forms {
 	 * @param string $email  Email of the visitor.
 	 * @param array  $data   Answers with their labels.
 	 * @param array  $values Answers by name.
+	 * @param array  $attach Files that go with the email, because the submission is not saved.
 	 * @return string[]
 	 */
-	private static function send( array $form, string $title, string $email, array $data, array $values ): array {
+	private static function send( array $form, string $title, string $email, array $data, array $values, array $attach ): array {
 		$problems = array();
 		$text     = '';
 		foreach ( $data as $row ) {
-			$text .= $row['label'] . ': ' . ( str_starts_with( $row['value'], 'file:' ) ? __( '(file, in Submissions)', 'wp-open-builder' ) : $row['value'] ) . "\n\n";
+			$text .= $row['label'] . ': ' . ( str_starts_with( $row['value'], 'file:' ) ? ( $attach ? basename( $row['value'] ) : __( '(file, in Submissions)', 'wp-open-builder' ) ) : $row['value'] ) . "\n\n";
 		}
 		$to = array_filter( preg_split( '/[\s,;]+/', (string) ( $form['email'] ?? '' ) ) ?: array(), static fn( string $address ): bool => (bool) is_email( $address ) );
 		if ( $to ) {
 			/* translators: %s: name of the form. */
 			$subject = empty( $form['subject'] ) ? sprintf( __( 'New message: %s', 'wp-open-builder' ), $title ) : (string) preg_replace_callback( '/\{([\w-]+)\}/', static fn( array $match ): string => sanitize_text_field( $values[ $match[1] ] ?? '' ), $form['subject'] );
-			if ( ! wp_mail( $to, sanitize_text_field( $subject ), $text . '—' . "\n" . get_bloginfo( 'name' ), '' === $email ? array() : array( 'Reply-To: ' . $email ) ) ) {
+			if ( ! wp_mail( $to, sanitize_text_field( $subject ), $text . '—' . "\n" . get_bloginfo( 'name' ), '' === $email ? array() : array( 'Reply-To: ' . $email ), $attach ) ) {
 				$problems[] = __( 'The email could not be sent.', 'wp-open-builder' );
 			}
 		}
@@ -615,17 +623,23 @@ final class Forms {
 				continue;
 			}
 			foreach ( self::all( array( 'id' => (int) $id ) ) as $row ) {
-				foreach ( $row['fields'] as $field ) {
-					$path = str_starts_with( $field['value'], 'file:' ) ? self::path( substr( $field['value'], 5 ) ) : '';
-					if ( '' !== $path ) {
-						wp_delete_file( $path );
-						rmdir( dirname( $path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-					}
-				}
+				self::forget_files( array_map( static fn( string $value ): string => str_starts_with( $value, 'file:' ) ? substr( $value, 5 ) : '', array_column( $row['fields'], 'value' ) ) );
 				$done += (int) $wpdb->delete( Install::table( 'submissions' ), array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			}
 		}
 		return $done;
+	}
+
+	/**
+	 * Deletes stored files.
+	 *
+	 * @param string[] $files Relative paths.
+	 */
+	private static function forget_files( array $files ): void {
+		foreach ( array_filter( array_map( array( self::class, 'path' ), $files ) ) as $path ) {
+			wp_delete_file( $path );
+			rmdir( dirname( $path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		}
 	}
 
 	/**

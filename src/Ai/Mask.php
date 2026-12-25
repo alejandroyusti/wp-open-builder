@@ -13,6 +13,15 @@ namespace WPOpenBuilder\Ai;
 final class Mask {
 
 	/**
+	 * Whether a name says that its value is secret.
+	 *
+	 * @param string $name Name.
+	 */
+	public static function is_secret( string $name ): bool {
+		return (bool) preg_match( '/pass|secret|token|api_?key|authorization|credential|private/i', $name );
+	}
+
+	/**
 	 * Hides the values whose name says that they are secret, and shortens the long ones.
 	 *
 	 * @param mixed $input Data.
@@ -22,7 +31,7 @@ final class Mask {
 			return is_string( $input ) && strlen( $input ) > 2000 ? mb_substr( $input, 0, 2000 ) . '…' : $input;
 		}
 		foreach ( $input as $key => $value ) {
-			$input[ $key ] = is_scalar( $value ) && preg_match( '/pass|secret|token|api_?key|authorization|credential|private/i', (string) $key ) ? '•••' : self::input( $value );
+			$input[ $key ] = is_scalar( $value ) && self::is_secret( (string) $key ) ? '•••' : self::input( $value );
 		}
 		return $input;
 	}

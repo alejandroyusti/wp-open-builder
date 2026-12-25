@@ -25,7 +25,8 @@
 			{
 				"name": "code",
 				"type": "textarea",
-				"label": "Shortcode"
+				"label": "Shortcode",
+				"design": true
 			}
 		]
 	}

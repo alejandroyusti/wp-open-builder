@@ -496,11 +496,11 @@ final class Site {
 		if ( ! $context->dry_run ) {
 			$undo = array();
 			foreach ( $changes as $option => $value ) {
-				$undo[] = Undo::option( $option );
+				$undo[] = Undo::option( $option, $value );
 				update_option( $option, $value );
 			}
 			if ( $builder ) {
-				$undo[] = Undo::option( Settings::OPTION );
+				$undo[] = Undo::settings( array_intersect_key( $builder, Settings::defaults() ) );
 				Settings::update( $builder );
 				if ( array_intersect_key( $builder, array_flip( array( 'breakpoints', 'content_width' ) ) ) ) {
 					\WPOpenBuilder\Styles\Sheet::reset_design();

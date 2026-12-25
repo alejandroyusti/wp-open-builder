@@ -1,7 +1,8 @@
 // Loads a video or a map from another company only when the visitor asks for it.
 document.addEventListener( 'click', ( event ) => {
 	const link = event.target.closest( 'a[data-wob-embed]' );
-	if ( ! link || event.ctrlKey || event.metaKey ) {
+	// Anyone who writes a post can also write this attribute.
+	if ( ! link || event.ctrlKey || event.metaKey || ! /^https:\/\/(www\.youtube-nocookie\.com|player\.vimeo\.com|www\.google\.com)\//.test( link.dataset.wobEmbed ) ) {
 		return;
 	}
 	event.preventDefault();

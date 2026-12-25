@@ -7,8 +7,6 @@
 
 namespace WPOpenBuilder\Ai;
 
-use WPOpenBuilder\Document\Tree;
-
 /**
  * A destination is known when a person saved it or approved it.
  */
@@ -33,11 +31,13 @@ final class Destinations {
 	 */
 	public static function in( array $nodes ): array {
 		$out = array();
-		foreach ( Tree::index( $nodes ) as $item ) {
-			if ( 'wob/form' !== $item['node']['type'] ) {
+		// One by one and not by id: before saving, the ids may be missing or repeated.
+		foreach ( $nodes as $node ) {
+			$out = array_merge( $out, self::in( $node['children'] ?? array() ) );
+			if ( 'wob/form' !== $node['type'] ) {
 				continue;
 			}
-			$form = $item['node']['attrs'];
+			$form = $node['attrs'];
 			foreach ( preg_split( '/[\s,;]+/', strtolower( (string) ( $form['email'] ?? '' ) ), -1, PREG_SPLIT_NO_EMPTY ) ?: array() as $address ) {
 				$out[] = $address;
 			}

@@ -227,6 +227,10 @@ final class OAuth {
 		header( "Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; script-src 'none'" );
 		header( 'Referrer-Policy: no-referrer' );
 		$query = array_filter( wp_unslash( $_GET ), 'is_string' ); // phpcs:ignore WordPress.Security.NonceVerification
+		// A credential never gives permission, not even to itself.
+		if ( Connection::current() ) {
+			Consent::error( __( 'Only a person can do this, from the WordPress dashboard.', 'wp-open-builder' ) );
+		}
 		if ( ! is_user_logged_in() ) {
 			wp_safe_redirect( wp_login_url( add_query_arg( array_map( 'rawurlencode', $query ), home_url( self::PATH . 'authorize' ) ) ) );
 			exit;

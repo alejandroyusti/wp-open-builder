@@ -138,10 +138,11 @@ type Converted = { pages: { id?: number; title: string; edit?: string }[]; conve
 function Convert() {
 	const list = useRun< { entries: { id: number; title: string; type: string; status: string; builder: string; url: string }[] } >( 'import-list' );
 	const [ images, setImages ] = useState( true );
+	const [ trust, setTrust ] = useState( false );
 	const [ result, setResult ] = useState< Converted >();
 	const [ file, setFile ] = useState< { name: string; text: string } >();
 	const convert = async ( input: object, test: boolean ) => {
-		const answer: Converted | undefined = await act( 'import-run', { ...input, images, dry_run: test } );
+		const answer: Converted | undefined = await act( 'import-run', { ...input, images, trust, dry_run: test } );
 		if ( answer ) {
 			setResult( answer );
 			scrollTo( { top: 0 } );
@@ -187,6 +188,7 @@ function Convert() {
 			</Wait>
 			<h2>{ t( 'From a file' ) }</h2>
 			<p>{ t( 'A template exported from Elementor or from the library of Divi, with .json at the end.' ) }</p>
+			<p><label><input type="checkbox" checked={ trust } onChange={ ( event ) => setTrust( event.target.checked ) } /> { t( 'I made this file' ) }</label><br /><small>{ t( 'It keeps its scripts. Do not check it if someone else gave it to you.' ) }</small></p>
 			<p className="wob-line">
 				<input type="file" accept=".json,application/json" aria-label={ t( 'File to convert' ) } onChange={ async ( event ) => { const chosen = event.target.files?.[ 0 ]; setFile( chosen && { name: chosen.name, text: await chosen.text() } ); } } />
 				{ file && buttons( { data: file.text }, file.name ) }
