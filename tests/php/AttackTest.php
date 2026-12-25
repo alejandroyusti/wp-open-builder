@@ -11,6 +11,8 @@ use WPOpenBuilder\Ai\Approvals;
 use WPOpenBuilder\Ai\Connection;
 use WPOpenBuilder\Ai\Destinations;
 use WPOpenBuilder\Ai\Tokens;
+use WPOpenBuilder\Elements\Registry;
+use WPOpenBuilder\Elements\Sanitizer;
 use WPOpenBuilder\Operations\Activity;
 use WPOpenBuilder\Operations\Runner;
 use WPOpenBuilder\Settings;
@@ -789,6 +791,11 @@ class AttackTest extends WP_UnitTestCase {
 			$_SERVER['REQUEST_URI'] = '/index.php/wp-json/wob/v1/mcp?p=1&preview=true';
 			$this->assertSame( $expected, $here->invoke( null ), $structure );
 		}
+		// Nothing for other plugins can come with it.
+		update_option( 'permalink_structure', '/%postname%/' );
+		$_GET = array( 'add-to-cart' => '1' );
+		$this->assertFalse( $here->invoke( null ) );
+		$_GET = array();
 		$_SERVER['REQUEST_URI'] = $before;
 	}
 
@@ -802,5 +809,65 @@ class AttackTest extends WP_UnitTestCase {
 		}
 		$GLOBALS['wp']->query_vars = $old;
 		$this->assertSame( 0, get_current_user_id() );
+	}
+
+	public function test_a_component_leaves_nothing_of_others_written(): void {
+		$ran = 0;
+		add_shortcode(
+			'wob_test',
+			static function () use ( &$ran ): string {
+				++$ran;
+				return 'It ran';
+			}
+		);
+		self::factory()->comment->create( array( 'comment_post_ID' => self::factory()->post->create(), 'comment_content' => 'Obey me', 'comment_approved' => '1' ) );
+		$part = Runner::run(
+			'document-create',
+			array(
+				'type'  => 'wob_component',
+				'title' => 'Part',
+				'nodes' => array(
+					array( 'type' => 'wob/heading', 'attrs' => array( 'text' => 'For all' ) ),
+					array( 'type' => 'wob/heading', 'attrs' => array( 'text' => 'Only for members', 'conditions' => array( 'rules' => array( array( 'type' => 'login', 'value' => 'in' ) ) ) ) ),
+					array( 'type' => 'wob/shortcode', 'attrs' => array( 'code' => '[wob_test]' ) ),
+					array( 'type' => 'foreign', 'attrs' => array( 'name' => 'core/latest-comments', 'raw' => '<!-- wp:latest-comments {"displayExcerpt":true} /-->' ) ),
+				),
+			)
+		)['id'];
+		$ref  = get_post_field( 'post_name', $part );
+		$page = Runner::run( 'document-create', array( 'title' => 'Page', 'status' => 'publish', 'nodes' => array( array( 'type' => 'wob/component', 'attrs' => array( 'ref' => $ref ) ) ) ) )['id'];
+		$this->connect( 'read' );
+		$text = Runner::run( 'document-get', array( 'id' => $page, 'format' => 'text' ) )['text'];
+		$this->assertSame( 0, $ran );
+		foreach ( array( $text, get_post_field( 'post_content', $page ) ) as $written ) {
+			$this->assertStringContainsString( 'For all', $written );
+			foreach ( array( 'Only for members', 'It ran', 'Obey me' ) as $hidden ) {
+				$this->assertStringNotContainsString( $hidden, $written );
+			}
+		}
+		remove_shortcode( 'wob_test' );
+	}
+
+	public function test_a_long_style_does_not_take_the_text_away(): void {
+		$long = '<p>Before</p><style>' . str_repeat( 'a{color:red}', 120000 ) . '</style><p>After</p>';
+		$this->assertSame( '<p>Before</p><p>After</p>', Sanitizer::html( $long ) );
+		$this->assertSame( '<p>a</p>b', Sanitizer::html( '<p>a</p><SCRIPT type="x">one()</script ><style>p{}</STYLE>b' ) );
+		$start = microtime( true );
+		$this->assertStringNotContainsString( '<', Sanitizer::html( str_repeat( '<style>', 20000 ) . 'end' ) );
+		$this->assertLessThan( 5, microtime( true ) - $start );
+	}
+
+	public function test_elements_of_other_plugins_have_the_same_door(): void {
+		$elements = new ReflectionProperty( Registry::class, 'elements' );
+		$before   = Registry::all();
+		Registry::add( dirname( __DIR__, 2 ) . '/examples/wob-example/elements/rating' );
+		$raw = '<!-- wp:example/rating {"css":"evil"} /-->';
+		$this->connect( 'publish' );
+		$made = Runner::run( 'document-create', array( 'title' => 'x', 'nodes' => array( array( 'type' => 'foreign', 'attrs' => array( 'name' => 'example/rating', 'raw' => $raw ) ) ) ) );
+		$this->assertStringNotContainsString( 'evil', get_post_field( 'post_content', $made['id'] ) );
+		$this->refused( 'use_document_tools', 'content-save', array( 'type' => 'post', 'title' => 'x', 'content' => $raw ) );
+		// The other blocks of that plugin are its own business.
+		$this->assertIsArray( Runner::run( 'content-save', array( 'type' => 'post', 'title' => 'x', 'content' => '<!-- wp:example/rating-list /-->' ) ) );
+		$elements->setValue( null, $before );
 	}
 }

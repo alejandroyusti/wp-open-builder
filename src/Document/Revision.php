@@ -21,7 +21,7 @@ final class Revision {
 	 */
 	public static function token( int $id ): string {
 		$content = (string) get_post_field( 'post_content', $id, 'raw' );
-		return (int) get_post_meta( $id, self::COUNTER, true ) . '-' . substr( md5( $content . wp_json_encode( get_post_meta( $id, '_wob_settings', true ) ) ), 0, 8 );
+		return (int) get_post_meta( $id, self::COUNTER, true ) . '-' . substr( md5( $content . wp_json_encode( Store::settings( $id ) ) ), 0, 8 );
 	}
 
 	/**

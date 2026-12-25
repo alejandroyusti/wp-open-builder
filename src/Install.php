@@ -90,6 +90,18 @@ final class Install {
 				}
 			}
 		);
-		register_deactivation_hook( FILE, static fn() => wp_clear_scheduled_hook( 'wob_daily' ) );
+		register_deactivation_hook(
+			FILE,
+			static function (): void {
+				wp_clear_scheduled_hook( 'wob_daily' );
+				// The files that were waiting to be deleted would stay for ever.
+				foreach ( _get_cron_array() as $events ) {
+					foreach ( $events['wob_forget_files'] ?? array() as $event ) {
+						Site\Forms::forget_files( ...$event['args'] );
+					}
+				}
+				wp_unschedule_hook( 'wob_forget_files' );
+			}
+		);
 	}
 }

@@ -11,6 +11,7 @@ use WPOpenBuilder\Ai\Connection;
 use WPOpenBuilder\Ai\Untrusted;
 use WPOpenBuilder\Document\Revision;
 use WPOpenBuilder\Document\Store;
+use WPOpenBuilder\Elements\Registry;
 use WPOpenBuilder\Elements\Sanitizer;
 use WPOpenBuilder\Net;
 
@@ -571,7 +572,7 @@ final class Content {
 				$input['content'] = Sanitizer::html( $input['content'] );
 			}
 			// The elements of the builder have their own door, with its own checks. Cleaning can join the name of one, so it goes first.
-			if ( str_contains( $input['content'], 'wp:wob/' ) ) {
+			if ( preg_match( '#' . Registry::pattern() . '#', $input['content'] ) ) {
 				return new \WP_Error( 'use_document_tools', 'Elements of the builder are written with document-create, not as blocks in the content.', array( 'status' => 400 ) );
 			}
 			if ( $id && empty( $input['rev'] ) ) {

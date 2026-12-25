@@ -268,8 +268,9 @@ final class Templates {
 		$before             = Renderer::$editing;
 		Renderer::$editing  = false;
 		try {
+			// The entry and not its id: in a preview it has the text of the draft.
 			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
-			$html = (string) apply_filters( 'the_content', get_the_content( null, false, $id ) );
+			$html = (string) apply_filters( 'the_content', get_the_content( null, false, get_post() ) );
 			return $html . ( $editing ? '' : wp_link_pages( array( 'echo' => false ) ) );
 		} finally {
 			Renderer::$editing = $before;

@@ -287,4 +287,15 @@ class SiteTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'Only for members', $answer );
 		$this->assertStringNotContainsString( 'Only for members', get_the_excerpt( $id ) );
 	}
+
+	/**
+	 * A preview changes the entry in memory, and that is the text that has to be seen.
+	 */
+	public function test_preview_text() {
+		$id   = self::factory()->post->create( array( 'post_content' => 'Published' ) );
+		$copy = clone get_post( $id );
+		$copy->post_content = 'Draft';
+		$GLOBALS['post']    = $copy; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		$this->assertStringContainsString( 'Draft', Templates::entry_content() );
+	}
 }

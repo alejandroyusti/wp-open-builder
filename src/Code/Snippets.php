@@ -174,7 +174,7 @@ final class Snippets {
 	 * Visits the site once, so an error appears now and not in front of a customer.
 	 *
 	 * @param string $place Where the code runs.
-	 * @return bool Whether the site answered, even if it was with an error.
+	 * @return bool Whether the visit reached WordPress, even if it answered with an error.
 	 */
 	private static function visit( string $place ): bool {
 		$answered = true;
@@ -191,7 +191,8 @@ final class Snippets {
 					'sslverify' => false,
 				)
 			);
-			$answered = $answered && ! is_wp_error( $answer );
+			// Nothing, or the door of a site with a password.
+			$answered = $answered && ! in_array( (int) wp_remote_retrieve_response_code( $answer ), array( 0, 401, 403 ), true );
 		}
 		return $answered;
 	}
@@ -200,9 +201,10 @@ final class Snippets {
 	 * Mark of a visit that the site makes to itself. Nobody else can write it.
 	 *
 	 * @param string $url Address.
+	 * @param int    $ago Hours ago. It stays written in the records of the server, so it does not last.
 	 */
-	private static function token( string $url ): string {
-		return wp_hash( 'wob-check' . wp_parse_url( $url, PHP_URL_PATH ) );
+	private static function token( string $url, int $ago = 0 ): string {
+		return wp_hash( 'wob-check' . wp_parse_url( $url, PHP_URL_PATH ) . ( (int) ( time() / HOUR_IN_SECONDS ) - $ago ) );
 	}
 
 	/**
@@ -215,8 +217,9 @@ final class Snippets {
 		// phpcs:disable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput -- They are only compared.
 		$path  = '/' . ltrim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
 		$token = $_GET['wob-check'] ?? '';
+		$plain = ! $_GET && ! $_POST && ! $_COOKIE && wp_parse_url( home_url( '/' ), PHP_URL_PATH ) === $path;
 		// phpcs:enable
-		$sure = is_string( $token ) && hash_equals( self::token( $path ), $token );
+		$sure = is_string( $token ) && ( hash_equals( self::token( $path ), $token ) || hash_equals( self::token( $path, 1 ), $token ) );
 		try {
 			$sure = $sure || current_user_can( 'manage_options' );
 		} catch ( \Throwable ) {
@@ -227,14 +230,15 @@ final class Snippets {
 			self::stop( $ids, $error );
 			return;
 		}
-		// Anyone could make it fail on purpose with an odd address. It only stops if a clean visit to the home page fails too.
+		// Anyone could make it fail on purpose with odd data. It only stops if a clean visit to the home page fails too.
+		if ( get_transient( 'wob_code_check' ) ) {
+			return;
+		}
+		set_transient( 'wob_code_check', 1, MINUTE_IN_SECONDS );
 		self::note( $ids, $error );
-		if ( ! get_transient( 'wob_code_check' ) ) {
-			set_transient( 'wob_code_check', 1, MINUTE_IN_SECONDS );
-			if ( ! self::visit( is_admin() ? 'admin' : 'site' ) ) {
-				// Some servers cannot visit themselves. A working site matters more than the code.
-				self::stop( $ids, $error );
-			}
+		if ( ! self::visit( is_admin() ? 'admin' : 'site' ) && $plain ) {
+			// Some servers cannot visit themselves, but this visit was already a clean one.
+			self::stop( $ids, $error );
 		}
 	}
 

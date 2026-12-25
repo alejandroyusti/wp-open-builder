@@ -301,4 +301,21 @@ class DocumentTest extends WP_UnitTestCase {
 		$loop = $this->op( 'document-save', array( 'id' => $a['id'], 'rev' => $a['rev'], 'nodes' => array( array( 'type' => 'wob/component', 'attrs' => array( 'ref' => $b['slug'] ) ) ) ) );
 		$this->assertSame( 'component_loop', $loop->get_error_code() );
 	}
+
+	/**
+	 * A preview uses the settings of the draft, and they are cleaned like the others.
+	 */
+	public function test_preview_settings() {
+		$id = $this->op( 'document-create', array( 'title' => 'A', 'nodes' => $this->nodes(), 'settings' => array( 'layout' => 'full' ), 'status' => 'publish' ) )['id'];
+		require_once ABSPATH . 'wp-admin/includes/post.php';
+		$copy = wp_create_post_autosave( wp_slash( array( 'post_ID' => $id, 'post_type' => 'page', 'post_title' => 'A', 'post_excerpt' => '', 'post_content' => 'Other' ) ) );
+		update_metadata( 'post', $copy, '_wob_settings', array( 'layout' => 'canvas', 'css' => 'p{color:red}</style><script>steal()</script>' ) );
+		$GLOBALS['post'] = get_post( $id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		add_filter( 'get_post_metadata', '_wp_preview_meta_filter', 10, 4 );
+		$settings = Store::load( $id )['settings'];
+		remove_filter( 'get_post_metadata', '_wp_preview_meta_filter', 10 );
+		$this->assertSame( 'canvas', $settings['layout'] );
+		$this->assertStringNotContainsString( '<', $settings['css'] ?? '' );
+		$this->assertSame( 'full', Store::load( $id )['settings']['layout'] );
+	}
 }

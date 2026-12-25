@@ -167,7 +167,8 @@ final class Frontend {
 	public static function styles(): void {
 		if ( is_singular() && Store::is_document( get_queried_object_id() ) && ! post_password_required() ) {
 			Sheet::enqueue_design();
-			Sheet::enqueue( get_queried_object_id() );
+			$post = get_queried_object();
+			Sheet::enqueue( get_queried_object_id(), is_preview() && $post instanceof \WP_Post ? Tree::parse( $post->post_content ) : null );
 		}
 	}
 

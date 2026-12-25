@@ -70,7 +70,7 @@ final class Sanitizer {
 				if ( $strict || ! current_user_can( 'unfiltered_html' ) ) {
 					$raw = self::html( $raw );
 				}
-				if ( $strict && str_contains( $raw, 'wp:wob/' ) ) {
+				if ( $strict && preg_match( '#' . Registry::pattern() . '#', $raw ) ) {
 					// Our own elements have to come in as such, where every value is checked. Cleaning can join the name of one, so it goes first.
 					$issues[] = self::issue( 'hidden_element', $id );
 					continue;
@@ -111,7 +111,20 @@ final class Sanitizer {
 	 * @param string $html HTML.
 	 */
 	public static function html( string $html ): string {
-		return wp_kses_post( (string) preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $html ) );
+		$out   = '';
+		$at    = 0;
+		$lower = strtolower( $html );
+		// One expression for all of it gives up with a long text.
+		while ( preg_match( '#<(script|style)\b#', $lower, $open, PREG_OFFSET_CAPTURE, $at ) ) {
+			$close = strpos( $lower, '</' . $open[1][0], $open[0][1] );
+			$end   = false === $close ? false : strpos( $lower, '>', $close );
+			if ( false === $end ) {
+				break;
+			}
+			$out .= substr( $html, $at, $open[0][1] - $at );
+			$at   = $end + 1;
+		}
+		return wp_kses_post( $out . substr( $html, $at ) );
 	}
 
 	/**

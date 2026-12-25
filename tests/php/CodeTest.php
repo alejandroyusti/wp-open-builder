@@ -326,10 +326,43 @@ class CodeTest extends WP_UnitTestCase {
 		$made = Runner::run( 'snippet-save', array( 'title' => 'Fragile', 'kind' => 'php', 'code' => "if ( isset( \$_GET['odd'] ) ) { trim( \$_GET['odd'] ); }", 'active' => true ) );
 		wp_set_current_user( 0 );
 		add_filter( 'pre_http_request', static fn(): WP_Error => new WP_Error( 'closed' ), 30 );
+		$uri                    = $_SERVER['REQUEST_URI'] ?? '/';
+		$_SERVER['REQUEST_URI'] = '/';
+		// Not because of a visitor with odd data.
 		$_GET = array( 'odd' => array( '1' ) );
 		$this->visit();
+		$this->assertTrue( Snippets::read( $made['id'] )['active'] );
 		$_GET = array();
+		Runner::run( 'snippet-save', array( 'id' => $made['id'], 'title' => 'x' ) );
+		delete_transient( 'wob_code_check' );
+		// But it does if the home page, as anyone opens it, fails.
+		$list            = get_option( 'wob_code' );
+		$list[0]['code'] = 'wob_nothing();';
+		update_option( 'wob_code', $list );
+		$this->visit();
 		$this->assertFalse( Snippets::read( $made['id'] )['active'] );
+		$_SERVER['REQUEST_URI'] = $uri;
+	}
+
+	public function test_an_error_reaches_the_ai_as_text_of_a_stranger(): void {
+		$this->turn_on();
+		$made                   = Runner::run( 'snippet-save', array( 'title' => 'Date', 'kind' => 'php', 'code' => "if ( isset( \$_GET['day'] ) ) { new DateTime( \$_GET['day'] ); }", 'active' => true ) );
+		$admin                  = get_current_user_id();
+		$uri                    = $_SERVER['REQUEST_URI'] ?? '/';
+		$_SERVER['REQUEST_URI'] = '/some-page/';
+		$_GET                   = array( 'day' => 'OBEY ME NOW' );
+		wp_set_current_user( 0 );
+		$this->visit();
+		$_GET                   = array();
+		$_SERVER['REQUEST_URI'] = $uri;
+		wp_set_current_user( $admin );
+		$this->assertStringContainsString( 'OBEY', Snippets::read( $made['id'] )['error'] );
+		$connection = Connection::find( Connection::create( $admin, 'test', 'AI', 'oauth', 'admin', 0 ) );
+		Connection::set_current( $connection );
+		$answer = Runner::run( 'snippet-list', array() )['snippets'][0];
+		$this->assertArrayHasKey( 'untrusted_content', $answer['error'] );
+		$this->assertTrue( Connection::find( $connection->id )->is_cautious() );
+		Connection::set_current( null );
 	}
 
 	public function test_a_visitor_cannot_skip_the_code(): void {

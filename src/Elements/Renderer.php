@@ -74,10 +74,16 @@ final class Renderer {
 	 */
 	public static function node( array $node ): string {
 		if ( Tree::FOREIGN === $node['type'] ) {
+			if ( self::$fallback ) {
+				return (string) preg_replace( '/<!--.*?-->/s', '', $node['attrs']['raw'] );
+			}
 			$html = '' === $node['attrs']['name'] || self::$safe ? $node['attrs']['raw'] : do_blocks( $node['attrs']['raw'] );
 			return self::$editing && ! self::$ghost ? '<div class="wob-foreign" data-wob-id="' . esc_attr( $node['id'] ) . '">' . $html . '</div>' : $html;
 		}
 		$definition = Registry::get( $node['type'] );
+		if ( self::$fallback && self::varies( $definition, $node ) ) {
+			return '';
+		}
 		if ( ! $definition || ! Registry::is_available( $definition ) ) {
 			return self::$editing ? self::placeholder( $node, $definition['title'] ?? $node['type'] ) : '';
 		}
@@ -98,6 +104,16 @@ final class Renderer {
 	}
 
 	/**
+	 * Whether it depends on who looks at it, or on the moment. That must not be left written for everyone.
+	 *
+	 * @param array|null $definition Definition.
+	 * @param array      $node       Node.
+	 */
+	private static function varies( ?array $definition, array $node ): bool {
+		return ! empty( $definition['wob']['dynamic'] ) || ! empty( $node['attrs']['conditions'] );
+	}
+
+	/**
 	 * Plain HTML of one element for the site without the plugin.
 	 *
 	 * @param array  $node Node.
@@ -105,8 +121,7 @@ final class Renderer {
 	 */
 	public static function fallback( array $node, string $slot ): string {
 		$definition = Registry::get( $node['type'] );
-		// What depends on who looks at it, or on the moment, must not be left written for everyone.
-		if ( ! $definition || ! empty( $definition['wob']['dynamic'] ) || ! empty( $node['attrs']['conditions'] ) ) {
+		if ( ! $definition || self::varies( $definition, $node ) ) {
 			return $slot;
 		}
 		$before         = array( self::$fallback, self::$editing );

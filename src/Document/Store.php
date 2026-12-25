@@ -51,13 +51,24 @@ final class Store {
 	}
 
 	/**
+	 * Settings of a page.
+	 *
+	 * @param int $id Entry id.
+	 */
+	public static function settings( int $id ): array {
+		// In a preview WordPress answers with the ones of the draft, but only if it is asked for the whole list.
+		$settings = get_post_meta( $id, '_wob_settings', false )[0] ?? array();
+		// It does not clean the ones that it keeps in a draft.
+		return is_array( $settings ) ? self::clean_settings( $settings ) : array();
+	}
+
+	/**
 	 * Reads a document, converting it if it comes from an older format.
 	 *
 	 * @param int $id Entry id.
 	 * @return array{nodes: array, settings: array, rev: string}
 	 */
 	public static function load( int $id ): array {
-		$settings = get_post_meta( $id, '_wob_settings', true );
 		$version  = get_post_meta( $id, '_wob_version', true );
 		$nodes    = Tree::parse( (string) get_post_field( 'post_content', $id, 'raw' ) );
 		if ( '' !== $version && (int) $version < self::FORMAT ) {
@@ -65,7 +76,7 @@ final class Store {
 		}
 		return array(
 			'nodes'    => $nodes,
-			'settings' => is_array( $settings ) ? $settings : array(),
+			'settings' => self::settings( $id ),
 			'rev'      => Revision::token( $id ),
 		);
 	}

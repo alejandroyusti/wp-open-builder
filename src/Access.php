@@ -105,9 +105,14 @@ final class Access {
 	 * @param string $stored  Content that the entry had.
 	 */
 	private static function without_new_elements( string $content, string $stored ): string {
+		$pattern = '#<!--\s*' . str_replace( 'wp:', '/?wp:', Registry::pattern() ) . '.*?-->#s';
 		do {
 			$before  = $content;
-			$content = (string) preg_replace_callback( '#<!--\s*/?wp:wob/.*?-->#s', static fn( array $found ): string => str_contains( $stored, $found[0] ) ? $found[0] : '', $content );
+			$content = preg_replace_callback( $pattern, static fn( array $found ): string => str_contains( $stored, $found[0] ) ? $found[0] : '', $content );
+			if ( null === $content ) {
+				// Too long to look at. Nothing changes.
+				return $stored;
+			}
 			// What is left of one piece could make another one.
 		} while ( $before !== $content );
 		return $content;

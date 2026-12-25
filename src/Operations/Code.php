@@ -7,6 +7,7 @@
 
 namespace WPOpenBuilder\Operations;
 
+use WPOpenBuilder\Ai\Untrusted;
 use WPOpenBuilder\Code\Files;
 use WPOpenBuilder\Code\Snippets;
 
@@ -36,7 +37,22 @@ final class Code {
 				'level'       => 'admin',
 				'writes'      => false,
 				'can'         => static fn(): bool => Snippets::can( 'js' ),
-				'run'         => static fn(): array|\WP_Error => Snippets::closed() ?? array( 'snippets' => Snippets::all() ),
+				'run'         => static function ( array $input, Context $context ): array|\WP_Error {
+					$closed = Snippets::closed();
+					if ( $closed ) {
+						return $closed;
+					}
+					$all        = Snippets::all();
+					$connection = $context->connection;
+					foreach ( $all as $at => $one ) {
+						if ( $connection && '' !== $one['error'] ) {
+							// PHP repeats in its messages what a visitor sent.
+							$connection->become_cautious();
+							$all[ $at ]['error'] = Untrusted::wrap( 'code_error', array( $one['error'] ) );
+						}
+					}
+					return array( 'snippets' => $all );
+				},
 			)
 		);
 		Runner::add(

@@ -7,6 +7,7 @@
 
 namespace WPOpenBuilder\Site;
 
+use WPOpenBuilder\Document\Tree;
 use WPOpenBuilder\Elements\Element;
 use WPOpenBuilder\Elements\Renderer;
 
@@ -76,7 +77,12 @@ final class Shop {
 		$before  = $product;
 		$product = $found; // phpcs:ignore WordPress.WP.GlobalVariablesOverride, WordPress.NamingConventions.PrefixAllGlobals
 		$part    = $el->attrs['part'];
-		$html    = match ( $part ) {
+		$text    = array(
+			'excerpt' => $found->get_short_description( 'edit' ),
+			'tabs'    => $found->get_description( 'edit' ),
+		);
+		// These two pass through the filters of other plugins.
+		$html = Renderer::$safe && isset( $text[ $part ] ) ? wp_kses_post( wpautop( Tree::readable( $text[ $part ] ) ) ) : match ( $part ) {
 			'title'   => '<h1 class="wob-heading">' . esc_html( $found->get_name() ) . '</h1>',
 			'price'   => '<p class="price">' . $found->get_price_html() . '</p>',
 			'add'     => is_singular( 'product' ) && get_queried_object_id() === $found->get_id() ? self::printed( 'woocommerce_template_single_add_to_cart' ) : self::printed( 'woocommerce_template_loop_add_to_cart' ),

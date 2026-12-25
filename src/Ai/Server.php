@@ -87,7 +87,8 @@ TEXT;
 	 */
 	private static function is_here(): bool {
 		// phpcs:disable WordPress.Security.NonceVerification
-		if ( isset( $_POST['rest_route'] ) ) {
+		// An AI sends JSON. Anything else in the address or in a form would be for other plugins.
+		if ( $_POST || array_diff_key( $_GET, array( 'rest_route' => true ) ) ) {
 			return false;
 		}
 		$path  = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), PHP_URL_PATH );

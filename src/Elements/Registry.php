@@ -92,6 +92,14 @@ final class Registry {
 	}
 
 	/**
+	 * Regular expression that finds our elements, and the ones that other plugins added, written as blocks.
+	 */
+	public static function pattern(): string {
+		$others = array_filter( array_keys( self::all() ), static fn( string $name ): bool => ! str_starts_with( $name, 'wob/' ) );
+		return 'wp:(?:wob/' . implode( '', array_map( static fn( string $name ): string => '|' . preg_quote( $name, '#' ) . '(?![a-z0-9_-])', $others ) ) . ')';
+	}
+
+	/**
 	 * One definition.
 	 *
 	 * @param string $name Block name.
