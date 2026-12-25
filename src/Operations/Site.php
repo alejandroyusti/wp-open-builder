@@ -231,7 +231,7 @@ final class Site {
 			'extension-change',
 			array(
 				'label'       => __( 'Install, activate or update a plugin or theme', 'wp-open-builder' ),
-				'description' => 'Installs from WordPress.org, activates, deactivates or updates. "slug" is the name in the address of WordPress.org, or the "slug" from extension-list. Nothing is deleted from here.',
+				'description' => 'Installs a plugin or theme from WordPress.org, activates, deactivates or updates it. "slug" is the name in the address of WordPress.org, or the "slug" from extension-list. Nothing is deleted from here.',
 				'level'       => 'admin',
 				'sensitive'   => true,
 				'input'       => array(

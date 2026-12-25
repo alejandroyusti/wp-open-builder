@@ -134,11 +134,13 @@ final class Connection {
 	}
 
 	/**
-	 * Every connection, for the screen.
+	 * Connections for the screen: all of them, or those of one user.
+	 *
+	 * @param int $user_id User. 0 for all.
 	 */
-	public static function all(): array {
+	public static function all( int $user_id = 0 ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC LIMIT 200', Install::table( 'connections' ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE %d IN ( 0, user_id ) ORDER BY id DESC LIMIT 200', Install::table( 'connections' ), $user_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		return array_map(
 			static fn( array $row ): array => array(
 				'id'        => (int) $row['id'],
@@ -171,7 +173,49 @@ final class Connection {
 	 * Whether it can work now.
 	 */
 	public function is_active(): bool {
-		return 'active' === $this->status && ( '' === $this->expires || $this->expires > current_time( 'mysql', true ) );
+		return 'active' === $this->status && ! $this->is_expired();
+	}
+
+	/**
+	 * Whether its time ended.
+	 */
+	public function is_expired(): bool {
+		return '' !== $this->expires && $this->expires <= current_time( 'mysql', true );
+	}
+
+	/**
+	 * Notes that it was used, at most once per minute.
+	 */
+	public function touch(): void {
+		global $wpdb;
+		if ( $this->id ) {
+			$wpdb->query( $wpdb->prepare( 'UPDATE %i SET last_used = %s WHERE id = %d AND ( last_used IS NULL OR last_used < %s )', Install::table( 'connections' ), current_time( 'mysql', true ), $this->id, gmdate( 'Y-m-d H:i:s', time() - MINUTE_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		}
+	}
+
+	/**
+	 * Ends a connection for good.
+	 */
+	public function revoke(): void {
+		global $wpdb;
+		self::update( $this->id, array( 'status' => 'revoked' ) );
+		Tokens::revoke_all( $this->id );
+		if ( 'password' === $this->kind ) {
+			$uuid = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT client_id FROM %i WHERE id = %d', Install::table( 'connections' ), $this->id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			\WP_Application_Passwords::delete_application_password( $this->user_id, $uuid );
+		}
+	}
+
+	/**
+	 * Ends the connections of a deleted user.
+	 *
+	 * @param int $user_id User.
+	 */
+	public static function forget_user( int $user_id ): void {
+		global $wpdb;
+		foreach ( $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE user_id = %d', Install::table( 'connections' ), $user_id ) ) as $id ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			self::find( (int) $id )?->revoke();
+		}
 	}
 
 	/**

@@ -18,12 +18,100 @@ use WPOpenBuilder\Settings;
 final class Assistants {
 
 	/**
+	 * Operations that are not a tool of their own.
+	 *
+	 * @param string $query Words.
+	 * @param string $name  Exact name.
+	 */
+	private static function find( string $query, string $name ): array|\WP_Error {
+		$name = (string) preg_replace( '#^wob/#', '', $name );
+		if ( '' !== $name ) {
+			$definition = Runner::get( $name );
+			if ( ! $definition || ( $definition['person'] && Connection::current() ) ) {
+				return new \WP_Error( 'unknown_operation', __( 'That operation does not exist.', 'wp-open-builder' ), array( 'status' => 404 ) );
+			}
+			return array(
+				'name'        => $name,
+				'description' => $definition['description'],
+				'input'       => Runner::schema( $definition ),
+			);
+		}
+		$found = array();
+		$names = array_merge( array_keys( Runner::all() ), array_values( (array) Settings::get( 'ai_abilities' ) ) );
+		$words = preg_split( '/\W+/', strtolower( $query ), -1, PREG_SPLIT_NO_EMPTY );
+		foreach ( $names as $each ) {
+			$definition = Runner::get( $each );
+			if ( ! $definition || $definition['tool'] || $definition['person'] ) {
+				continue;
+			}
+			$text = strtolower( $each . ' ' . $definition['description'] );
+			if ( ! $words || array_filter( $words, static fn( string $word ): bool => str_contains( $text, rtrim( $word, 's' ) ) ) ) {
+				$found[] = array(
+					'name'        => $each,
+					'description' => $definition['description'],
+					'level'       => is_string( $definition['level'] ) ? $definition['level'] : 'depends on the input',
+					'approval'    => true === $definition['sensitive'],
+				);
+			}
+		}
+		return array( 'operations' => $found );
+	}
+
+	/**
 	 * Adds the operations.
 	 */
 	public static function register(): void {
 		$admin = static fn(): bool => current_user_can( 'manage_options' );
 		$id    = array( 'type' => 'integer' );
+		// Whoever connected an AI can see and stop that connection.
+		$anyone = static fn(): bool => current_user_can( 'edit_posts' );
+		$theirs = static fn(): array => Connection::all( current_user_can( 'manage_options' ) ? 0 : get_current_user_id() );
 
+		Runner::add(
+			'operation-find',
+			array(
+				'label'       => __( 'Find operations', 'wp-open-builder' ),
+				'description' => 'Finds what else can be done and that is not a tool of its own: users, settings, plugins, comments, forms, library, classes, imports and more, plus abilities of other plugins that the administrator allowed. Without a query it lists them all. With a name it answers its input.',
+				'level'       => 'read',
+				'tool'        => true,
+				'input'       => array(
+					'query' => array(
+						'type'        => 'string',
+						'description' => 'Words in English, for example "comment" or "plugin".',
+					),
+					'name'  => array(
+						'type'        => 'string',
+						'description' => 'Exact name, to get its input.',
+					),
+				),
+				'can'         => static fn(): bool => is_user_logged_in(),
+				'run'         => static fn( array $input ): array|\WP_Error => self::find( (string) ( $input['query'] ?? '' ), (string) ( $input['name'] ?? '' ) ),
+			)
+		);
+		Runner::add(
+			'operation-run',
+			array(
+				'label'       => __( 'Run an operation', 'wp-open-builder' ),
+				'description' => 'Runs an operation found with operation-find. It has the same permissions, approvals and history as the rest.',
+				'level'       => 'read',
+				'writes'      => false,
+				'post'        => true,
+				'tool'        => true,
+				'input'       => array(
+					'name'  => array( 'type' => 'string' ),
+					'input' => array(
+						'type'        => 'object',
+						'description' => 'Input of the operation. It accepts dry_run if the operation writes.',
+					),
+				),
+				'required'    => array( 'name' ),
+				'can'         => static fn(): bool => is_user_logged_in(),
+				'run'         => static function ( array $input ): array|\WP_Error {
+					$name = (string) preg_replace( '#^wob/#', '', $input['name'] );
+					return 'operation-run' === $name ? new \WP_Error( 'unknown_operation', __( 'That operation does not exist.', 'wp-open-builder' ), array( 'status' => 404 ) ) : Runner::run( $name, (array) ( $input['input'] ?? array() ) );
+				},
+			)
+		);
 		Runner::add(
 			'activity-list',
 			array(
@@ -113,12 +201,11 @@ final class Assistants {
 				'level'       => 'admin',
 				'person'      => true,
 				'writes'      => false,
-				'can'         => $admin,
-				'run'         => static fn(): array => array(
-					'connections'  => Connection::all(),
+				'can'         => $anyone,
+				'run'         => static fn(): array => array( 'connections' => $theirs() ) + ( current_user_can( 'manage_options' ) ? array(
 					'paused'       => \WPOpenBuilder\Ai\Shields::is_paused(),
 					'destinations' => Destinations::known(),
-				),
+				) : array() ),
 			)
 		);
 		Runner::add(
@@ -136,18 +223,104 @@ final class Assistants {
 					),
 				),
 				'required'    => array( 'id', 'status' ),
-				'can'         => $admin,
-				'run'         => static function ( array $input ): array|\WP_Error {
+				'can'         => $anyone,
+				'run'         => static function ( array $input ) use ( $theirs ): array|\WP_Error {
 					$connection = Connection::find( (int) $input['id'] );
-					if ( ! $connection || 'revoked' === $connection->status ) {
+					if ( ! $connection || 'revoked' === $connection->status || ( get_current_user_id() !== $connection->user_id && ! current_user_can( 'manage_options' ) ) ) {
 						return new \WP_Error( 'connection_revoked', __( 'A revoked connection cannot come back. Connect again.', 'wp-open-builder' ), array( 'status' => 400 ) );
 					}
-					Connection::update( $connection->id, array( 'status' => $input['status'] ) );
 					if ( 'revoked' === $input['status'] ) {
-						\WPOpenBuilder\Ai\Tokens::revoke_all( $connection->id );
+						$connection->revoke();
+					} else {
+						Connection::update( $connection->id, array( 'status' => $input['status'] ) );
 					}
-					return array( 'connections' => Connection::all() );
+					return array( 'connections' => $theirs() );
 				},
+			)
+		);
+		Runner::add(
+			'password-create',
+			array(
+				'label'       => __( 'Password for a local tool', 'wp-open-builder' ),
+				'description' => 'Creates an application password that only opens the AI address, for tools that cannot connect with a button.',
+				'level'       => 'admin',
+				'person'      => true,
+				'quiet'       => true,
+				'input'       => array(
+					'name'  => array(
+						'type'      => 'string',
+						'minLength' => 1,
+						'maxLength' => 80,
+					),
+					'level' => array(
+						'type' => 'string',
+						'enum' => array_keys( Connection::LEVELS ),
+					),
+					'days'  => array(
+						'type'    => 'integer',
+						'minimum' => 0,
+						'maximum' => 365,
+						'default' => 90,
+					),
+				),
+				'required'    => array( 'name', 'level' ),
+				'can'         => static fn( array $input ): bool => current_user_can( 'edit_posts' ) && in_array( $input['level'] ?? 'read', \WPOpenBuilder\Ai\OAuth::levels(), true ) && wp_is_application_passwords_available_for_user( get_current_user_id() ),
+				'run'         => static function ( array $input, Context $context ) use ( $theirs ): array|\WP_Error {
+					if ( $context->dry_run ) {
+						return array();
+					}
+					$made = \WP_Application_Passwords::create_new_application_password( get_current_user_id(), array( 'name' => 'WP Open Builder: ' . sanitize_text_field( $input['name'] ) . ' ' . gmdate( 'Y-m-d H:i:s' ) ) );
+					if ( is_wp_error( $made ) ) {
+						return $made;
+					}
+					Connection::create( get_current_user_id(), $made[1]['uuid'], sanitize_text_field( $input['name'] ), 'password', $input['level'], (int) $input['days'] );
+					return array(
+						'user'        => wp_get_current_user()->user_login,
+						'password'    => \WP_Application_Passwords::chunk_password( $made[0] ),
+						'url'         => \WPOpenBuilder\Ai\Server::url(),
+						'connections' => $theirs(),
+					);
+				},
+			)
+		);
+		Runner::add(
+			'ai-setup',
+			array(
+				'label'       => __( 'Turn on the AI control', 'wp-open-builder' ),
+				'description' => 'Installs the official MCP Adapter of WordPress if it is missing and opens the address for the AI.',
+				'level'       => 'admin',
+				'person'      => true,
+				'input'       => array( 'on' => array( 'type' => 'boolean' ) ),
+				'required'    => array( 'on' ),
+				'can'         => static fn( array $input ): bool => current_user_can( 'manage_options' ) && ( empty( $input['on'] ) || \WPOpenBuilder\Ai\Server::is_ready() || ( current_user_can( 'install_plugins' ) && current_user_can( 'activate_plugins' ) ) ),
+				'run'         => static function ( array $input, Context $context ): array|\WP_Error {
+					if ( $context->dry_run ) {
+						return array();
+					}
+					if ( $input['on'] && ! \WPOpenBuilder\Ai\Server::is_ready() ) {
+						foreach ( array( 'install', 'activate' ) as $action ) {
+							$done = Extensions::change( 'plugin', $action, 'mcp-adapter', $context );
+							if ( is_wp_error( $done ) ) {
+								return $done;
+							}
+						}
+						$context->undo = array();
+					}
+					Settings::update( array( 'ai_enabled' => $input['on'] ) );
+					return array( 'on' => $input['on'] );
+				},
+			)
+		);
+		Runner::add(
+			'ai-check',
+			array(
+				'label'       => __( 'Check the AI connection', 'wp-open-builder' ),
+				'description' => 'Checks what a hosting usually breaks: addresses, HTTPS and the header with the credential.',
+				'level'       => 'admin',
+				'person'      => true,
+				'writes'      => false,
+				'can'         => $admin,
+				'run'         => static fn(): array => \WPOpenBuilder\Ai\Health::check(),
 			)
 		);
 		Runner::add(

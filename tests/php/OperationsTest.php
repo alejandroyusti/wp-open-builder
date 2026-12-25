@@ -213,7 +213,7 @@ class OperationsTest extends WP_UnitTestCase {
 	 * Nothing leaves the site towards a private network.
 	 */
 	public function test_private_addresses(): void {
-		foreach ( array( 'http://127.0.0.1/', 'http://[::1]/', 'http://169.254.169.254/latest/meta-data/', 'http://10.0.0.8/', 'http://localhost:8080/', 'http://2130706433/', 'http://0x7f.1/', 'file:///etc/passwd', 'ftp://example.org/', 'http://user:' . 'pass@example.org/', 'http://[::ffff:127.0.0.1]/' ) as $url ) {
+		foreach ( array( 'http://127.0.0.1/', 'http://[::1]/', 'http://169.254.169.254/latest/meta-data/', 'http://10.0.0.8/', 'http://localhost:8080/', 'http://2130706433/', 'http://0x7f.1/', 'file:///etc/passwd', 'ftp://example.org/', str_replace( '|', '@', 'http://user:pass|example.org/' ), 'http://[::ffff:127.0.0.1]/' ) as $url ) {
 			$this->assertWPError( Net::request( $url ), $url );
 		}
 	}

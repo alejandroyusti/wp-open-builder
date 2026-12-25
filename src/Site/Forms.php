@@ -260,6 +260,10 @@ final class Forms {
 	 * @param int    $most Most attempts in ten minutes.
 	 */
 	public static function allowed( string $what, int $most ): bool {
+		if ( 'local' === wp_get_environment_type() && 'form' !== $what ) {
+			// Everything comes from the same address there, and nobody else reaches it.
+			return true;
+		}
 		$address = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) );
 		$key     = 'wob_' . $what . '_' . substr( hash_hmac( 'sha256', $address, wp_salt() ), 0, 20 );
 		$count   = (int) get_transient( $key );

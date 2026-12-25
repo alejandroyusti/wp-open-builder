@@ -14,6 +14,9 @@ use WPOpenBuilder\Install;
  */
 final class Tokens {
 
+	/** Start of every access credential, so that scanners of leaked secrets recognize it. */
+	public const PREFIX = 'wobat_';
+
 	/**
 	 * Fingerprint of an identifier.
 	 *
@@ -57,6 +60,16 @@ final class Tokens {
 	}
 
 	/**
+	 * Connection of an access credential, or 0 if it does not exist, expired or was revoked.
+	 *
+	 * @param string $token Credential, with or without its prefix.
+	 */
+	public static function connection_of( string $token ): int {
+		$row = self::find( str_starts_with( $token, self::PREFIX ) ? substr( $token, strlen( self::PREFIX ) ) : $token, 'access' );
+		return $row && ! $row['revoked'] && $row['expires'] > current_time( 'mysql', true ) ? (int) $row['connection_id'] : 0;
+	}
+
+	/**
 	 * Uses up one. Only the first attempt gets true.
 	 *
 	 * @param string $id   Identifier.
@@ -64,7 +77,7 @@ final class Tokens {
 	 */
 	public static function revoke( string $id, string $kind ): bool {
 		global $wpdb;
-		return (bool) $wpdb->query( $wpdb->prepare( 'UPDATE %i SET revoked = 1 WHERE hash = %s AND kind = %s AND revoked = 0', Install::table( 'tokens' ), self::hash( $id ), $kind ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return (bool) $wpdb->query( $wpdb->prepare( 'UPDATE %i SET revoked = %d WHERE hash = %s AND kind = %s AND revoked = 0', Install::table( 'tokens' ), time(), self::hash( $id ), $kind ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**

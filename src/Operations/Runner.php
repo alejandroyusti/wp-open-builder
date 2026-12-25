@@ -78,6 +78,15 @@ final class Runner {
 	}
 
 	/**
+	 * One operation, ours or an ability of another plugin that an administrator turned on.
+	 *
+	 * @param string $name Name.
+	 */
+	public static function get( string $name ): ?array {
+		return self::all()[ $name ] ?? Foreign::operation( $name );
+	}
+
+	/**
 	 * Publishes the operations as abilities.
 	 */
 	public static function boot(): void {
@@ -105,7 +114,10 @@ final class Runner {
 							'category'            => 'wob',
 							'input_schema'        => self::schema( $definition ),
 							'output_schema'       => array( 'type' => 'object' ),
-							'permission_callback' => static fn( $input = array() ): bool|\WP_Error => self::check( $name, (array) $input ),
+							'permission_callback' => static function ( $input = array() ) use ( $name ): bool|\WP_Error {
+								$allowed = self::check( $name, (array) $input );
+								return is_wp_error( $allowed ) ? self::explain( $allowed ) : $allowed;
+							},
 							'execute_callback'    => static fn( $input = array() ): array|\WP_Error => self::run( $name, (array) $input ),
 							'meta'                => array(
 								'show_in_rest' => true,
@@ -171,7 +183,7 @@ final class Runner {
 	 * @return true|\WP_Error
 	 */
 	public static function check( string $name, array $input ): true|\WP_Error {
-		$definition = self::all()[ $name ] ?? null;
+		$definition = self::get( $name );
 		if ( ! $definition ) {
 			return new \WP_Error( 'unknown_operation', __( 'That operation does not exist.', 'wp-open-builder' ), array( 'status' => 404 ) );
 		}
@@ -197,7 +209,7 @@ final class Runner {
 		if ( is_wp_error( $allowed ) ) {
 			return self::explain( $allowed );
 		}
-		$definition = self::all()[ $name ];
+		$definition = (array) self::get( $name );
 		$connection = Connection::current();
 		$dry_run    = $definition['writes'] && ! empty( $input['dry_run'] );
 		unset( $input['dry_run'] );
@@ -209,6 +221,11 @@ final class Runner {
 			}
 			$reason = Shields::needs_approval( $definition, $input, $connection );
 			if ( '' !== $reason ) {
+				// A person is only bothered with something that can be done.
+				$trial = empty( $definition['foreign'] ) ? self::execute( $name, $input, new Context( $connection, true ) ) : array();
+				if ( is_wp_error( $trial ) ) {
+					return self::explain( $trial );
+				}
 				if ( $dry_run ) {
 					return array(
 						'dry_run'           => true,
@@ -233,8 +250,11 @@ final class Runner {
 	 * @return array|\WP_Error
 	 */
 	public static function execute( string $name, array $input, Context $context ): array|\WP_Error {
-		$definition = self::all()[ $name ];
+		$definition = (array) self::get( $name );
 		$schema     = array( 'default' => null ) + self::schema( $definition );
+		if ( $context->dry_run && ! empty( $definition['foreign'] ) ) {
+			return new \WP_Error( 'no_dry_run', __( 'This ability belongs to another plugin and cannot be tried without doing it.', 'wp-open-builder' ), array( 'status' => 400 ) );
+		}
 		$valid      = rest_validate_value_from_schema( $input, $schema, 'input' );
 		if ( is_wp_error( $valid ) ) {
 			return $valid;

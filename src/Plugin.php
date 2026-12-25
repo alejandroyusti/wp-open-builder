@@ -29,6 +29,9 @@ final class Plugin {
 		Site\Forms::boot();
 		Site\Tests::boot();
 		Site\Shop::boot();
+		Ai\Server::boot();
+		Ai\OAuth::boot();
+		Ai\Notices::boot();
 		Admin\Screens::boot();
 		Admin\Editor::boot();
 

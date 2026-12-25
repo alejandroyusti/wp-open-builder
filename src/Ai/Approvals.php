@@ -41,7 +41,7 @@ final class Approvals {
 					'user_id'       => $connection->user_id,
 					'operation'     => $name,
 					'input'         => $json,
-					'summary'       => Runner::summary( Runner::all()[ $name ], $input ),
+					'summary'       => Runner::summary( (array) Runner::get( $name ), $input ),
 					'reason'        => $reason,
 					'status'        => 'pending',
 					'created'       => current_time( 'mysql', true ),
@@ -86,7 +86,7 @@ final class Approvals {
 			static fn( array $row ): array => array(
 				'id'         => (int) $row['id'],
 				'operation'  => $row['operation'],
-				'label'      => Runner::all()[ $row['operation'] ]['label'] ?? $row['operation'],
+				'label'      => Runner::get( $row['operation'] )['label'] ?? $row['operation'],
 				'summary'    => $row['summary'],
 				'reason'     => $row['reason'],
 				'status'     => self::state( $row ),
@@ -142,10 +142,10 @@ final class Approvals {
 		global $wpdb;
 		$table = Install::table( 'approvals' );
 		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		if ( ! $row || ! isset( Runner::all()[ $row['operation'] ] ) ) {
+		if ( ! $row || ! Runner::get( $row['operation'] ) ) {
 			return new \WP_Error( 'not_found', __( 'That request does not exist.', 'wp-open-builder' ), array( 'status' => 404 ) );
 		}
-		$definition = Runner::all()[ $row['operation'] ];
+		$definition = (array) Runner::get( $row['operation'] );
 		$input      = (array) json_decode( $row['input'], true );
 		if ( $approve && ! $definition['can']( $input ) ) {
 			return new \WP_Error( 'not_allowed', __( 'Your user could not do this either, so it cannot approve it.', 'wp-open-builder' ), array( 'status' => 403 ) );

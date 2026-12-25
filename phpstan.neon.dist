@@ -24,5 +24,9 @@ parameters:
 				- src/Operations/Products.php
 				- src/Operations/Undo.php
 			reportUnmatched: false
+		# The connector of WordPress is another plugin. Only this class touches it.
+		-
+			message: '#WP\\MCP|WP_CLI::get_runner#'
+			path: src/Ai/Server.php
 	bootstrapFiles:
 		- tests/wp-cli.stub
