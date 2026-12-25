@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<ruleset name="WP Open Builder">
+	<file>.</file>
+	<exclude-pattern>/(vendor|vendor-prefixed|node_modules|languages)/</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<rule ref="WordPress-Extra">
+		<!-- Classes use one PSR-4 file each. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array"><element value="wp-open-builder"/></property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="WPOpenBuilder"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

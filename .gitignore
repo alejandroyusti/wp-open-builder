@@ -1,0 +1,11 @@
+/node_modules/
+/vendor/
+/vendor-prefixed/
+/test-results/
+/.phpunit.result.cache
+.env*
+!.env.example
+*.key
+*.pem
+*.zip
+.wp-env.override.json

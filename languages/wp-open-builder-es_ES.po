@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_ES\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-25T08:02:29+00:00\n"
+"POT-Creation-Date: 2026-12-25T08:02:29+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: WP Open Builder\n"
+"Report-Msgid-Bugs-To: \n"
+"X-Domain: wp-open-builder\n"
+
+#. Plugin Name of the plugin
+#: wp-open-builder.php:3
+msgid "WP Open Builder"
+msgstr "WP Open Builder"
+
+#. Plugin URI of the plugin
+#: wp-open-builder.php:4
+msgid "https://github.com/alejandroyusti/wp-open-builder"
+msgstr "https://github.com/alejandroyusti/wp-open-builder"
+
+#. Description of the plugin
+#: wp-open-builder.php:5
+msgid "Free, open source visual builder for WordPress. Work with the mouse or with Claude and ChatGPT. Under construction: do not use on real sites."
+msgstr "Constructor visual para WordPress, gratis y de código abierto. Trabaja con el ratón o con Claude y ChatGPT. En construcción: no lo uses en sitios reales."
+
+#. Author of the plugin
+#: wp-open-builder.php:9
+msgid "WP Open Builder contributors"
+msgstr "Colaboradores de WP Open Builder"
+
+#. translators: 1: required WordPress version, 2: required PHP version, 3: current WordPress version, 4: current PHP version.
+#: wp-open-builder.php:42
+#, php-format
+msgid "WP Open Builder is paused. It needs WordPress %1$s and PHP %2$s or newer, and this site has WordPress %3$s and PHP %4$s. You can update WordPress from the dashboard and change the PHP version in your hosting panel. Your pages are still there."
+msgstr "WP Open Builder está en pausa. Necesita WordPress %1$s y PHP %2$s o superior, y este sitio tiene WordPress %3$s y PHP %4$s. Puedes actualizar WordPress desde el escritorio y cambiar la versión de PHP en el panel de tu hosting. Tus páginas siguen ahí."
+
+#: wp-open-builder.php:50
+msgid "WP Open Builder is paused because this copy is source code, not an installable version. There is no installable version yet."
+msgstr "WP Open Builder está en pausa porque esta copia es código fuente, no una versión instalable. Todavía no hay una versión instalable."

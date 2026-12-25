@@ -1,0 +1,25 @@
+{
+	"name": "wp-open-builder",
+	"private": true,
+	"type": "module",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"env": "wp-env",
+		"composer": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder composer",
+		"typecheck": "tsc",
+		"test:php": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder vendor/bin/phpunit",
+		"test:browser": "playwright test",
+		"test:old": "wp-env run cli wp eval-file wp-content/plugins/wp-open-builder/tests/old-versions.php",
+		"check:privacy": "node scripts/check-privacy.mjs",
+		"i18n": "wp-env run cli --env-cwd=wp-content/plugins/wp-open-builder sh scripts/i18n.sh"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.66.1",
+		"@types/node": "^24.19.5",
+		"@wordpress/env": "^12.4.1",
+		"typescript": "^7.1.2"
+	}
+}

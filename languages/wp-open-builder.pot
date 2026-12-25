@@ -1,0 +1,45 @@
+# Copyright (C) 2026 WP Open Builder contributors
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: \n"
+"Project-Id-Version: WP Open Builder 0.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/alejandroyusti/wp-open-builder/issues\n"
+"X-Domain: wp-open-builder\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: wp-open-builder.php:3
+msgid "WP Open Builder"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: wp-open-builder.php:4
+msgid "https://github.com/alejandroyusti/wp-open-builder"
+msgstr ""
+
+#. Description of the plugin
+#: wp-open-builder.php:5
+msgid "Free, open source visual builder for WordPress. Work with the mouse or with Claude and ChatGPT. Under construction: do not use on real sites."
+msgstr ""
+
+#. Author of the plugin
+#: wp-open-builder.php:9
+msgid "WP Open Builder contributors"
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: required PHP version, 3: current WordPress version, 4: current PHP version.
+#: wp-open-builder.php:42
+#, php-format
+msgid "WP Open Builder is paused. It needs WordPress %1$s and PHP %2$s or newer, and this site has WordPress %3$s and PHP %4$s. You can update WordPress from the dashboard and change the PHP version in your hosting panel. Your pages are still there."
+msgstr ""
+
+#: wp-open-builder.php:50
+msgid "WP Open Builder is paused because this copy is source code, not an installable version. There is no installable version yet."
+msgstr ""
