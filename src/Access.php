@@ -73,12 +73,7 @@ final class Access {
 				$ok = false;
 				break;
 			}
-			$content = array();
-			foreach ( Registry::controls( $item['node']['type'] ) as $name => $control ) {
-				if ( in_array( $control['type'], self::CONTENT, true ) && empty( $control['design'] ) ) {
-					$content[ $name ] = true;
-				}
-			}
+			$content = self::content_controls( $item['node']['type'] );
 			$sorted = static function ( array $attrs ) use ( $content ): array {
 				$attrs = Tree::without_empty( array_diff_key( $attrs, $content ) );
 				ksort( $attrs );
@@ -91,6 +86,15 @@ final class Access {
 			}
 		}
 		return $ok ? true : new \WP_Error( 'content_only', __( 'Your role can change texts, images and links, but not the design.', 'wp-open-builder' ), array( 'status' => 403 ) );
+	}
+
+	/**
+	 * Attributes of an element that hold content, as keys. Where a form sends its data is not content.
+	 *
+	 * @param string $type Block name.
+	 */
+	public static function content_controls( string $type ): array {
+		return array_filter( Registry::controls( $type ), static fn( array $control ): bool => in_array( $control['type'], self::CONTENT, true ) && empty( $control['design'] ) );
 	}
 
 	/**

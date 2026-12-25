@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/tab",
+	"title": "Tab",
+	"description": "One tab and its content.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"icon": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "app-window",
+		"container": true,
+		"parent": [
+			"wob/tabs"
+		],
+		"template": {
+			"title": "New tab"
+		},
+		"children": [
+			{
+				"type": "wob/text",
+				"attrs": {
+					"text": "<p>Write here.</p>"
+				}
+			}
+		],
+		"controls": [
+			{
+				"name": "title",
+				"type": "richtext",
+				"label": "Title"
+			},
+			{
+				"name": "icon",
+				"type": "icon",
+				"label": "Icon"
+			}
+		]
+	}
+}

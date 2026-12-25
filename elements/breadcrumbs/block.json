@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/breadcrumbs",
+	"title": "Breadcrumbs",
+	"description": "Where the visitor is inside the site.",
+	"category": "theme",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"home": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "site",
+		"icon": "chevrons-right",
+		"dynamic": true,
+		"controls": [
+			{
+				"name": "home",
+				"type": "text",
+				"label": "Text for the home page"
+			}
+		]
+	}
+}

@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/counter",
+	"title": "Counter",
+	"description": "A number that counts up when it appears.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"number": {
+			"type": "integer",
+			"default": 100
+		},
+		"before": {
+			"type": "string",
+			"default": ""
+		},
+		"after": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "arrow-up-1-0",
+		"controls": [
+			{
+				"name": "number",
+				"type": "number",
+				"label": "Number"
+			},
+			{
+				"name": "before",
+				"type": "text",
+				"label": "Text before"
+			},
+			{
+				"name": "after",
+				"type": "text",
+				"label": "Text after"
+			}
+		]
+	}
+}

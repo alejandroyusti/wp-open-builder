@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/shortcode",
+	"title": "Shortcode",
+	"description": "Shows what another plugin offers with a [shortcode].",
+	"category": "widgets",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"code": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "brackets",
+		"dynamic": true,
+		"controls": [
+			{
+				"name": "code",
+				"type": "textarea",
+				"label": "Shortcode"
+			}
+		]
+	}
+}

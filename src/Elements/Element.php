@@ -35,6 +35,15 @@ final class Element {
 	 * @param array $extra Attribute name and value. False or null leaves it out, true writes it without value.
 	 */
 	public function attrs( array $extra = array() ): string {
+		return self::write( $this->attr_list( $extra ) );
+	}
+
+	/**
+	 * The same attributes as a list, for functions of WordPress that write the tag themselves.
+	 *
+	 * @param array $extra Attribute name and value.
+	 */
+	public function attr_list( array $extra = array() ): array {
 		$classes = array( 'wob-' . substr( (string) strrchr( $this->type, '/' ), 1 ) );
 		foreach ( $this->attrs['classes'] ?? array() as $class ) {
 			$classes[] = 'wob-c-' . $class;
@@ -51,17 +60,25 @@ final class Element {
 				$all[ $name ] = $value;
 			}
 		}
-		if ( ! empty( $this->attrs['interactions'] ) && ! Renderer::$editing ) {
+		if ( ! empty( $this->attrs['interactions'] ) && ! Renderer::$editing && ! Renderer::$fallback ) {
 			$all['data-wob-on'] = (string) wp_json_encode( $this->attrs['interactions'] );
+			foreach ( $this->attrs['interactions'] as $interaction ) {
+				if ( 'open-popup' === ( $interaction['do'] ?? '' ) ) {
+					\WPOpenBuilder\Site\Popups::want( (string) ( $interaction['target'] ?? '' ) );
+				}
+			}
 			Renderer::use_script( 'interactions' );
 		}
-		if ( Renderer::$editing ) {
+		if ( Renderer::$ghost ) {
+			// A repeated copy in the editor: it follows the styles of the first one, but cannot be chosen.
+			$all['data-wob-ghost'] = true;
+		} elseif ( Renderer::$editing ) {
 			$all['data-wob-id'] = $this->id;
 		} elseif ( ! empty( $this->attrs['interactions'] ) || in_array( $this->id, Renderer::$targets, true ) ) {
 			$all['data-wob-ref'] = $this->id;
 		}
 		unset( $extra['class'] );
-		return self::write( array_merge( $all, $extra ) );
+		return array_merge( $all, $extra );
 	}
 
 	/**
@@ -78,7 +95,7 @@ final class Element {
 			$out .= ' ' . $name;
 			if ( true !== $value ) {
 				$value = (string) $value;
-				$out  .= '="' . ( in_array( $name, array( 'href', 'src', 'action', 'poster' ), true ) ? esc_url( $value ) : esc_attr( $value ) ) . '"';
+				$out  .= '="' . ( in_array( $name, array( 'href', 'src', 'action', 'poster', 'data-full', 'data-wob-embed', 'data-url', 'data-page' ), true ) ? esc_url( $value ) : esc_attr( $value ) ) . '"';
 			}
 		}
 		return $out;
@@ -86,18 +103,61 @@ final class Element {
 
 	/**
 	 * The children, drawn.
+	 *
+	 * @param array $context What they need to know about this element. They read it with context().
 	 */
-	public function children(): string {
-		return ( $this->children )( $this->nodes );
+	public function children( array $context = array() ): string {
+		return $this->draw( $this->nodes, $context );
 	}
 
 	/**
 	 * Draws only some children.
 	 *
-	 * @param array $nodes Nodes.
+	 * @param array $nodes   Nodes.
+	 * @param array $context What they need to know.
 	 */
-	public function draw( array $nodes ): string {
-		return ( $this->children )( $nodes );
+	public function draw( array $nodes, array $context = array() ): string {
+		$before            = Renderer::$context;
+		Renderer::$context = array_merge( $before, $context );
+		try {
+			return ( $this->children )( $nodes );
+		} finally {
+			Renderer::$context = $before;
+		}
+	}
+
+	/**
+	 * What an outer element said about itself.
+	 *
+	 * @param string $name Name.
+	 */
+	public function context( string $name ): mixed {
+		return Renderer::$context[ $name ] ?? '';
+	}
+
+	/**
+	 * Whether this is the editor and not the site.
+	 */
+	public function editing(): bool {
+		return Renderer::$editing;
+	}
+
+	/**
+	 * Whether this is the copy that stays in the content for a site without the plugin.
+	 */
+	public function fallback(): bool {
+		return Renderer::$fallback;
+	}
+
+	/**
+	 * Loads one of the scripts of the "assets" folder. Not in the editor.
+	 *
+	 * @param string $name Name.
+	 */
+	public function script( string $name ): void {
+		if ( ! Renderer::$editing && ! Renderer::$fallback ) {
+			Renderer::use_script( $name );
+		}
 	}
 
 	/**
@@ -106,7 +166,34 @@ final class Element {
 	 * @param string $name Attribute.
 	 */
 	public function rich( string $name ): string {
-		return wp_kses( (string) ( $this->attrs[ $name ] ?? '' ), Sanitizer::INLINE );
+		return $this->rich_text( (string) ( $this->attrs[ $name ] ?? '' ) );
+	}
+
+	/**
+	 * Any text with simple formatting.
+	 *
+	 * @param string $text Text.
+	 */
+	public function rich_text( string $text ): string {
+		return wp_kses( $text, Sanitizer::INLINE );
+	}
+
+	/**
+	 * HTML that was cleaned when it was saved, according to who wrote it.
+	 *
+	 * @param string $name Attribute.
+	 */
+	public function html( string $name ): string {
+		return (string) ( $this->attrs[ $name ] ?? '' );
+	}
+
+	/**
+	 * Data for search engines.
+	 *
+	 * @param array $data Data of schema.org.
+	 */
+	public function json_ld( array $data ): string {
+		return Renderer::$editing || Renderer::$fallback ? '' : '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org' ) + $data, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
 	}
 
 	/**
@@ -121,10 +208,10 @@ final class Element {
 	/**
 	 * Marks the tag whose text can be edited in place. Empty outside the editor.
 	 *
-	 * @param string $name Attribute with the text.
+	 * @param string $name Attribute with the text, or path to it, as in "items.0.text".
 	 */
 	public function editable( string $name ): string {
-		return Renderer::$editing && empty( $this->attrs['dynamic'][ $name ] ) ? ' data-wob-edit="' . esc_attr( $name ) . '"' : '';
+		return Renderer::$editing && ! Renderer::$ghost && empty( $this->attrs['dynamic'][ $name ] ) ? ' data-wob-edit="' . esc_attr( $name ) . '"' : '';
 	}
 
 	/**
@@ -136,6 +223,9 @@ final class Element {
 	public function link( mixed $link, array $extra = array() ): array {
 		$link = is_array( $link ) ? $link : array( 'url' => (string) $link );
 		$rel  = array();
+		if ( str_starts_with( (string) ( $link['url'] ?? '' ), '#popup-' ) && ! Renderer::$fallback ) {
+			\WPOpenBuilder\Site\Popups::want( substr( (string) $link['url'], 7 ) );
+		}
 		if ( ! empty( $link['newTab'] ) ) {
 			$rel[] = 'noopener';
 		}
@@ -157,6 +247,25 @@ final class Element {
 	 */
 	public function icon( string $name, string $label = '' ): string {
 		return Icons::svg( $name, $label );
+	}
+
+	/**
+	 * Makes an image open large.
+	 *
+	 * @param string $html  The image, drawn.
+	 * @param mixed  $image Its data.
+	 */
+	public function zoom( string $html, mixed $image ): string {
+		$url = empty( $image['id'] ) ? (string) ( $image['url'] ?? '' ) : (string) wp_get_attachment_image_url( (int) $image['id'], 'full' );
+		$this->script( 'lightbox' );
+		return '<button' . self::write(
+			array(
+				'type'       => 'button',
+				'class'      => 'wob-zoom',
+				'data-full'  => $url,
+				'aria-label' => __( 'Open large', 'wp-open-builder' ),
+			)
+		) . '>' . $html . '</button>';
 	}
 
 	/**

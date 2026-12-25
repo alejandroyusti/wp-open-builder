@@ -1,0 +1,4 @@
+:where(.wob-filter) { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0; }
+:where(.wob-filter a) { padding: .5em 1em; border: 1px solid var(--wob-color-border); border-radius: 2em; color: inherit; text-decoration: none; }
+:where(.wob-filter [aria-current]) { background: var(--wob-color-primary); border-color: transparent; color: var(--wob-color-on-primary); }
+:where(.wob-filter select) { padding: .6em .9em; border: 1px solid var(--wob-color-border); border-radius: var(--wob-radius); font: inherit; background: var(--wob-color-background); color: inherit; }

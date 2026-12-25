@@ -34,23 +34,18 @@ final class Destinations {
 	public static function in( array $nodes ): array {
 		$out = array();
 		foreach ( Tree::index( $nodes ) as $item ) {
-			foreach ( $item['node']['attrs']['actions'] ?? array() as $action ) {
-				if ( ! is_array( $action ) ) {
-					continue;
-				}
-				foreach ( array( 'to', 'cc', 'bcc', 'replyTo' ) as $field ) {
-					foreach ( preg_split( '/[\s,;]+/', strtolower( (string) ( $action[ $field ] ?? '' ) ), -1, PREG_SPLIT_NO_EMPTY ) ?: array() as $address ) {
-						if ( 'replyTo' !== $field && ! str_starts_with( $address, '{' ) ) {
-							$out[] = $address;
-						}
-					}
-				}
-				if ( ! empty( $action['url'] ) ) {
-					$out[] = strtolower( (string) $action['url'] );
-				}
-				if ( ! empty( $action['list'] ) ) {
-					$out[] = strtolower( ( $action['type'] ?? '' ) . ':' . $action['list'] );
-				}
+			if ( 'wob/form' !== $item['node']['type'] ) {
+				continue;
+			}
+			$form = $item['node']['attrs'];
+			foreach ( preg_split( '/[\s,;]+/', strtolower( (string) ( $form['email'] ?? '' ) ), -1, PREG_SPLIT_NO_EMPTY ) ?: array() as $address ) {
+				$out[] = $address;
+			}
+			if ( ! empty( $form['webhook'] ) ) {
+				$out[] = strtolower( (string) $form['webhook'] );
+			}
+			if ( ! empty( $form['provider'] ) ) {
+				$out[] = strtolower( $form['provider'] . ':' . ( $form['list'] ?? '' ) );
 			}
 		}
 		return array_values( array_unique( $out ) );

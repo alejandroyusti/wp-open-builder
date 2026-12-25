@@ -197,9 +197,19 @@ final class Sanitizer {
 				return is_array( $value ) ? array_values( array_filter( array_map( array( self::class, 'image' ), $value ) ) ) : null;
 			case 'icon':
 				return null !== $text && ( '' === $text || Icons::exists( $text ) ) ? $text : null;
+			case 'overrides':
+				// The render only takes the content attributes of each element, and escapes them.
+				return is_array( $value ) ? map_deep( $value, static fn( $leaf ) => is_string( $leaf ) ? wp_kses_post( $leaf ) : ( is_scalar( $leaf ) ? $leaf : '' ) ) : null;
+			case 'provider':
+			case 'component':
+			case 'element':
+			case 'taxonomy':
+			case 'post_type':
+				return null === $text ? null : sanitize_key( $text );
 			case 'color':
 				return Css::value( $value );
 			case 'post':
+			case 'menu':
 				return is_numeric( $value ) ? absint( $value ) : null;
 			case 'items':
 				if ( ! is_array( $value ) ) {

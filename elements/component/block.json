@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/component",
+	"title": "Component",
+	"description": "A design that you use in several places and change once.",
+	"category": "widgets",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"ref": {
+			"type": "string",
+			"default": ""
+		},
+		"overrides": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "site",
+		"icon": "component",
+		"hidden": true,
+		"controls": [
+			{
+				"name": "ref",
+				"type": "component",
+				"label": "Component"
+			},
+			{
+				"name": "overrides",
+				"type": "overrides",
+				"label": "Content only for this place"
+			}
+		]
+	}
+}

@@ -157,7 +157,7 @@ final class Edits {
 
 			case 'duplicate':
 				$used    = array_fill_keys( array_keys( Tree::index( $nodes ) ), true );
-				$copy    = Tree::with_ids( array( $node ), $used, true );
+				$copy    = Tree::copy( array( $node ), $used );
 				$place   = Tree::index( $nodes )[ $id ];
 				$touched = array_merge( $touched, array_map( 'strval', array_keys( Tree::index( $copy ) ) ) );
 				return self::insert(

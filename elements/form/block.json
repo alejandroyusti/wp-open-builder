@@ -1,0 +1,241 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/form",
+	"title": "Form",
+	"description": "A form that saves what people send and warns you.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"name": {
+			"type": "string",
+			"default": ""
+		},
+		"fields": {
+			"type": "array"
+		},
+		"button": {
+			"type": "string",
+			"default": ""
+		},
+		"success": {
+			"type": "string",
+			"default": ""
+		},
+		"redirect": {
+			"type": "string",
+			"default": ""
+		},
+		"save": {
+			"type": "boolean",
+			"default": true
+		},
+		"email": {
+			"type": "string",
+			"default": ""
+		},
+		"subject": {
+			"type": "string",
+			"default": ""
+		},
+		"webhook": {
+			"type": "string",
+			"default": ""
+		},
+		"provider": {
+			"type": "string",
+			"default": ""
+		},
+		"list": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "mail",
+		"dynamic": true,
+		"parts": {
+			"field": ".wob-field",
+			"label": ".wob-field > label, .wob-field > legend",
+			"input": "input, textarea, select",
+			"button": "button"
+		},
+		"template": {
+			"name": "Contact",
+			"success": "Thank you. We will write to you soon.",
+			"button": "Send",
+			"fields": [
+				{
+					"type": "text",
+					"label": "Name",
+					"id": "name",
+					"required": true
+				},
+				{
+					"type": "email",
+					"label": "Email",
+					"id": "email",
+					"required": true
+				},
+				{
+					"type": "textarea",
+					"label": "Message",
+					"id": "message",
+					"required": true
+				}
+			]
+		},
+		"ai": "In HTML, write a normal <form> with labels and inputs. Sending to a new email or webhook needs the approval of a person.",
+		"controls": [
+			{
+				"name": "name",
+				"type": "text",
+				"label": "Name of the form",
+				"design": true
+			},
+			{
+				"name": "fields",
+				"type": "items",
+				"label": "Fields",
+				"fields": [
+					{
+						"name": "type",
+						"type": "select",
+						"label": "Type",
+						"options": {
+							"text": "Short text",
+							"textarea": "Long text",
+							"email": "Email",
+							"tel": "Phone",
+							"url": "Web address",
+							"number": "Number",
+							"date": "Date",
+							"time": "Time",
+							"select": "List",
+							"radio": "One choice",
+							"checkboxes": "Several choices",
+							"consent": "Box to accept",
+							"file": "File",
+							"hidden": "Hidden value",
+							"step": "New step"
+						}
+					},
+					{
+						"name": "label",
+						"type": "text",
+						"label": "Label"
+					},
+					{
+						"name": "id",
+						"type": "text",
+						"label": "Name for integrations"
+					},
+					{
+						"name": "placeholder",
+						"type": "text",
+						"label": "Example inside the field"
+					},
+					{
+						"name": "help",
+						"type": "text",
+						"label": "Help below the field"
+					},
+					{
+						"name": "options",
+						"type": "textarea",
+						"label": "Choices, one per line"
+					},
+					{
+						"name": "required",
+						"type": "toggle",
+						"label": "Required"
+					},
+					{
+						"name": "width",
+						"type": "select",
+						"label": "Width",
+						"options": {
+							"100": "Full",
+							"50": "Half",
+							"33": "Third"
+						}
+					},
+					{
+						"name": "value",
+						"type": "text",
+						"label": "Starting value"
+					},
+					{
+						"name": "accept",
+						"type": "text",
+						"label": "Allowed files, for example .pdf,.jpg"
+					},
+					{
+						"name": "showIf",
+						"type": "text",
+						"label": "Show only if: name=value"
+					}
+				],
+				"design": true
+			},
+			{
+				"name": "button",
+				"type": "text",
+				"label": "Text of the button"
+			},
+			{
+				"name": "success",
+				"type": "textarea",
+				"label": "Message after sending"
+			},
+			{
+				"name": "redirect",
+				"type": "url",
+				"label": "Page after sending",
+				"design": true
+			},
+			{
+				"name": "save",
+				"type": "toggle",
+				"label": "Save in Submissions",
+				"design": true
+			},
+			{
+				"name": "email",
+				"type": "text",
+				"label": "Send a copy to this email",
+				"design": true
+			},
+			{
+				"name": "subject",
+				"type": "text",
+				"label": "Subject of the email",
+				"design": true
+			},
+			{
+				"name": "webhook",
+				"type": "url",
+				"label": "Send to another service (webhook)",
+				"design": true
+			},
+			{
+				"name": "provider",
+				"type": "provider",
+				"label": "Email marketing",
+				"design": true
+			},
+			{
+				"name": "list",
+				"type": "text",
+				"label": "List or audience",
+				"design": true
+			}
+		]
+	}
+}

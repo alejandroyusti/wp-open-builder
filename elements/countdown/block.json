@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/countdown",
+	"title": "Countdown",
+	"description": "Time left until a date.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"date": {
+			"type": "string",
+			"default": ""
+		},
+		"done": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "timer",
+		"parts": {
+			"unit": ".wob-unit",
+			"number": ".wob-unit b"
+		},
+		"dynamic": true,
+		"controls": [
+			{
+				"name": "date",
+				"type": "datetime",
+				"label": "Date and time"
+			},
+			{
+				"name": "done",
+				"type": "text",
+				"label": "Text when the time is over"
+			}
+		]
+	}
+}

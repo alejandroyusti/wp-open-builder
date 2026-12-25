@@ -1,0 +1,2 @@
+:where(.wob-tab) { display: flex; flex-direction: column; gap: var(--wob-space-m); flex: 1; min-width: 0; }
+.wob-tab[hidden] { display: none; }

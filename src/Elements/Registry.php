@@ -121,6 +121,14 @@ final class Registry {
 			return '';
 		}
 		$css = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$points = \WPOpenBuilder\Settings::get( 'breakpoints' );
+		$css    = strtr(
+			$css,
+			array(
+				'$tablet' => (int) $points['tablet'] . 'px',
+				'$mobile' => (int) $points['mobile'] . 'px',
+			)
+		);
 		return trim( (string) preg_replace( array( '#/\*.*?\*/#s', '/\s+/', '/\s*([{};,>])\s*/', '/;}/', '/:\s+/' ), array( '', ' ', '$1', '}', ':' ), $css ) );
 	}
 
@@ -132,26 +140,25 @@ final class Registry {
 	public static function for_editor(): array {
 		$out = array();
 		foreach ( self::all() as $name => $definition ) {
-			$wob      = $definition['wob'];
-			$controls = array();
-			foreach ( $wob['controls'] ?? array() as $control ) {
-				$control['label'] = self::label( $control['label'] ?? $control['name'], $definition );
-				foreach ( $control['options'] ?? array() as $value => $label ) {
-					$control['options'][ $value ] = self::label( $label, $definition );
-				}
-				if ( isset( $control['options'] ) ) {
-					$control['options'] = (object) $control['options'];
-				}
-				foreach ( $control['fields'] ?? array() as $i => $field ) {
-					$control['fields'][ $i ]['label'] = self::label( $field['label'] ?? $field['name'], $definition );
-				}
-				$controls[] = $control;
-			}
+			$wob      = self::translated( $definition['wob'], $definition );
 			$defaults = array();
 			foreach ( $definition['attributes'] as $attribute => $schema ) {
 				if ( array_key_exists( 'default', $schema ) ) {
 					$defaults[ $attribute ] = $schema['default'];
 				}
+			}
+			$controls = array();
+			foreach ( $wob['controls'] ?? array() as $control ) {
+				if ( isset( $control['options'] ) ) {
+					// As pairs: JavaScript would sort the numeric ones.
+					$control['options'] = array_map( null, array_map( 'strval', array_keys( $control['options'] ) ), array_values( $control['options'] ) );
+				}
+				foreach ( $control['fields'] ?? array() as $i => $field ) {
+					if ( isset( $field['options'] ) ) {
+						$control['fields'][ $i ]['options'] = array_map( null, array_map( 'strval', array_keys( $field['options'] ) ), array_values( $field['options'] ) );
+					}
+				}
+				$controls[] = $control;
 			}
 			$out[] = array(
 				'name'        => $name,
@@ -159,18 +166,47 @@ final class Registry {
 				'description' => self::label( $definition['description'] ?? '', $definition ),
 				'icon'        => $wob['icon'] ?? 'square',
 				'group'       => $wob['group'] ?? 'other',
-				'container'   => $wob['container'] ?? false,
+				'container'   => ! empty( $wob['container'] ),
 				'accepts'     => $wob['accepts'] ?? null,
 				'parent'      => $wob['parent'] ?? null,
+				'hidden'      => ! empty( $wob['hidden'] ),
 				'controls'    => $controls,
+				'design'      => $wob['design'] ?? array(),
 				'defaults'    => (object) $defaults,
 				'parts'       => (object) ( $wob['parts'] ?? array() ),
-				'template'    => $wob['template'] ?? array(),
+				'template'    => (object) ( $wob['template'] ?? array() ),
+				'children'    => $wob['children'] ?? array(),
+				'variants'    => array_values( array_filter( $wob['variants'] ?? array(), static fn( array $variant ): bool => empty( $variant['requires'] ) || class_exists( $variant['requires'] ) ) ),
 				'baseCss'     => self::base_css( $name ),
 				'available'   => self::is_available( $definition ),
 			);
 		}
 		return $out;
+	}
+
+	/** Keys of block.json with texts that people read. */
+	private const TEXTS = array( 'title', 'label', 'text', 'button', 'success', 'empty', 'all', 'name' );
+
+	/**
+	 * Translates every text of the "wob" section, also those of the ready-made designs.
+	 *
+	 * @param array $section    Part of the definition.
+	 * @param array $definition Definition.
+	 * @param bool  $sample     Whether this part has the attributes of a ready-made element.
+	 */
+	private static function translated( array $section, array $definition, bool $sample = false ): array {
+		foreach ( $section as $key => $value ) {
+			if ( is_array( $value ) ) {
+				if ( 'options' === $key && ! $sample ) {
+					$section[ $key ] = array_map( static fn( $label ): string => self::label( (string) $label, $definition ), $value );
+				} else {
+					$section[ $key ] = self::translated( $value, $definition, $sample || in_array( $key, array( 'template', 'attrs' ), true ) );
+				}
+			} elseif ( is_string( $value ) && in_array( $key, self::TEXTS, true ) && ( $sample || in_array( $key, array( 'title', 'label' ), true ) ) ) {
+				$section[ $key ] = self::label( $value, $definition );
+			}
+		}
+		return $section;
 	}
 
 	/**

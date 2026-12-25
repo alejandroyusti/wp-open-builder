@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/image",
+	"title": "Image",
+	"description": "A picture, with an optional caption and link.",
+	"category": "media",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"image": {
+			"type": "object"
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"link": {
+			"type": "object"
+		},
+		"lightbox": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "image",
+		"parts": {
+			"image": "img",
+			"caption": "figcaption"
+		},
+		"controls": [
+			{
+				"name": "image",
+				"type": "image",
+				"label": "Image"
+			},
+			{
+				"name": "caption",
+				"type": "richtext",
+				"label": "Caption"
+			},
+			{
+				"name": "link",
+				"type": "link",
+				"label": "Link"
+			},
+			{
+				"name": "lightbox",
+				"type": "toggle",
+				"label": "Open large when clicked"
+			}
+		]
+	}
+}

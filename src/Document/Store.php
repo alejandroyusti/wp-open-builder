@@ -109,6 +109,12 @@ final class Store {
 				$update[ $to ] = $args[ $from ];
 			}
 		}
+		if ( ! empty( $args['date'] ) && rest_parse_date( $args['date'] ) ) {
+			$update['post_date'] = str_replace( 'T', ' ', $args['date'] );
+			$update['post_date'] = ( new \DateTime( $update['post_date'] ) )->format( 'Y-m-d H:i:s' );
+			$update['edit_date'] = true;
+			$update['post_date_gmt'] = get_gmt_from_date( $update['post_date'] );
+		}
 		// First the settings: WordPress copies them to the history when it saves the entry.
 		if ( isset( $args['settings'] ) ) {
 			update_post_meta( $id, '_wob_settings', wp_slash( self::clean_settings( $args['settings'] ) ) );

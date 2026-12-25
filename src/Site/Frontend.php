@@ -89,9 +89,56 @@ final class Frontend {
 				$nodes  = null === $content || $content === $stored ? Store::load( $id )['nodes'] : Tree::parse( $content );
 				Sheet::enqueue_design();
 				Sheet::enqueue( $id, $nodes );
-				return Renderer::document( $nodes, $tag, $attrs );
+				$context           = Renderer::$context;
+				Renderer::$context = array( 'document' => $id );
+				try {
+					return Renderer::document( $nodes, $tag, $attrs );
+				} finally {
+					Renderer::$context = $context;
+				}
 			}
 		);
+	}
+
+	/**
+	 * Draws a component inside another document.
+	 *
+	 * @param int   $id        Component.
+	 * @param array $overrides Content that is different in this place, by element and attribute.
+	 * @param bool  $plain     Whether it is the copy that stays for a site without the plugin.
+	 */
+	public static function component( int $id, array $overrides = array(), bool $plain = false ): string {
+		$nodes = Tree::map(
+			Store::load( $id )['nodes'],
+			static function ( array $node ) use ( $overrides ): array {
+				$content       = array_intersect_key( (array) ( $overrides[ $node['id'] ] ?? array() ), \WPOpenBuilder\Access::content_controls( $node['type'] ) );
+				$node['attrs'] = array_merge( $node['attrs'], $content );
+				return $node;
+			}
+		);
+		if ( $plain ) {
+			return Renderer::guarded( $id, static fn(): string => Renderer::nodes( $nodes ) );
+		}
+		$editing           = Renderer::$editing;
+		$context           = Renderer::$context;
+		Renderer::$editing = false;
+		Renderer::$context = array( 'document' => $id );
+		try {
+			return Renderer::guarded(
+				$id,
+				static function () use ( $id, $nodes, $editing ): string {
+					if ( ! $editing ) {
+						Sheet::enqueue_design();
+						Sheet::enqueue( $id );
+					}
+					// In the editor the element arrives alone, so its styles come with it.
+					return ( $editing ? '<style>' . Sheet::compile( $id ) . '</style>' : '' ) . Renderer::document( $nodes );
+				}
+			);
+		} finally {
+			Renderer::$editing = $editing;
+			Renderer::$context = $context;
+		}
 	}
 
 	/**

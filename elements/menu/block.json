@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/menu",
+	"title": "Menu",
+	"description": "The menu of your site. On phones it opens from a button.",
+	"category": "widgets",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"menu": {
+			"type": "integer",
+			"default": 0
+		},
+		"collapse": {
+			"type": "string",
+			"default": "mobile"
+		},
+		"mega": {
+			"type": "array"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "site",
+		"icon": "menu",
+		"dynamic": true,
+		"parts": {
+			"link": "a",
+			"panel": ".sub-menu, .wob-mega",
+			"toggle": ".wob-menu-toggle"
+		},
+		"controls": [
+			{
+				"name": "menu",
+				"type": "menu",
+				"label": "Menu"
+			},
+			{
+				"name": "collapse",
+				"type": "select",
+				"label": "Show as a button on",
+				"options": {
+					"mobile": "Phones",
+					"tablet": "Phones and tablets",
+					"always": "Every screen",
+					"never": "Never"
+				}
+			},
+			{
+				"name": "mega",
+				"type": "items",
+				"label": "Large panels",
+				"fields": [
+					{
+						"name": "item",
+						"type": "text",
+						"label": "Text of the menu item"
+					},
+					{
+						"name": "component",
+						"type": "component",
+						"label": "Component to show"
+					}
+				]
+			},
+			{
+				"name": "label",
+				"type": "text",
+				"label": "Description for screen readers"
+			}
+		]
+	}
+}

@@ -1,0 +1,5 @@
+:where(.wob-tabs) { display: flex; flex-direction: column; gap: var(--wob-space-m); min-width: 0; }
+:where(.wob-tabs [role=tablist]) { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 1px solid var(--wob-color-border); }
+:where(.wob-tabs [role=tab]) { display: inline-flex; align-items: center; gap: .5em; padding: .75em 1.25em; border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+:where(.wob-tabs [aria-selected=true]) { border-color: var(--wob-color-primary); color: var(--wob-color-primary); }
+@media (min-width: $mobile) { :where(.wob-tabs.is-vertical) { flex-direction: row; } :where(.wob-tabs.is-vertical [role=tablist]) { flex-direction: column; border-bottom: 0; border-right: 1px solid var(--wob-color-border); } }

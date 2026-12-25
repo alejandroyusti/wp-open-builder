@@ -70,7 +70,8 @@ final class Dynamic {
 		foreach ( $attrs['dynamic'] ?? array() as $name => $binding ) {
 			$source = self::sources()[ $binding['source'] ?? '' ] ?? null;
 			$type   = $controls[ $name ]['type'] ?? '';
-			if ( ! $source || '' === $type ) {
+			// Where a form sends its data is chosen by a person, never by the data itself.
+			if ( ! $source || '' === $type || ! empty( $controls[ $name ]['design'] ) ) {
 				continue;
 			}
 			$value = $source['get']( (string) ( $binding['key'] ?? '' ) );

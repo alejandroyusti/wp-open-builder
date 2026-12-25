@@ -1,0 +1,10 @@
+:where(.wob-carousel) { position: relative; min-width: 0; }
+:where(.wob-track) { --wob-gap: var(--wob-space-m); display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--wob-show, 1) - 1) * var(--wob-gap)) / var(--wob-show, 1)); gap: var(--wob-gap); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+:where(.wob-track > *) { scroll-snap-align: start; min-width: 0; }
+:where(.wob-carousel-tools) { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
+:where(.wob-arrow) { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--wob-color-border); border-radius: 50%; background: var(--wob-color-background); color: var(--wob-color-text); font-size: 1.25rem; cursor: pointer; }
+:where(.wob-dots) { display: flex; gap: .25rem; }
+:where(.wob-dot) { width: 1.5rem; height: 1.5rem; padding: .5rem; border: 0; background: none; cursor: pointer; }
+:where(.wob-dot::before) { content: ""; display: block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--wob-color-border); }
+:where(.wob-dot[aria-current]::before) { background: var(--wob-color-primary); }
+@media (max-width: $mobile) { :where(.wob-track) { grid-auto-columns: 100%; } }

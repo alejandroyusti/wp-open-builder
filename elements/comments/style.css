@@ -1,0 +1,5 @@
+:where(.wob-comments ol) { margin: 0; padding: 0; list-style: none; }
+:where(.wob-comments .children) { padding-left: 1.5rem; }
+:where(.wob-comments .comment-body) { padding: 1rem 0; border-bottom: 1px solid var(--wob-color-border); }
+:where(.wob-comments :is(input:not([type=checkbox], [type=submit]), textarea)) { width: 100%; padding: .7em .9em; border: 1px solid var(--wob-color-border); border-radius: var(--wob-radius); font: inherit; }
+:where(.wob-comments [type=submit]) { padding: .75em 1.5em; border: 0; border-radius: var(--wob-radius); background: var(--wob-color-primary); color: var(--wob-color-on-primary); font: inherit; font-weight: 600; cursor: pointer; }

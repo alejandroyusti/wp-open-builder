@@ -1,0 +1,84 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/tabs",
+	"title": "Tabs",
+	"description": "Content in several tabs.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"vertical": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "app-window",
+		"container": true,
+		"accepts": [
+			"wob/tab"
+		],
+		"children": [
+			{
+				"type": "wob/tab",
+				"attrs": {
+					"title": "First"
+				},
+				"children": [
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write here.</p>"
+						}
+					}
+				]
+			},
+			{
+				"type": "wob/tab",
+				"attrs": {
+					"title": "Second"
+				},
+				"children": [
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write here.</p>"
+						}
+					}
+				]
+			},
+			{
+				"type": "wob/tab",
+				"attrs": {
+					"title": "Third"
+				},
+				"children": [
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write here.</p>"
+						}
+					}
+				]
+			}
+		],
+		"parts": {
+			"list": "[role=tablist]",
+			"tab": "[role=tab]",
+			"current": "[aria-selected=true]"
+		},
+		"controls": [
+			{
+				"name": "vertical",
+				"type": "toggle",
+				"label": "Tabs at the side"
+			}
+		]
+	}
+}

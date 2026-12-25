@@ -25,6 +25,10 @@ final class Plugin {
 		Operations\Runner::boot();
 		Site\Frontend::boot();
 		Site\Templates::boot();
+		Site\Popups::boot();
+		Site\Forms::boot();
+		Site\Tests::boot();
+		Site\Shop::boot();
 		Admin\Screens::boot();
 		Admin\Editor::boot();
 
@@ -33,6 +37,8 @@ final class Plugin {
 			static function (): void {
 				Styles\Sheet::clean();
 				Operations\Activity::clean();
+				Site\Forms::clean();
+				Ai\Tokens::clean();
 			}
 		);
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {

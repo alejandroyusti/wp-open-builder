@@ -31,6 +31,8 @@ final class Settings {
 				'author'      => 'content',
 				'contributor' => 'content',
 			),
+			// Days that the submissions of the forms are kept. Zero keeps them until someone deletes them.
+			'submissions_days' => 0,
 			'code_enabled'  => false,
 			'ai_enabled'    => false,
 			'ai_abilities'  => array(),

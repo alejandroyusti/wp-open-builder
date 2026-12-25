@@ -1,0 +1,240 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/listing",
+	"title": "Listing",
+	"description": "Repeats a design for each entry, product or result.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"query": {
+			"type": "object"
+		},
+		"pages": {
+			"type": "string",
+			"default": "none"
+		},
+		"empty": {
+			"type": "string",
+			"default": ""
+		},
+		"masonry": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "site",
+		"icon": "layout-grid",
+		"container": true,
+		"dynamic": true,
+		"design": [
+			{
+				"property": "--wob-columns",
+				"type": "number",
+				"label": "Columns",
+				"min": 1,
+				"max": 8
+			}
+		],
+		"parts": {
+			"item": ".wob-item",
+			"pages": ".wob-pages",
+			"grid": ".wob-items"
+		},
+		"template": {
+			"query": {
+				"type": "post",
+				"perPage": 6
+			},
+			"empty": "There is nothing here yet."
+		},
+		"children": [
+			{
+				"type": "wob/container",
+				"attrs": {
+					"tag": "article",
+					"styles": {
+						"base": {
+							"default": {
+								"gap": "var(--wob-space-s)"
+							}
+						}
+					}
+				},
+				"children": [
+					{
+						"type": "wob/image",
+						"attrs": {
+							"dynamic": {
+								"image": {
+									"source": "post.image"
+								},
+								"link": {
+									"source": "post.url"
+								}
+							},
+							"parts": {
+								"image": {
+									"base": {
+										"default": {
+											"aspect-ratio": "16/9",
+											"object-fit": "cover",
+											"border-radius": "var(--wob-radius)"
+										}
+									}
+								}
+							}
+						}
+					},
+					{
+						"type": "wob/heading",
+						"attrs": {
+							"level": 3,
+							"dynamic": {
+								"text": {
+									"source": "post.title"
+								},
+								"link": {
+									"source": "post.url"
+								}
+							}
+						}
+					},
+					{
+						"type": "wob/text",
+						"attrs": {
+							"dynamic": {
+								"text": {
+									"source": "post.excerpt"
+								}
+							}
+						}
+					}
+				]
+			}
+		],
+		"variants": [
+			{
+				"title": "Entries",
+				"icon": "layout-grid"
+			},
+			{
+				"title": "Results of this archive",
+				"icon": "archive",
+				"attrs": {
+					"query": {
+						"source": "current"
+					},
+					"pages": "numbers"
+				}
+			},
+			{
+				"title": "Products",
+				"icon": "shopping-bag",
+				"requires": "WooCommerce",
+				"attrs": {
+					"query": {
+						"type": "product",
+						"perPage": 8
+					}
+				},
+				"children": [
+					{
+						"type": "wob/container",
+						"attrs": {
+							"tag": "article",
+							"styles": {
+								"base": {
+									"default": {
+										"gap": "var(--wob-space-s)"
+									}
+								}
+							}
+						},
+						"children": [
+							{
+								"type": "wob/image",
+								"attrs": {
+									"dynamic": {
+										"image": {
+											"source": "post.image"
+										},
+										"link": {
+											"source": "post.url"
+										}
+									},
+									"parts": {
+										"image": {
+											"base": {
+												"default": {
+													"aspect-ratio": "1/1",
+													"object-fit": "cover",
+													"border-radius": "var(--wob-radius)"
+												}
+											}
+										}
+									}
+								}
+							},
+							{
+								"type": "wob/heading",
+								"attrs": {
+									"level": 3,
+									"dynamic": {
+										"text": {
+											"source": "post.title"
+										},
+										"link": {
+											"source": "post.url"
+										}
+									}
+								}
+							},
+							{
+								"type": "wob/product",
+								"attrs": {
+									"part": "price"
+								}
+							},
+							{
+								"type": "wob/product",
+								"attrs": {
+									"part": "add"
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"ai": "What is inside is repeated for each entry. Use \"dynamic\" in the elements inside, for example {\"text\":{\"source\":\"post.title\"}}.",
+		"controls": [
+			{
+				"name": "query",
+				"type": "query",
+				"label": "What to show"
+			},
+			{
+				"name": "pages",
+				"type": "select",
+				"label": "More results",
+				"options": {
+					"none": "Do not show more",
+					"numbers": "Numbered pages",
+					"more": "\"Load more\" button"
+				}
+			},
+			{
+				"name": "empty",
+				"type": "text",
+				"label": "Text when there is nothing"
+			}
+		]
+	}
+}

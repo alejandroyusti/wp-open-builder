@@ -1,0 +1,6 @@
+:where(.wob-accordion-item) { border: 1px solid var(--wob-color-border); border-radius: var(--wob-radius); }
+:where(.wob-accordion-item > summary) { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 1em 1.25em; font-weight: 600; cursor: pointer; list-style: none; }
+:where(.wob-accordion-item > summary::-webkit-details-marker) { display: none; }
+:where(.wob-accordion-item > summary .wob-svg) { transition: rotate .2s; }
+:where(.wob-accordion-item[open] > summary .wob-svg) { rotate: 180deg; }
+:where(.wob-answer) { display: flex; flex-direction: column; gap: var(--wob-space-s); padding: 0 1.25em 1.25em; }

@@ -247,6 +247,11 @@ final class Tree {
 	 */
 	public static function with_ids( array $nodes, array &$used = array(), bool $all = false ): array {
 		foreach ( $nodes as &$node ) {
+			$node += array(
+				'id'       => '',
+				'attrs'    => array(),
+				'children' => array(),
+			);
 			if ( self::FOREIGN !== $node['type'] ) {
 				while ( $all || ! preg_match( '/^[a-z][a-z0-9_-]{1,40}$/', $node['id'] ) || isset( $used[ $node['id'] ] ) ) {
 					$node['id'] = self::new_id();
@@ -259,5 +264,30 @@ final class Tree {
 			$node['children']    = self::with_ids( $node['children'], $used, $all );
 		}
 		return $nodes;
+	}
+
+	/**
+	 * Copies nodes with new ids. What points from one to another, as a filter to its listing, points to the copy.
+	 *
+	 * @param array $nodes Nodes.
+	 * @param array $used  Ids already taken.
+	 */
+	public static function copy( array $nodes, array &$used = array() ): array {
+		$copies = self::with_ids( $nodes, $used, true );
+		$ids    = array_combine( array_keys( self::index( $nodes ) ), array_keys( self::index( $copies ) ) );
+		return self::map(
+			$copies,
+			static function ( array $node ) use ( $ids ): array {
+				if ( isset( $node['attrs']['listing'] ) ) {
+					$node['attrs']['listing'] = $ids[ $node['attrs']['listing'] ] ?? $node['attrs']['listing'];
+				}
+				foreach ( $node['attrs']['interactions'] ?? array() as $i => $interaction ) {
+					if ( isset( $interaction['target'], $ids[ $interaction['target'] ] ) ) {
+						$node['attrs']['interactions'][ $i ]['target'] = $ids[ $interaction['target'] ];
+					}
+				}
+				return $node;
+			}
+		);
 	}
 }

@@ -504,7 +504,7 @@ final class Documents {
 	private static function nodes_of( array $input, bool $strict, array &$issues = array() ): array {
 		if ( ! empty( $input['copy_of'] ) ) {
 			$used = array();
-			return Tree::with_ids( Store::load( (int) $input['copy_of'] )['nodes'], $used, true );
+			return Tree::copy( Store::load( (int) $input['copy_of'] )['nodes'], $used );
 		}
 		$nodes = isset( $input['html'] ) ? Translator::translate( $input['html'], $input['css'] ?? '', $issues ) : ( $input['nodes'] ?? array() );
 		return Sanitizer::nodes( $nodes, $issues, $strict );

@@ -1,0 +1,3 @@
+:where(.wob-countdown) { display: flex; flex-wrap: wrap; gap: var(--wob-space-m); font-variant-numeric: tabular-nums; }
+:where(.wob-unit) { display: grid; justify-items: center; font-size: var(--wob-text-s); color: var(--wob-color-muted); }
+:where(.wob-unit b) { font-size: var(--wob-text-xl); line-height: 1.1; color: var(--wob-color-text); }

@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/progress",
+	"title": "Progress bar",
+	"description": "A bar with a percentage.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"value": {
+			"type": "integer",
+			"default": 70
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "chart-bar",
+		"parts": {
+			"bar": ".wob-bar i",
+			"track": ".wob-bar"
+		},
+		"template": {
+			"label": "Your skill"
+		},
+		"controls": [
+			{
+				"name": "label",
+				"type": "text",
+				"label": "Label"
+			},
+			{
+				"name": "value",
+				"type": "number",
+				"label": "Percentage",
+				"min": 0,
+				"max": 100
+			}
+		]
+	}
+}

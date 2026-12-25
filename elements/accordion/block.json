@@ -1,0 +1,93 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/accordion",
+	"title": "Accordion",
+	"description": "Questions that open to show their answer.",
+	"category": "design",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"single": {
+			"type": "boolean",
+			"default": true
+		},
+		"faq": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "interactive",
+		"icon": "list-collapse",
+		"container": true,
+		"accepts": [
+			"wob/accordion-item"
+		],
+		"children": [
+			{
+				"type": "wob/accordion-item",
+				"attrs": {
+					"title": "First question"
+				},
+				"children": [
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write the answer here.</p>"
+						}
+					}
+				]
+			},
+			{
+				"type": "wob/accordion-item",
+				"attrs": {
+					"title": "Second question"
+				},
+				"children": [
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write the answer here.</p>"
+						}
+					}
+				]
+			},
+			{
+				"type": "wob/accordion-item",
+				"attrs": {
+					"title": "Third question"
+				},
+				"children": [
+					{
+						"type": "wob/text",
+						"attrs": {
+							"text": "<p>Write the answer here.</p>"
+						}
+					}
+				]
+			}
+		],
+		"parts": {
+			"item": ".wob-accordion-item",
+			"title": "summary"
+		},
+		"ai": "In HTML, write each question as <details><summary>.",
+		"controls": [
+			{
+				"name": "single",
+				"type": "toggle",
+				"label": "Only one open at a time"
+			},
+			{
+				"name": "faq",
+				"type": "toggle",
+				"label": "Tell search engines that these are frequent questions"
+			}
+		]
+	}
+}

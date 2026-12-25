@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/list",
+	"title": "List",
+	"description": "Points with an icon or a number.",
+	"category": "text",
+	"textdomain": "wp-open-builder",
+	"attributes": {
+		"items": {
+			"type": "array"
+		},
+		"icon": {
+			"type": "string",
+			"default": ""
+		},
+		"ordered": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "basic",
+		"icon": "list",
+		"parts": {
+			"item": "li",
+			"icon": ".wob-svg"
+		},
+		"template": {
+			"icon": "check",
+			"items": [
+				{
+					"text": "First point"
+				},
+				{
+					"text": "Second point"
+				},
+				{
+					"text": "Third point"
+				}
+			]
+		},
+		"controls": [
+			{
+				"name": "items",
+				"type": "items",
+				"label": "Items",
+				"fields": [
+					{
+						"name": "text",
+						"type": "richtext",
+						"label": "Text"
+					},
+					{
+						"name": "icon",
+						"type": "icon",
+						"label": "Icon"
+					},
+					{
+						"name": "link",
+						"type": "link",
+						"label": "Link"
+					}
+				]
+			},
+			{
+				"name": "icon",
+				"type": "icon",
+				"label": "Icon for all"
+			},
+			{
+				"name": "ordered",
+				"type": "toggle",
+				"label": "Numbered"
+			}
+		]
+	}
+}

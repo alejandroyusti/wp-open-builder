@@ -1,0 +1,4 @@
+:where(.wob-image) { max-width: 100%; height: auto; margin: 0; }
+:where(figure.wob-image img, a.wob-image img) { display: block; width: 100%; }
+:where(.wob-image figcaption) { margin-top: .5em; font-size: var(--wob-text-s); color: var(--wob-color-muted); }
+:where(button.wob-zoom) { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }

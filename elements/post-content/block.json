@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wob/post-content",
+	"title": "Entry content",
+	"description": "The content of the entry, inside a template.",
+	"category": "theme",
+	"textdomain": "wp-open-builder",
+	"attributes": {},
+	"supports": {
+		"inserter": false,
+		"html": false
+	},
+	"wob": {
+		"version": 1,
+		"group": "site",
+		"icon": "file-text",
+		"dynamic": true,
+		"controls": []
+	}
+}

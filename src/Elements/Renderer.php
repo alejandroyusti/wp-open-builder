@@ -17,6 +17,12 @@ final class Renderer {
 	/** Whether the page is inside the editor. */
 	public static bool $editing = false;
 
+	/** Whether this is a repeated copy in the editor, as the second entry of a listing. */
+	public static bool $ghost = false;
+
+	/** What outer elements said about themselves. */
+	public static array $context = array();
+
 	/** Whether the plain fallback is being written. */
 	public static bool $fallback = false;
 
@@ -60,7 +66,7 @@ final class Renderer {
 	public static function node( array $node ): string {
 		if ( Tree::FOREIGN === $node['type'] ) {
 			$html = '' === $node['attrs']['name'] ? $node['attrs']['raw'] : do_blocks( $node['attrs']['raw'] );
-			return self::$editing ? '<div class="wob-foreign" data-wob-id="' . esc_attr( $node['id'] ) . '">' . $html . '</div>' : $html;
+			return self::$editing && ! self::$ghost ? '<div class="wob-foreign" data-wob-id="' . esc_attr( $node['id'] ) . '">' . $html . '</div>' : $html;
 		}
 		$definition = Registry::get( $node['type'] );
 		if ( ! $definition || ! Registry::is_available( $definition ) ) {
@@ -70,7 +76,7 @@ final class Renderer {
 			return '';
 		}
 		$html = self::template( $definition, $node, static fn( array $nodes ): string => self::nodes( $nodes ) );
-		if ( self::$editing && ! str_contains( $html, 'data-wob-id="' . $node['id'] . '"' ) ) {
+		if ( self::$editing && ! self::$ghost && ! str_contains( $html, 'data-wob-id="' . $node['id'] . '"' ) ) {
 			return self::placeholder( $node, $definition['title'] );
 		}
 		/**
